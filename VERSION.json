@@ -1,0 +1,12 @@
+{
+  "name": "Arquitectura de Workspace IA",
+  "version": "1.0.0",
+  "released": "2026-12-07",
+  "languages": ["ca", "es", "gl", "eu", "en"],
+  "site_url": "https://elcordones.github.io/arquitectura-workspace-ia/",
+  "llms_index": "https://elcordones.github.io/arquitectura-workspace-ia/LLMS.md",
+  "kit_zip": "https://elcordones.github.io/arquitectura-workspace-ia/kit/arquitectura-workspace-ia-kit.zip",
+  "license_code": "AGPL-3.0-or-later",
+  "license_content": "CC-BY-SA-4.0",
+  "miae_level": "MIAE 2.1 - Level 4 (Co-creation)"
+}

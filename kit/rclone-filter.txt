@@ -1,0 +1,26 @@
+# =====================================================================
+# rclone-filter.txt — Filtre ràpid per al Canal Privat (RGPD + Secrets)
+# Sincronitza només fitxers sensibles/privats, excloent codi i .git
+# =====================================================================
+
+- /.git/**
+- **/.git/**
+- **/node_modules/**
+- **/__pycache__/**
+- **/.venv/**
+- **/dist/**
+- **/build/**
+
++ **/.env
++ **/.env.*
++ **/mcp_config.json
++ **/*.xlsx
++ **/*.xls
++ **/*.ods
++ **/*.csv
++ **/*.db
++ **/*.sqlite
++ **/*.sqlite3
++ **/dades_privades/**
+
+- *

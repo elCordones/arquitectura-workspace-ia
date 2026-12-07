@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What&#x27;s New &amp; Changelog · AI Workspace Architecture</title>
+  <meta name="description" content="Version history (v1.0.0), automated checks via VERSION.json, and safe update workflow for agents." />
+  <link rel="canonical" href="https://elcordones.github.io/arquitectura-workspace-ia/en/novetats.html" />
+  <link rel="alternate" hreflang="ca" href="https://elcordones.github.io/arquitectura-workspace-ia/ca/novetats.html" />
+  <link rel="alternate" hreflang="es" href="https://elcordones.github.io/arquitectura-workspace-ia/es/novetats.html" />
+  <link rel="alternate" hreflang="gl" href="https://elcordones.github.io/arquitectura-workspace-ia/gl/novetats.html" />
+  <link rel="alternate" hreflang="eu" href="https://elcordones.github.io/arquitectura-workspace-ia/eu/novetats.html" />
+  <link rel="alternate" hreflang="en" href="https://elcordones.github.io/arquitectura-workspace-ia/en/novetats.html" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <rect width="64" height="64" rx="14" fill="var(--accent)"/>
+  <path d="M32 10L52 21V43L32 54L12 43V21L32 10Z" stroke="var(--accent-ink)" stroke-width="2.5" stroke-linejoin="round" opacity="0.9"/>
+  <path d="M32 10V32M32 32L52 21M32 32L12 21" stroke="var(--accent-ink)" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+  <path d="M20 38L32 45L44 38" stroke="var(--terra)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="32" cy="32" r="3.6" fill="var(--terra)"/>
+</svg>
+        <span>AI Workspace Architecture</span>
+        <span class="brand-ver">v1.0.0</span>
+      </a>
+      <div class="header-tools">
+        <nav class="lang-nav" aria-label="Language"><a href="../ca/novetats.html" hreflang="ca">CA</a><a href="../es/novetats.html" hreflang="es">ES</a><a href="../gl/novetats.html" hreflang="gl">GL</a><a href="../eu/novetats.html" hreflang="eu">EU</a><a href="../en/novetats.html" hreflang="en" aria-current="page">EN</a></nav>
+        <button id="theme-toggle" class="theme-btn" type="button" data-label-dark="Dark" data-label-light="Light">☾</button>
+      </div>
+    </div>
+    <nav class="main-nav" aria-label="Primary">
+      <div class="main-nav-inner"><a href="index.html">Overview</a><a href="memoria.html">Bounded Memory</a><a href="coordinador.html">Coordinator</a><a href="sincronitzacio.html">3-2-1 Backup &amp; GDPR</a><a href="diagnostic.html">Self-Assessment &amp; Prompts</a><a href="maduresa.html">Maturity &amp; MIAE</a><a href="novetats.html" aria-current="page">What&#x27;s New v1.0</a></div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="page-main">
+    
+    <section class="hero">
+      <span class="eyebrow">VERSION CONTROL · SEMVER</span>
+      <h1>Changelog &amp; Releases</h1>
+      <p class="lead">This guide and its kit use semantic versioning (MAJOR.MINOR.PATCH) published in VERSION.json so your agent can check in a second whether improvements are available.</p>
+    </section>
+
+    <section>
+      <div class="prompt-box">
+  <div class="prompt-head">
+    <span class="prompt-title">Quick prompt to check if you have the latest version</span>
+    <button type="button" class="copy-btn" data-copy-target="pr-check-ver" data-copied="Copied!">Copy</button>
+  </div>
+  <pre class="prompt-body" id="pr-check-ver" tabindex="0">Check https://elcordones.github.io/arquitectura-workspace-ia/VERSION.json and https://elcordones.github.io/arquitectura-workspace-ia/en/novetats.md. Tell me what the latest published version is, what it adds compared to my current setup, and whether it is worth updating my scan_projects.py script or my templates.</pre>
+</div>
+    </section>
+
+    <section>
+      <article class="card mt-1"><span class="card-tag">v1.0.0 · 2026-12-07</span><h3>Initial Multilingual Release &amp; Replicable Kit</h3><ul><li>Full release in 5 languages (Catalan, Spanish, Galician, Basque, and English) with parallel Markdown versions for agents (LLMS.md and per-page .md).</li><li>Specification of 3-layer bounded memory (350 / 400 / 2,000 words) + lossless cold archive HISTORIC_SESSIONS.md.</li><li>Release of sanitized scan_projects.py (0 dependencies) with Git status indicators, 14-day activity, 2,000-word ceiling audit, extra-projects.json, and 1-click CLI prompt button.</li><li>Live interactive Coordinator Demo with 10 synthetic projects and 7-question Self-Assessment Quiz with tailored prompt generator.</li><li>Multi-hardware documentation for the 24/7 node (Synology/QNAP/TrueNAS NAS, Linux Mini-PC, Raspberry Pi, or serverless mode) and transparent MIAE 2.1 Level 4 disclosure.</li></ul></article>
+    </section>
+    
+  </main>
+
+  <footer class="app-footer">
+    <div class="footer-content">
+      <div class="footer-badge">
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" title="Creative Commons BY-SA 4.0">
+          <img src="https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-sa.svg" alt="CC BY-SA 4.0" width="88" height="31" />
+        </a>
+      </div>
+      <p class="footer-line1">© David Cordones · 2026</p>
+      <p class="footer-line2">
+        Code license: AGPL v3 · Content: CC BY-SA 4.0 ·
+        <a href="https://jjdeharo.github.io/miae/en/" target="_blank" rel="noopener noreferrer">Built with AI · MIAE 2.1 Level 4 (Co-creation)</a>
+      </p>
+      <p>Inspired by Juan José de Haro&#x27;s Expanded Memory ecosystem and MIAE framework, and refined with the teaching community.</p>
+      <div class="footer-links">
+        <a href="novetats.md">This page in Markdown</a>
+        <a href="../LLMS.md">Agent index (LLMS.md)</a>
+        <a href="../kit/arquitectura-workspace-ia-kit.zip">Download Kit (.zip)</a>
+        <a href="../VERSION.json">VERSION.json (v1.0.0)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>

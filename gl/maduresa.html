@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="gl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evolución, Estado de Madurez e MIAE 2.1 · Arquitectura de Workspace IA</title>
+  <meta name="description" content="Relato didáctico da evolución real, matriz honesta de madurez por compoñente e declaración transparente segundo o marco MIAE 2.1." />
+  <link rel="canonical" href="https://elcordones.github.io/arquitectura-workspace-ia/gl/maduresa.html" />
+  <link rel="alternate" hreflang="ca" href="https://elcordones.github.io/arquitectura-workspace-ia/ca/maduresa.html" />
+  <link rel="alternate" hreflang="es" href="https://elcordones.github.io/arquitectura-workspace-ia/es/maduresa.html" />
+  <link rel="alternate" hreflang="gl" href="https://elcordones.github.io/arquitectura-workspace-ia/gl/maduresa.html" />
+  <link rel="alternate" hreflang="eu" href="https://elcordones.github.io/arquitectura-workspace-ia/eu/maduresa.html" />
+  <link rel="alternate" hreflang="en" href="https://elcordones.github.io/arquitectura-workspace-ia/en/maduresa.html" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Ir ao contido principal</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <rect width="64" height="64" rx="14" fill="var(--accent)"/>
+  <path d="M32 10L52 21V43L32 54L12 43V21L32 10Z" stroke="var(--accent-ink)" stroke-width="2.5" stroke-linejoin="round" opacity="0.9"/>
+  <path d="M32 10V32M32 32L52 21M32 32L12 21" stroke="var(--accent-ink)" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+  <path d="M20 38L32 45L44 38" stroke="var(--terra)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="32" cy="32" r="3.6" fill="var(--terra)"/>
+</svg>
+        <span>Arquitectura de Workspace IA</span>
+        <span class="brand-ver">v1.0.0</span>
+      </a>
+      <div class="header-tools">
+        <nav class="lang-nav" aria-label="Language"><a href="../ca/maduresa.html" hreflang="ca">CA</a><a href="../es/maduresa.html" hreflang="es">ES</a><a href="../gl/maduresa.html" hreflang="gl" aria-current="page">GL</a><a href="../eu/maduresa.html" hreflang="eu">EU</a><a href="../en/maduresa.html" hreflang="en">EN</a></nav>
+        <button id="theme-toggle" class="theme-btn" type="button" data-label-dark="Escuro" data-label-light="Claro">☾</button>
+      </div>
+    </div>
+    <nav class="main-nav" aria-label="Primary">
+      <div class="main-nav-inner"><a href="index.html">Visión xeral</a><a href="memoria.html">Memoria acoutada</a><a href="coordinador.html">Coordinador</a><a href="sincronitzacio.html">Backup 3-2-1 e RGPD</a><a href="diagnostic.html">Autodiagnose e Prompts</a><a href="maduresa.html" aria-current="page">Madurez e MIAE</a><a href="novetats.html">Novidades v1.0</a></div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="page-main">
+    
+    <section class="hero">
+      <span class="eyebrow">TRANSPARENCIA TÉCNICA E PEDAGÓXICA</span>
+      <h1>Proceso Evolutivo, Madurez Actual e Marco MIAE 2.1</h1>
+      <p class="lead">Unha arquitectura só é útil se explica tamén que fallou polo camiño, que está consolidado no día a día e que continúa en fase de exploración.</p>
+    </section>
+
+    <section>
+      <h2>Como evolucionou o sistema (de 2 capas á arquitectura actual)</h2>
+      <div class="grid-2"><article class="card"><span class="card-tag">Fase 1 · Continuidade básica</span><p>Un ficheiro PROJECT_STATUS.md por proxecto e regras globais en GEMINI.md. Resolve a perda de contexto dentro de cada proxecto, pero sen índice global nin teito de tamaño.</p></article><article class="card"><span class="card-tag">Fase 2 · Sincronización multiequipo 3-2-1</span><p>Ao cambiar entre sobremesa e portátil docente, descártanse clientes xenéricos sobre .git e adóptase a dobre canle (GitHub Privado + rclone RGPD) cun nodo doméstico 24/7 en Docker.</p></article><article class="card"><span class="card-tag">Fase 3 · Gobernanza visual (Coordinador)</span><p>Con 50 proxectos xa non abonda con cartafois: nace scan_projects.py para indexar estado, saúde Git, actividade de 14 días, tarefas prioritarias e prompts CLI nun HTML estático.</p></article><article class="card"><span class="card-tag">Fase 4 · Memoria acoutada (300 / 2.000 palabras)</span><p>Contrastando o sistema con Memoria expandida de Juanjo de Haro e medindo o workspace real (16.000 palabras nun só proxecto!), incorpórase PROFILE.md + notes/INDEX.md, teito automático na Auditoría e rotación lossless.</p></article></div>
+    </section>
+
+    <section>
+      <h2>Estado de madurez actual por compoñente</h2>
+      <div class="table-wrap"><table><thead><tr><th>Compoñente</th><th>Estado</th><th>Evidencia real</th><th>Notas / Limitacións</th></tr></thead><tbody><tr><td><strong>Taxonomía plana + PROJECT_STATUS.md con teito</strong></td><td><span class="status-pill status-prod">🟢 Produción consolidada</span></td><td>51/51 proxectos indexados, teito auditado automaticamente</td><td>Require disciplina de arquivar en HISTORIC_SESSIONS.md ao peche.</td></tr><tr><td><strong>Perfil e Notas compartidas (&lt;= 400w)</strong></td><td><span class="status-pill status-prod">🟢 Produción consolidada</span></td><td>327 palabras conxuntas sincronizadas por Git</td><td>Convén mover apuntamentos longos a notes/&lt;tema&gt;.md para non superar 400w.</td></tr><tr><td><strong>Coordinador do Workspace (scan_projects.py)</strong></td><td><span class="status-pill status-prod">🟢 Produción consolidada</span></td><td>HTML + MD + JSON en ~10 s para 51 repos, 0 dependencias</td><td>Estático (só lectura); as edicións deléganse no axente CLI.</td></tr><tr><td><strong>Dobre canle GitHub Privado + rclone RGPD</strong></td><td><span class="status-pill status-wip">🟡 En transición operativa</span></td><td>Sincronización diaria estable en PC, portátil e NAS</td><td>Cómpre migrar a Client ID OAuth propio de Google Cloud durante 2026.</td></tr><tr><td><strong>Nodo 24/7 Docker + Snapshots Btrfs</strong></td><td><span class="status-pill status-prod">🟢 Produción consolidada</span></td><td>Ciclos cada 15 minutos operativos</td><td>Aplicable igualmente a Mini-PC Linux ou Raspberry Pi.</td></tr><tr><td><strong>Visor móbil do Coordinador vía VPN (Tailscale)</strong></td><td><span class="status-pill status-next">🔵 Folla de ruta</span></td><td>HTML xa adaptado como PWA móbil</td><td>Pendente contedor nginx só-lectura exposto unicamente en rede privada.</td></tr><tr><td><strong>Buscador local de conversas (transcript.jsonl)</strong></td><td><span class="status-pill status-next">🔵 Folla de ruta</span></td><td>Fase de deseño</td><td>Permitirá buscar decisións antigas sen cargar conversas no contexto.</td></tr></tbody></table></div>
+    </section>
+
+    <section>
+      <h2>Declaración de uso de IA segundo o marco MIAE 2.1</h2>
+      <p>Seguindo o <strong>Marco para a integración da IA xenerativa (MIAE 2.1)</strong> de Juan José de Haro, declaramos a distribución real do traballo por compoñentes e non só unha etiqueta xenérica:</p>
+      <div class="grid-2"><article class="card"><span class="card-tag terra">Nivel 4 · Cocreación (Global)</span><p>A arquitectura nace da experiencia real de David Cordones operando +50 proxectos, auditada, contrastada e refinada mediante diálogo bidireccional iterativo co axente (AGY CLI). O autor toma todas as decisións técnicas, de privacidade, de alcance e de validación.</p></article><article class="card"><span class="card-tag terra">Nivel 4–5 · Supervisión técnica en xeración</span><p>A redacción do xerador estático, os diagramas vectoriais SVG e a adaptación aos 5 idiomas elaboráronse con asistencia avanzada de IA baixo especificación, revisión, auditoría de privacidade e validación humana final.</p></article></div>
+      <div class="cta-row mt-1">
+        <a class="btn btn-secondary" href="https://jjdeharo.github.io/miae/gl/" target="_blank" rel="noopener noreferrer">Consultar o marco oficial MIAE 2.1 →</a>
+      </div>
+    </section>
+    
+  </main>
+
+  <footer class="app-footer">
+    <div class="footer-content">
+      <div class="footer-badge">
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" title="Creative Commons BY-SA 4.0">
+          <img src="https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-sa.svg" alt="CC BY-SA 4.0" width="88" height="31" />
+        </a>
+      </div>
+      <p class="footer-line1">© David Cordones · 2026</p>
+      <p class="footer-line2">
+        Licenza do código: AGPL v3 · Contido: CC BY-SA 4.0 ·
+        <a href="https://jjdeharo.github.io/miae/gl/" target="_blank" rel="noopener noreferrer">Elaborado con IA · Nivel 4 do MIAE 2.1 (Cocreación)</a>
+      </p>
+      <p>Inspirado no ecosistema de Memoria expandida e no marco MIAE de Juan José de Haro, e contrastado coa comunidade docente.</p>
+      <div class="footer-links">
+        <a href="maduresa.md">Esta páxina en Markdown</a>
+        <a href="../LLMS.md">Índice para axentes (LLMS.md)</a>
+        <a href="../kit/arquitectura-workspace-ia-kit.zip">Descargar Kit (.zip)</a>
+        <a href="../VERSION.json">VERSION.json (v1.0.0)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>

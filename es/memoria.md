@@ -1,0 +1,27 @@
+# Memoria Acotada en 3 Capas y Notas Compartidas
+
+> Tener 50 proyectos no satura la memoria de un agente porque no se leen todos a la vez. El peligro real es un único PROJECT_STATUS.md que crece sin freno sesión tras sesión.
+
+## Anatomía de las 3 capas activas + archivo frío
+
+| Capa | Archivos | Techo | Cuándo se lee | Función principal |
+| --- | --- | --- | --- | --- |
+| Capa 1 · Reglas fijas | GEMINI.md / CLAUDE.md / AGENTS.md | ~350 palabras | Siempre (arranque) | Protocolo de continuidad, normas RGPD y regla del techo. |
+| Capa 2 · Experiencia compartida | PROFILE.md + notes/INDEX.md | <= 400 palabras | Siempre / transversal | Entorno operativo, herramientas preferidas y decisiones válidas para todos los proyectos. |
+| Capa 3 · Estado vivo de proyecto | PROJECT_STATUS.md | <= 2.000 palabras | Solo al entrar al proyecto | Especificaciones vigentes, última sesión, Checkpoint exacto y tareas [ ]. |
+| Archivo frío (sin pérdida) | HISTORIC_SESSIONS.md | Sin límite | Solo bajo demanda | Actas históricas y listas [x] antiguas. 0 tokens al inicio de sesión. |
+
+## Notas compartidas entre proyectos sin duplicaciones
+
+Una corrección hecha trabajando en un proyecto (por ejemplo: «no propongas botones de VS Code porque trabajo en CLI», o «hay que migrar a OAuth propio para rclone») debe servir para todos los demás proyectos. Esto vive dentro del repositorio central de configuración (workspace-config/) en dos archivos ultracortos: PROFILE.md (~160 palabras) y notes/INDEX.md (~170 palabras).
+
+Cuando un apunte transversal crece más allá de 5–8 líneas, se extrae a un archivo específico dentro de notes/&lt;tema&gt;.md y en INDEX.md solo queda una línea de enlace. Así el conjunto transversal se mantiene siempre en torno a las 300–400 palabras.
+
+> **El caso real de las 16.000 palabras (por qué hace falta un techo)**: Al auditar nuestro propio workspace antes de implantar el techo, la media de los 50 proyectos era saludable (1.042 palabras), pero un proyecto muy activo con 33 sesiones acumuladas había alcanzado las 16.000 palabras (871 líneas) e incluso contenía tareas duplicadas literalmente. Al aplicar la rotación lossless hacia HISTORIC_SESSIONS.md, el archivo vivo bajó a 1.705 palabras conservando el 100% del histórico consultable.
+
+## Rotación determinista frente al «Agente del sueño» (dreaming nocturno)
+
+El modelo de Memoria expandida propone un repaso diario con IA que relee conversaciones y consolida las capas. Es una idea excelente cuando se combinan muchas conversaciones informales.
+
+En nuestra arquitectura orientamos el mantenimiento de forma determinista y a coste cero de tokens: el agente actualiza PROJECT_STATUS.md al cierre de sesión y scan_projects.py vigila automáticamente si algún proyecto supera las 2.000 palabras, destacándolo en la pestaña Auditoría y añadiendo la instrucción de compactación al botón de prompt CLI. Todo queda bajo supervisión humana directa.
+

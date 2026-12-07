@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="eu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ekipo Anitzeko Sinkronizazioa, 3-2-1 Babeskopia eta DBEO · AA Lan-eremuaren Arkitektura</title>
+  <meta name="description" content="Git + rclone kanal bikoitza, DBEO isurketen aurkako .gitignore_global blindajea eta 24/7 hardware-aukerak (Synology/QNAP NASa, Mini-PCa, Raspberry Pi)." />
+  <link rel="canonical" href="https://elcordones.github.io/arquitectura-workspace-ia/eu/sincronitzacio.html" />
+  <link rel="alternate" hreflang="ca" href="https://elcordones.github.io/arquitectura-workspace-ia/ca/sincronitzacio.html" />
+  <link rel="alternate" hreflang="es" href="https://elcordones.github.io/arquitectura-workspace-ia/es/sincronitzacio.html" />
+  <link rel="alternate" hreflang="gl" href="https://elcordones.github.io/arquitectura-workspace-ia/gl/sincronitzacio.html" />
+  <link rel="alternate" hreflang="eu" href="https://elcordones.github.io/arquitectura-workspace-ia/eu/sincronitzacio.html" />
+  <link rel="alternate" hreflang="en" href="https://elcordones.github.io/arquitectura-workspace-ia/en/sincronitzacio.html" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Joan eduki nagusira</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <rect width="64" height="64" rx="14" fill="var(--accent)"/>
+  <path d="M32 10L52 21V43L32 54L12 43V21L32 10Z" stroke="var(--accent-ink)" stroke-width="2.5" stroke-linejoin="round" opacity="0.9"/>
+  <path d="M32 10V32M32 32L52 21M32 32L12 21" stroke="var(--accent-ink)" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+  <path d="M20 38L32 45L44 38" stroke="var(--terra)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="32" cy="32" r="3.6" fill="var(--terra)"/>
+</svg>
+        <span>AA Lan-eremuaren Arkitektura</span>
+        <span class="brand-ver">v1.0.0</span>
+      </a>
+      <div class="header-tools">
+        <nav class="lang-nav" aria-label="Language"><a href="../ca/sincronitzacio.html" hreflang="ca">CA</a><a href="../es/sincronitzacio.html" hreflang="es">ES</a><a href="../gl/sincronitzacio.html" hreflang="gl">GL</a><a href="../eu/sincronitzacio.html" hreflang="eu" aria-current="page">EU</a><a href="../en/sincronitzacio.html" hreflang="en">EN</a></nav>
+        <button id="theme-toggle" class="theme-btn" type="button" data-label-dark="Iluna" data-label-light="Argia">☾</button>
+      </div>
+    </div>
+    <nav class="main-nav" aria-label="Primary">
+      <div class="main-nav-inner"><a href="index.html">Ikuspegi orokorra</a><a href="memoria.html">Memoria mugatua</a><a href="coordinador.html">Koordinatzailea</a><a href="sincronitzacio.html" aria-current="page">3-2-1 Babeskopia eta DBEO</a><a href="diagnostic.html">Autodiagnosia eta Promptak</a><a href="maduresa.html">Heldutasuna eta MIAE</a><a href="novetats.html">Berritasunak v1.0</a></div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="page-main">
+    
+    <section class="hero">
+      <span class="eyebrow">03. ZUTABEA · EKIPO ANITZEKO JARRAIPENA ETA PRIBATUTASUNA</span>
+      <h1>Sinkronizazio Hibridoa, 3-2-1 Babeskopia eta DBEO Blindajea</h1>
+      <p class="lead">Kode-karpetak hodeiko bezero generikoekin sinkronizatzeak (Dropbox, Drive Desktop, Synology Drive) Git biltegiak hondatzen amaitzen du. Eta ikasleen orriak edo .env fitxategiak GitHubera igotzea onartezina da. Irtenbidea bi kanalak fisikoki bereiztea da.</p>
+    </section>
+
+    <figure class="diagram-figure">
+      <svg viewBox="0 0 920 390" role="img" aria-labelledby="sync-svg-t sync-svg-d" xmlns="http://www.w3.org/2000/svg">
+  <title id="sync-svg-t">Kanal bikoitzeko 3-2-1 topologia hibridoa eta DBEO suebakia</title>
+  <desc id="sync-svg-d">Git kanalaren eta rclone kanalaren bereizketa fisikoa 24/7 etxeko nodoarekin.</desc>
+  <defs>
+    <marker id="s-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)"/>
+    </marker>
+    <marker id="s-terra" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--terra)"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="920" height="390" rx="10" fill="var(--svg-panel)"/>
+
+  <!-- Left column: Workstations -->
+  <g transform="translate(24, 28)">
+    <rect width="215" height="104" rx="9" fill="var(--svg-bg)" stroke="var(--border-strong)"/>
+    <text x="16" y="28" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--svg-ink)">MAHAIGAINEKOA</text>
+    <text x="16" y="50" font-family="var(--font-sans)" font-size="10.5" fill="var(--svg-muted)">CLI / IDE agentea · lan trinkoa</text>
+    <rect x="16" y="66" width="183" height="24" rx="5" fill="var(--accent-soft)"/>
+    <text x="107" y="82" text-anchor="middle" font-family="var(--font-mono)" font-size="9.5" font-weight="700" fill="var(--accent)">1-click sync (manual)</text>
+
+    <rect y="124" width="215" height="104" rx="9" fill="var(--svg-bg)" stroke="var(--border-strong)"/>
+    <text x="16" y="152" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--svg-ink)">ERAMANGARRIA</text>
+    <text x="16" y="174" font-family="var(--font-sans)" font-size="10.5" fill="var(--svg-muted)">Mugikortasuna / gela · lan-eremu bera</text>
+    <rect x="16" y="190" width="183" height="24" rx="5" fill="var(--accent-soft)"/>
+    <text x="107" y="206" text-anchor="middle" font-family="var(--font-mono)" font-size="9.5" font-weight="700" fill="var(--accent)">1-click sync (manual)</text>
+
+    <rect y="248" width="215" height="86" rx="9" fill="var(--green-soft)" stroke="var(--green)"/>
+    <text x="16" y="274" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--green)">24/7 NODOA (AUKERAKOA)</text>
+    <text x="16" y="294" font-family="var(--font-sans)" font-size="10" fill="var(--svg-ink)">Synology/QNAP NAS · Mini-PC · RPi</text>
+    <text x="16" y="314" font-family="var(--font-mono)" font-size="9.5" fill="var(--green)">Docker 15m · Btrfs / ZFS</text>
+  </g>
+
+  <!-- Center firewall: .gitignore_global split -->
+  <g transform="translate(290, 28)">
+    <rect width="184" height="334" rx="10" fill="var(--svg-bg)" stroke="var(--terra)" stroke-width="1.8" stroke-dasharray="6 3"/>
+    <text x="92" y="32" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="800" fill="var(--terra)">DBEO SUEBAKIA</text>
+    <text x="92" y="50" text-anchor="middle" font-family="var(--font-mono)" font-size="9.5" fill="var(--svg-muted)">.gitignore_global</text>
+    <line x1="16" y1="64" x2="168" y2="64" stroke="var(--border-default)"/>
+
+    <rect x="14" y="82" width="156" height="96" rx="7" fill="var(--accent-soft)"/>
+    <text x="92" y="106" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--accent)">CHANNEL A · GIT</text>
+    <text x="92" y="126" text-anchor="middle" font-family="var(--font-sans)" font-size="10" fill="var(--svg-ink)">.py · .js · .html · .md</text>
+    <text x="92" y="144" text-anchor="middle" font-family="var(--font-sans)" font-size="10" fill="var(--svg-ink)">PROFILE · SKILLS</text>
+    <text x="92" y="162" text-anchor="middle" font-family="var(--font-mono)" font-size="9" fill="var(--accent)">projects-map.json</text>
+
+    <rect x="14" y="198" width="156" height="118" rx="7" fill="var(--terra-soft)"/>
+    <text x="92" y="222" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--terra)">CHANNEL B · RGPD</text>
+    <text x="92" y="242" text-anchor="middle" font-family="var(--font-mono)" font-size="9.5" fill="var(--svg-ink)">.env · mcp_config</text>
+    <text x="92" y="260" text-anchor="middle" font-family="var(--font-mono)" font-size="9.5" fill="var(--svg-ink)">.xlsx · .csv · .db</text>
+    <text x="92" y="280" text-anchor="middle" font-family="var(--font-sans)" font-size="9.5" font-weight="700" fill="var(--terra)">INOIZ EZ GITHUBERA</text>
+    <text x="92" y="298" text-anchor="middle" font-family="var(--font-mono)" font-size="9" fill="var(--svg-muted)">rclone-filter.txt</text>
+  </g>
+
+  <!-- Arrows Left -> Firewall -->
+  <line x1="239" y1="80" x2="286" y2="120" stroke="var(--accent)" stroke-width="2" marker-end="url(#s-teal)"/>
+  <line x1="239" y1="196" x2="286" y2="196" stroke="var(--accent)" stroke-width="2" marker-end="url(#s-teal)"/>
+  <line x1="239" y1="312" x2="286" y2="275" stroke="var(--terra)" stroke-width="2" marker-end="url(#s-terra)"/>
+
+  <!-- Right column: Cloud + Offsite targets -->
+  <g transform="translate(526, 28)">
+    <rect width="370" height="152" rx="10" fill="var(--svg-bg)" stroke="var(--accent)" stroke-width="1.6"/>
+    <rect width="370" height="34" rx="10" fill="var(--accent-soft)"/>
+    <text x="16" y="22" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--accent)">GIT REMOTE · GITHUB / GITLAB / GITEA</text>
+    <text x="16" y="58" font-family="var(--font-sans)" font-size="11" font-weight="700" fill="var(--svg-ink)">Biltegi pribatuak + publikoak (Pages)</text>
+    <text x="16" y="79" font-family="var(--font-sans)" font-size="10.5" fill="var(--svg-muted)">• Zuriune/azentuak mantentzen ditu (projects-map)</text>
+    <text x="16" y="100" font-family="var(--font-sans)" font-size="10.5" fill="var(--svg-muted)">• Profila, oharrak eta skillak sinkronizatzen ditu</text>
+    <text x="16" y="128" font-family="var(--font-mono)" font-size="9.5" fill="var(--green)">3-2-1: Offsite versioned history</text>
+
+    <rect y="182" width="370" height="152" rx="10" fill="var(--svg-bg)" stroke="var(--terra)" stroke-width="1.6"/>
+    <rect y="182" width="370" height="34" rx="10" fill="var(--terra-soft)"/>
+    <text x="16" y="204" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--terra)">PRIVATE CLOUD · RCLONE (~0.3s)</text>
+    <text x="16" y="240" font-family="var(--font-sans)" font-size="11" font-weight="700" fill="var(--svg-ink)">Sekretuak eta fitxategi pertsonal/eskolarrak</text>
+    <text x="16" y="261" font-family="var(--font-sans)" font-size="10.5" fill="var(--svg-muted)">• Iragazitako fitxategiak soilik mugitzen ditu (~0,3 s)</text>
+    <text x="16" y="282" font-family="var(--font-sans)" font-size="10.5" fill="var(--svg-muted)">• .git eta node_modules baztertzen ditu</text>
+    <text x="16" y="310" font-family="var(--font-mono)" font-size="9.5" fill="var(--terra)">OAuth own client_id / Nextcloud / S3</text>
+  </g>
+
+  <!-- Arrows Firewall -> Right -->
+  <line x1="474" y1="128" x2="522" y2="105" stroke="var(--accent)" stroke-width="2.2" marker-end="url(#s-teal)"/>
+  <line x1="474" y1="255" x2="522" y2="258" stroke="var(--terra)" stroke-width="2.2" marker-end="url(#s-terra)"/>
+</svg>
+      <figcaption>4. irudia. Jatorrian .gitignore_global bidez babestutako kanal bikoitza: kodea eta memoria Git bidez doaz; sekretuak eta DBEO datuak rclone bidez soilik, snapshotak dituen 24/7 nodo batek babestuta.</figcaption>
+    </figure>
+
+    <section>
+      <h2>Nola betetzen den 3-2-1 araua</h2>
+      <div class="grid-3"><article class="card"><span class="card-tag ">3+ KOPIA</span><h3>Mahaigainekoa, Eramangarria, 24/7 Nodoa eta Hodeia</h3><p>Ekipo bakar bat ere ez da hutsegite-puntu bakarra. Galdutako edo hondatutako eramangarri bat biltegien mapa klonatuz eta kanal pribatua jaitsiz berreskuratzen da.</p></article><article class="card"><span class="card-tag green">2 EUSKARRI</span><h3>Lokala (NVMe/RAID Btrfs) + Kanpokoa</h3><p>Ordenagailuen disko lokalak eta etxeko zerbitzariaren RAIDa kanpoko biltegiratze bertsionatuarekin konbinatuta (GitHub Pribatua + rclone Hodeia).</p></article><article class="card"><span class="card-tag terra">1 ETXETIK KANPO</span><h3>Offsite kopia bertsionatua</h3><p>Gitek kodearen eta memoriaren historia osoa gordetzen du etxetik kanpo; rclone-k sekretuak eta fitxategi sentikorrak aukeratutako hodei pribatura erreplikatzen ditu.</p></article></div>
+    </section>
+
+    <section>
+      <h2>24/7 Nodorako hardware-aukerak (ez da NAS garestirik behar)</h2>
+      <p>Nire ekoizpen-ingurunean Docker eta Btrfs snapshotak dituen <strong>Synology etxeko NAS</strong> bat erabiltzen dut, baina <code>sync-nas.sh</code> scriptak Linux, Git, rclone, jq eta Python 3 soilik behar ditu. Aukera hauetako edozeinekin erreplika dezakezu:</p>
+      <div class="table-wrap"><table><thead><tr><th>Hardware-aukera</th><th>Kontsumoa / Gutxi gorabeherako kostua</th><th>Indarguneak</th><th>Noiz aukeratu</th></tr></thead><tbody><tr><td>Etxeko NASa (Synology, QNAP, UGREEN, TrueNAS)</td><td>~15–25 W · Kostu ertain-altua</td><td>RAID erredundantea, Btrfs/ZFS snapshot natiboak, Docker integratua eta kudeaketa bisuala.</td><td>Etxean jada NAS bat baduzu edo familiako biltegiratze zentralizatua nahi baduzu (egilearen kasu erreala).</td></tr><tr><td>Kontsumo baxuko Mini-PCa (Intel N100 / NUC + Linux edo Proxmox)</td><td>~6–12 W · ~150–250 €</td><td>Oso ahaltsua Docker, zerbitzu lokal eta ZFS/Btrfs-erako, isila eta handigarria.</td><td>Potentzia/prezio harreman onena etxeko zerbitzari bat hutsetik muntatzen baduzu.</td></tr><tr><td>Raspberry Pi 4 / 5 USB edo NVMe SSDarekin</td><td>~3–6 W · ~80–130 €</td><td>24/7 gutxieneko kontsumoa, nahikoa eta sobera Git + rclone + Koordinatzailerako 15 minuturo.</td><td>Aukerarik merkeena eta trinkoena zaintzarik gabeko kopia jarraitua izateko.</td></tr><tr><td>24/7 zerbitzaririk gabe (PC + Eramangarria soilik)</td><td>0 € gehigarri</td><td>Zero zerbitzari-mantentze: klik bakarreko scriptak ekipoz aldatzean sinkronizatzen du.</td><td>Ezin hobea 3. mailan, PC + Eramangarria + GitHub + Hodeiarekin nahikoa segurtasun baduzu.</td></tr></tbody></table></div>
+    </section>
+
+    <section>
+      <h2>Ekoizpenean ikasitako benetako 4 ikasgai</h2>
+      <details class="accordion"><summary>Inoiz ez karpeta-bezerorik .git gainean</summary><p>Synology Drive, OneDrive edo Google Drive Desktop bezeroek blokeo-gatazkak (.git/index.lock) sortzen dituzte eta node_modules karpetako milaka fitxategi bikoizten dituzte. Windows ordenagailuetan klik bakarreko eskuzko exekuzioak + 24/7 nodoan 15 minuturoko zikloak lanean ari zaren bitartean blokeoak saihesten dituzte.</p></details><details class="accordion"><summary>Azentudun eta zuriunedun benetako izenak gordetzea (projects-map.json)</summary><p>GitHubeko slug-ek ez dute azenturik ez zuriunerik onartzen. JSON fitxategi zentral batek biltegi-URL bakoitza ekipo guztietako benetako karpeta-izenarekin lotzen du, izen-aldaketak automatikoki bateratuz.</p></details><details class="accordion"><summary>Proiektuak ezabatzean «bumerang efektua» saihestea</summary><p>Karpeta lokal bat projects-map.json fitxategitik kendu gabe ezabatzen baduzu, hurrengo sinkronizazioak automatikoki klonatuko du berriro GitHubetik. Lehenik mapatik deskonektatu behar da.</p></details><details class="accordion"><summary>2026ko abisu kritikoa: OAuth Client ID propioa rclone-n</summary><p>rclone-ko Google Drive-ren client_id partekatua 2026an kenduko da. Google Cloud Console-n norberaren OAuth aplikazio bat sortu behar da (doakoa) Ekoizpen moduan, edo bestela Nextcloud/WebDAV/S3 pribatu bat erabili rclone-ren helmuga gisa.</p></details>
+    </section>
+    
+  </main>
+
+  <footer class="app-footer">
+    <div class="footer-content">
+      <div class="footer-badge">
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" title="Creative Commons BY-SA 4.0">
+          <img src="https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-sa.svg" alt="CC BY-SA 4.0" width="88" height="31" />
+        </a>
+      </div>
+      <p class="footer-line1">© David Cordones · 2026</p>
+      <p class="footer-line2">
+        Kodearen lizentzia: AGPL v3 · Edukia: CC BY-SA 4.0 ·
+        <a href="https://jjdeharo.github.io/miae/eu/" target="_blank" rel="noopener noreferrer">AArekin landua · MIAE 2.1eko 4. maila (Kosorkuntza)</a>
+      </p>
+      <p>Juan José de Haroren «Memoria hedatua» ekosisteman eta MIAE esparruan inspiratua, eta irakasle-komunitatearekin kontrastatua.</p>
+      <div class="footer-links">
+        <a href="sincronitzacio.md">Orri hau Markdown formatuan</a>
+        <a href="../LLMS.md">Agenteentzako aurkibidea (LLMS.md)</a>
+        <a href="../kit/arquitectura-workspace-ia-kit.zip">Deskargatu Kita (.zip)</a>
+        <a href="../VERSION.json">VERSION.json (v1.0.0)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>

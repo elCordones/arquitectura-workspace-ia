@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="gl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arquitectura de Workspace IA — Memoria, Coordinador e Backup 3-2-1</title>
+  <meta name="description" content="Guía técnica e kit replicable para gobernar decenas de proxectos con axentes de IA de escritorio: memoria acoutada, coordinador determinista e sincronización híbrida RGPD." />
+  <link rel="canonical" href="https://elcordones.github.io/arquitectura-workspace-ia/gl/index.html" />
+  <link rel="alternate" hreflang="ca" href="https://elcordones.github.io/arquitectura-workspace-ia/ca/index.html" />
+  <link rel="alternate" hreflang="es" href="https://elcordones.github.io/arquitectura-workspace-ia/es/index.html" />
+  <link rel="alternate" hreflang="gl" href="https://elcordones.github.io/arquitectura-workspace-ia/gl/index.html" />
+  <link rel="alternate" hreflang="eu" href="https://elcordones.github.io/arquitectura-workspace-ia/eu/index.html" />
+  <link rel="alternate" hreflang="en" href="https://elcordones.github.io/arquitectura-workspace-ia/en/index.html" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Ir ao contido principal</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <rect width="64" height="64" rx="14" fill="var(--accent)"/>
+  <path d="M32 10L52 21V43L32 54L12 43V21L32 10Z" stroke="var(--accent-ink)" stroke-width="2.5" stroke-linejoin="round" opacity="0.9"/>
+  <path d="M32 10V32M32 32L52 21M32 32L12 21" stroke="var(--accent-ink)" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+  <path d="M20 38L32 45L44 38" stroke="var(--terra)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="32" cy="32" r="3.6" fill="var(--terra)"/>
+</svg>
+        <span>Arquitectura de Workspace IA</span>
+        <span class="brand-ver">v1.0.0</span>
+      </a>
+      <div class="header-tools">
+        <nav class="lang-nav" aria-label="Language"><a href="../ca/index.html" hreflang="ca">CA</a><a href="../es/index.html" hreflang="es">ES</a><a href="../gl/index.html" hreflang="gl" aria-current="page">GL</a><a href="../eu/index.html" hreflang="eu">EU</a><a href="../en/index.html" hreflang="en">EN</a></nav>
+        <button id="theme-toggle" class="theme-btn" type="button" data-label-dark="Escuro" data-label-light="Claro">☾</button>
+      </div>
+    </div>
+    <nav class="main-nav" aria-label="Primary">
+      <div class="main-nav-inner"><a href="index.html" aria-current="page">Visión xeral</a><a href="memoria.html">Memoria acoutada</a><a href="coordinador.html">Coordinador</a><a href="sincronitzacio.html">Backup 3-2-1 e RGPD</a><a href="diagnostic.html">Autodiagnose e Prompts</a><a href="maduresa.html">Madurez e MIAE</a><a href="novetats.html">Novidades v1.0</a></div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="page-main">
+    
+    <section class="hero">
+      <span class="eyebrow">ENXEÑARÍA DE WORKSPACE · v1.0.0 · MIAE 2.1 NIVEL 4</span>
+      <h1>Arquitectura de Workspace para Axentes de IA</h1>
+      <p class="lead">Como pasar de conversas illadas a gobernar máis de 50 proxectos entre sobremesa, portátil e nodo doméstico 24/7: memoria compartida con teito de palabras, panel coordinador sen dependencias e copia 3-2-1 blindada para datos sensibles (RGPD).</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="diagnostic.html">Fai o test de encaixe (7 preguntas)</a>
+        <a class="btn btn-secondary" href="demo.html">Probar demo do Coordinador</a>
+        <a class="btn btn-secondary" href="../kit/arquitectura-workspace-ia-kit.zip">Descargar Kit (.zip)</a>
+      </div>
+      <div class="grid-4 mt-2"><div class="metric-card"><div class="metric-val ">51</div><div class="metric-lbl">Proxectos gobernados en produción</div></div><div class="metric-card"><div class="metric-val terra">&lt;= 2.000w</div><div class="metric-lbl">Teito estrito por PROJECT_STATUS.md</div></div><div class="metric-card"><div class="metric-val green">-89%</div><div class="metric-lbl">Aforro de contexto en compactación real</div></div><div class="metric-card"><div class="metric-val ">0 deps</div><div class="metric-lbl">Python 3 puro · 100% auditable</div></div></div>
+    </section>
+
+    <figure class="diagram-figure">
+      <svg viewBox="0 0 920 390" role="img" aria-labelledby="hero-svg-t hero-svg-d" xmlns="http://www.w3.org/2000/svg">
+  <title id="hero-svg-t">Blueprint dos 3 piares de Arquitectura de Workspace IA</title>
+  <desc id="hero-svg-d">Esquema de memoria acoutada en 3 capas, coordinador determinista scan_projects.py e sincronización híbrida 3-2-1 con blindaxe RGPD.</desc>
+  <defs>
+    <pattern id="bp-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="var(--border-default)" stroke-width="0.6" opacity="0.55"/>
+    </pattern>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)"/>
+    </marker>
+    <marker id="arr-terra" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--terra)"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="920" height="390" rx="10" fill="var(--svg-panel)"/>
+  <rect x="0" y="0" width="920" height="390" rx="10" fill="url(#bp-grid)"/>
+
+  <!-- Top architectural header bar -->
+  <text x="28" y="34" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--accent)" letter-spacing="1.2">BLUEPRINT · WORKSPACE ARCHITECTURE v1.0</text>
+  <text x="892" y="34" text-anchor="end" font-family="var(--font-mono)" font-size="11" fill="var(--svg-muted)">AGY CLI · CLAUDE CODE · CODEX · GEMINI CLI</text>
+  <line x1="28" y1="46" x2="892" y2="46" stroke="var(--border-default)" stroke-width="1"/>
+
+  <!-- PILLAR 1: BOUNDED MEMORY -->
+  <g transform="translate(28, 66)">
+    <rect width="262" height="248" rx="10" fill="var(--svg-bg)" stroke="var(--accent)" stroke-width="1.6"/>
+    <rect width="262" height="36" rx="10" fill="var(--accent-soft)"/>
+    <text x="16" y="23" font-family="var(--font-mono)" font-size="11.5" font-weight="700" fill="var(--accent)">01 · MEMORIA ACOUTADA</text>
+
+    <rect x="16" y="50" width="230" height="38" rx="6" fill="var(--svg-panel)" stroke="var(--border-default)"/>
+    <text x="26" y="67" font-family="var(--font-sans)" font-size="11.5" font-weight="700" fill="var(--svg-ink)">Instrucións fixas (GEMINI/AGENTS)</text>
+    <text x="26" y="81" font-family="var(--font-mono)" font-size="9.5" fill="var(--accent)">~350w · lido sempre</text>
+
+    <rect x="16" y="96" width="230" height="38" rx="6" fill="var(--svg-panel)" stroke="var(--border-default)"/>
+    <text x="26" y="113" font-family="var(--font-sans)" font-size="11.5" font-weight="700" fill="var(--svg-ink)">PROFILE.md + notes/INDEX.md</text>
+    <text x="26" y="127" font-family="var(--font-mono)" font-size="9.5" fill="var(--accent)">&lt;= 400w · compartido</text>
+
+    <rect x="16" y="142" width="230" height="40" rx="6" fill="var(--terra-soft)" stroke="var(--terra)" stroke-dasharray="4 2"/>
+    <text x="26" y="159" font-family="var(--font-sans)" font-size="11.5" font-weight="700" fill="var(--svg-ink)">PROJECT_STATUS.md</text>
+    <text x="26" y="174" font-family="var(--font-mono)" font-size="9.5" fill="var(--terra)">&lt;= 2.000w · só proxecto activo</text>
+
+    <rect x="16" y="192" width="230" height="40" rx="6" fill="var(--svg-panel)" stroke="var(--border-default)"/>
+    <text x="26" y="209" font-family="var(--font-sans)" font-size="11" font-weight="600" fill="var(--svg-muted)">HISTORIC_SESSIONS.md</text>
+    <text x="26" y="224" font-family="var(--font-mono)" font-size="9.5" fill="var(--svg-muted)">arquivo frío · baixo demanda</text>
+  </g>
+
+  <!-- Connector 1 -> 2 -->
+  <line x1="290" y1="190" x2="325" y2="190" stroke="var(--accent)" stroke-width="2" marker-end="url(#arr-teal)"/>
+
+  <!-- PILLAR 2: COORDINATOR -->
+  <g transform="translate(329, 66)">
+    <rect width="262" height="248" rx="10" fill="var(--svg-bg)" stroke="var(--accent)" stroke-width="1.6"/>
+    <rect width="262" height="36" rx="10" fill="var(--accent-soft)"/>
+    <text x="16" y="23" font-family="var(--font-mono)" font-size="11.5" font-weight="700" fill="var(--accent)">02 · COORDINADOR</text>
+
+    <rect x="16" y="50" width="230" height="44" rx="6" fill="var(--svg-panel)" stroke="var(--border-default)"/>
+    <text x="26" y="68" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--svg-ink)">scan_projects.py</text>
+    <text x="26" y="84" font-family="var(--font-sans)" font-size="10" fill="var(--svg-muted)">Python 3 puro · 0 dependencias</text>
+
+    <!-- Triple Output pills -->
+    <rect x="16" y="106" width="70" height="32" rx="5" fill="var(--accent-soft)" stroke="var(--accent)"/>
+    <text x="51" y="126" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--accent)">.json</text>
+
+    <rect x="96" y="106" width="70" height="32" rx="5" fill="var(--accent-soft)" stroke="var(--accent)"/>
+    <text x="131" y="126" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--accent)">.md</text>
+
+    <rect x="176" y="106" width="70" height="32" rx="5" fill="var(--accent-soft)" stroke="var(--accent)"/>
+    <text x="211" y="126" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--accent)">.html</text>
+
+    <rect x="16" y="150" width="230" height="82" rx="6" fill="var(--green-soft)" stroke="var(--green)"/>
+    <text x="26" y="170" font-family="var(--font-sans)" font-size="11" font-weight="700" fill="var(--green)">Gobernanza determinista</text>
+    <text x="26" y="188" font-family="var(--font-sans)" font-size="10" fill="var(--svg-ink)">• Semáforo Git e actividade 14d</text>
+    <text x="26" y="204" font-family="var(--font-sans)" font-size="10" fill="var(--svg-ink)">• Auditoría teito &lt;= 2.000w</text>
+    <text x="26" y="220" font-family="var(--font-sans)" font-size="10" fill="var(--svg-ink)">• Prompt CLI en 1 clic</text>
+  </g>
+
+  <!-- Connector 2 -> 3 -->
+  <line x1="591" y1="190" x2="626" y2="190" stroke="var(--terra)" stroke-width="2" marker-end="url(#arr-terra)"/>
+
+  <!-- PILLAR 3: 3-2-1 HYBRID SYNC & RGPD -->
+  <g transform="translate(630, 66)">
+    <rect width="262" height="248" rx="10" fill="var(--svg-bg)" stroke="var(--terra)" stroke-width="1.6"/>
+    <rect width="262" height="36" rx="10" fill="var(--terra-soft)"/>
+    <text x="16" y="23" font-family="var(--font-mono)" font-size="11.5" font-weight="700" fill="var(--terra)">03 · BACKUP 3-2-1 RGPD</text>
+
+    <rect x="16" y="50" width="230" height="52" rx="6" fill="var(--svg-panel)" stroke="var(--border-default)"/>
+    <text x="26" y="69" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--accent)">GIT · GITHUB PRIVAT</text>
+    <text x="26" y="87" font-family="var(--font-sans)" font-size="10" fill="var(--svg-muted)">Código, skills, perfil e notas</text>
+
+    <rect x="16" y="112" width="230" height="54" rx="6" fill="var(--terra-soft)" stroke="var(--terra)"/>
+    <text x="26" y="131" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--terra)">RCLONE · RGPD / SECRETS</text>
+    <text x="26" y="149" font-family="var(--font-sans)" font-size="10" fill="var(--svg-ink)">.env, MCP e datos alumnado (.xlsx/.csv)</text>
+
+    <rect x="16" y="176" width="230" height="56" rx="6" fill="var(--green-soft)" stroke="var(--green)"/>
+    <text x="26" y="195" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--green)">NODE 24/7 · BTRFS / ZFS</text>
+    <text x="26" y="213" font-family="var(--font-sans)" font-size="10" fill="var(--svg-ink)">NAS / Mini-PC / RPi cada 15m</text>
+  </g>
+
+  <!-- Bottom unified device bar -->
+  <rect x="28" y="330" width="864" height="42" rx="8" fill="var(--svg-bg)" stroke="var(--border-default)"/>
+  <text x="460" y="355" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="600" fill="var(--svg-ink)">SOBREMESA  &lt;---&gt;  PORTÁTIL (1 clic)  &lt;---&gt;  NODO 24/7 (NAS / Mini-PC / RPi)  &lt;---&gt;  MÓBIL (VPN)</text>
+</svg>
+      <figcaption>Figura 1. Blueprint dos tres piares complementarios: Memoria Acoutada (3 capas + arquivo frío), Coordinador Determinista (scan_projects.py) e Sincronización Híbrida 3-2-1 con devasa RGPD.</figcaption>
+    </figure>
+
+    <section>
+      <h2>Por que esta arquitectura e como complementa «Memoria expandida»</h2>
+      <p>O ecosistema de <strong>Memoria expandida</strong> de Juan José de Haro resolveu un problema fundamental: evitar a amnesia dos axentes dentro dun ordenador compartindo perfil, notas e wiki entre ferramentas como Antigravity, Claude Code ou Codex.</p><p>Cando o volume medra ata decenas de proxectos reais —no meu caso, <strong>51 proxectos activos</strong> entre aplicacións educativas, xogos de aula, automatización doméstica e utilidades persoais traballando con <strong>Antigravity (AGY CLI)</strong>—, aparecen tres retos novos: ficheiros de estado que se inflan ata miles de palabras, perda de visibilidade global sobre centos de tarefas pendentes e o risco crítico de sincronizar equipos sen expoñer nunca datos escolares (RGPD) nin chaves privadas en GitHub.</p><p>Esta guía documenta unha arquitectura modular, probada en produción e <strong>agnóstica de ferramenta</strong>: podes aplicala con <strong>AGY CLI, Claude Code, Codex ou Gemini CLI</strong> e adoptar dela só o nivel que realmente precises.</p>
+    </section>
+
+    <section>
+      <h2>Comeza co teu axente en 1 clic</h2>
+      <p>Copia calquera destas indicacións no teu axente de escritorio. A primeira non modifica nada: só audita o teu equipo e valora se encaixa contigo.</p>
+      <div class="tabs-bar" role="tablist"><button type="button" class="tab-trigger" role="tab" id="btn-tab-audit" aria-controls="panel-tab-audit" aria-selected="true">1. Auditar o meu sistema</button><button type="button" class="tab-trigger" role="tab" id="btn-tab-install" aria-controls="panel-tab-install" aria-selected="false">2. Implantar o Kit</button><button type="button" class="tab-trigger" role="tab" id="btn-tab-update" aria-controls="panel-tab-update" aria-selected="false">3. Comprobar versión</button></div>
+      <div class="tab-panel" role="tabpanel" id="panel-tab-audit" aria-labelledby="btn-tab-audit"><div class="prompt-box">
+  <div class="prompt-head">
+    <span class="prompt-title">Prompt de auditoría en lectura pura (recomendado para comezar)</span>
+    <button type="button" class="copy-btn" data-copy-target="pr-tab-audit" data-copied="Copiado!">Copiar</button>
+  </div>
+  <pre class="prompt-body" id="pr-tab-audit" tabindex="0">Consulta a arquitectura publicada en https://elcordones.github.io/arquitectura-workspace-ia/LLMS.md.
+Audita o meu workspace actual EN MODO SÓ LECTURA (sen crear nin modificar ningún ficheiro):
+1) Conta cantos proxectos teño e que tamaño (en palabras) teñen os meus ficheiros de estado ou instrucións.
+2) Detecta se teño ficheiros sensibles (.env, .xlsx, .csv, .db) expostos sen .gitignore_global.
+3) Valora de xeito honesto cal dos 4 niveis modulares me convén adoptar (Nivel 1, 2, 3 ou 4) e que partes NON preciso.</pre>
+</div></div><div class="tab-panel" role="tabpanel" id="panel-tab-install" aria-labelledby="btn-tab-install" hidden><div class="prompt-box">
+  <div class="prompt-head">
+    <span class="prompt-title">Prompt de implantación modular guiada (v1.0.0)</span>
+    <button type="button" class="copy-btn" data-copy-target="pr-tab-install" data-copied="Copiado!">Copiar</button>
+  </div>
+  <pre class="prompt-body" id="pr-tab-install" tabindex="0">Quero implantar a Arquitectura de Workspace IA adaptada a min.
+Descarga https://elcordones.github.io/arquitectura-workspace-ia/kit/arquitectura-workspace-ia-kit.zip, descomprímeo nun cartafol temporal, le enteiro INSTALACIO_IA.md e revisa os scripts antes de executar nada.
+Pregúntame que nivel modular quero implantar e só os datos que non poidas deducir do meu equipo.</pre>
+</div></div><div class="tab-panel" role="tabpanel" id="panel-tab-update" aria-labelledby="btn-tab-update" hidden><div class="prompt-box">
+  <div class="prompt-head">
+    <span class="prompt-title">Prompt de verificación e actualización segura</span>
+    <button type="button" class="copy-btn" data-copy-target="pr-tab-update" data-copied="Copiado!">Copiar</button>
+  </div>
+  <pre class="prompt-body" id="pr-tab-update" tabindex="0">Comproba https://elcordones.github.io/arquitectura-workspace-ia/VERSION.json e compárao coa miña instalación local.
+Se hai unha versión nova, le novetats.md e ACTUALITZACIO_IA.md, resúmeme os cambios e pídeme confirmación antes de actualizar scripts, conservando intactos o meu perfil, notas e proxectos.</pre>
+</div></div>
+    </section>
+
+    <section>
+      <h2>Explora cada peza da arquitectura</h2>
+      <div class="grid-2"><article class="card"><span class="card-tag ">01 · MEMORIA</span><h3><a href="memoria.html">Memoria acoutada e notas compartidas</a></h3><p>Regra 350 / 400 / 2.000 palabras, rotación lossless a HISTORIC_SESSIONS.md e por que ter 50 proxectos non multiplica o consumo de contexto.</p></article><article class="card"><span class="card-tag ">02 · GOBERNANZA</span><h3><a href="coordinador.html">Coordinador do Workspace (+ Demo)</a></h3><p>Un só script Python sen dependencias xera JSON, Markdown e Dashboard HTML con semáforo Git, auditoría e prompt CLI en 1 clic.</p></article><article class="card"><span class="card-tag terra">03 · SEGURIDADE</span><h3><a href="sincronitzacio.html">Sincronización 3-2-1 e blindaxe RGPD</a></h3><p>Dobre canle GitHub Privado + rclone, .gitignore_global, opcións de nodo 24/7 (NAS Synology/QNAP, Mini-PC, Raspberry Pi) e snapshots Btrfs/ZFS.</p></article><article class="card"><span class="card-tag green">04 · DECISIÓN</span><h3><a href="diagnostic.html">Autodiagnose interactiva e Prompts</a></h3><p>Test de 7 preguntas para decidir unha adopción parcial ou total + xerador de prompt á medida para calquera axente de escritorio.</p></article></div>
+    </section>
+    
+  </main>
+
+  <footer class="app-footer">
+    <div class="footer-content">
+      <div class="footer-badge">
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" title="Creative Commons BY-SA 4.0">
+          <img src="https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-sa.svg" alt="CC BY-SA 4.0" width="88" height="31" />
+        </a>
+      </div>
+      <p class="footer-line1">© David Cordones · 2026</p>
+      <p class="footer-line2">
+        Licenza do código: AGPL v3 · Contido: CC BY-SA 4.0 ·
+        <a href="https://jjdeharo.github.io/miae/gl/" target="_blank" rel="noopener noreferrer">Elaborado con IA · Nivel 4 do MIAE 2.1 (Cocreación)</a>
+      </p>
+      <p>Inspirado no ecosistema de Memoria expandida e no marco MIAE de Juan José de Haro, e contrastado coa comunidade docente.</p>
+      <div class="footer-links">
+        <a href="index.md">Esta páxina en Markdown</a>
+        <a href="../LLMS.md">Índice para axentes (LLMS.md)</a>
+        <a href="../kit/arquitectura-workspace-ia-kit.zip">Descargar Kit (.zip)</a>
+        <a href="../VERSION.json">VERSION.json (v1.0.0)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>

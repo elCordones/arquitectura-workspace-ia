@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="eu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Berritasunak eta Bertsioen Erregistroa · AA Lan-eremuaren Arkitektura</title>
+  <meta name="description" content="Bertsioen historikoa (v1.0.0), VERSION.json bidezko kontrol automatikoa eta agenteentzako eguneratze seguruaren prozedura." />
+  <link rel="canonical" href="https://elcordones.github.io/arquitectura-workspace-ia/eu/novetats.html" />
+  <link rel="alternate" hreflang="ca" href="https://elcordones.github.io/arquitectura-workspace-ia/ca/novetats.html" />
+  <link rel="alternate" hreflang="es" href="https://elcordones.github.io/arquitectura-workspace-ia/es/novetats.html" />
+  <link rel="alternate" hreflang="gl" href="https://elcordones.github.io/arquitectura-workspace-ia/gl/novetats.html" />
+  <link rel="alternate" hreflang="eu" href="https://elcordones.github.io/arquitectura-workspace-ia/eu/novetats.html" />
+  <link rel="alternate" hreflang="en" href="https://elcordones.github.io/arquitectura-workspace-ia/en/novetats.html" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Joan eduki nagusira</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <rect width="64" height="64" rx="14" fill="var(--accent)"/>
+  <path d="M32 10L52 21V43L32 54L12 43V21L32 10Z" stroke="var(--accent-ink)" stroke-width="2.5" stroke-linejoin="round" opacity="0.9"/>
+  <path d="M32 10V32M32 32L52 21M32 32L12 21" stroke="var(--accent-ink)" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+  <path d="M20 38L32 45L44 38" stroke="var(--terra)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="32" cy="32" r="3.6" fill="var(--terra)"/>
+</svg>
+        <span>AA Lan-eremuaren Arkitektura</span>
+        <span class="brand-ver">v1.0.0</span>
+      </a>
+      <div class="header-tools">
+        <nav class="lang-nav" aria-label="Language"><a href="../ca/novetats.html" hreflang="ca">CA</a><a href="../es/novetats.html" hreflang="es">ES</a><a href="../gl/novetats.html" hreflang="gl">GL</a><a href="../eu/novetats.html" hreflang="eu" aria-current="page">EU</a><a href="../en/novetats.html" hreflang="en">EN</a></nav>
+        <button id="theme-toggle" class="theme-btn" type="button" data-label-dark="Iluna" data-label-light="Argia">☾</button>
+      </div>
+    </div>
+    <nav class="main-nav" aria-label="Primary">
+      <div class="main-nav-inner"><a href="index.html">Ikuspegi orokorra</a><a href="memoria.html">Memoria mugatua</a><a href="coordinador.html">Koordinatzailea</a><a href="sincronitzacio.html">3-2-1 Babeskopia eta DBEO</a><a href="diagnostic.html">Autodiagnosia eta Promptak</a><a href="maduresa.html">Heldutasuna eta MIAE</a><a href="novetats.html" aria-current="page">Berritasunak v1.0</a></div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="page-main">
+    
+    <section class="hero">
+      <span class="eyebrow">BERTSIOEN KONTROLA · SEMVER</span>
+      <h1>Berritasunen eta Bertsioen Erregistroa</h1>
+      <p class="lead">Gida honek eta bere kitak bertsionatze semantikoa (MAJOR.MINOR.PATCH) erabiltzen dute, VERSION.json fitxategian argitaratua, zure agenteak segundo batean egiazta dezan hobekuntzarik dagoen.</p>
+    </section>
+
+    <section>
+      <div class="prompt-box">
+  <div class="prompt-head">
+    <span class="prompt-title">Azken bertsioa duzun egiaztatzeko prompt azkarra</span>
+    <button type="button" class="copy-btn" data-copy-target="pr-check-ver" data-copied="Kopiatuta!">Kopiatu</button>
+  </div>
+  <pre class="prompt-body" id="pr-check-ver" tabindex="0">Kontsultatu https://elcordones.github.io/arquitectura-workspace-ia/VERSION.json eta https://elcordones.github.io/arquitectura-workspace-ia/eu/novetats.md. Esan iezadazu zein den argitaratutako azken bertsioa, zer dakarkion nire egungo konfigurazioari eta merezi duen nire scan_projects.py scripta edo nire txantiloiak eguneratzea.</pre>
+</div>
+    </section>
+
+    <section>
+      <article class="card mt-1"><span class="card-tag">v1.0.0 · 2026-12-07</span><h3>Hasierako argitalpen eleaniztuna eta Kit Erreplikagarria</h3><ul><li>Argitalpen osoa 5 hizkuntzatan (Katalana, Gaztelania, Galiziera, Euskara eta Ingelesa), agenteentzako Markdown bertsio paraleloarekin (LLMS.md eta orri bakoitzeko .md).</li><li>3 geruzako memoria mugatuaren zehaztapena (350 / 400 / 2.000 hitz) + galera gabeko HISTORIC_SESSIONS.md artxibo hotza.</li><li>scan_projects.py garbituaren argitalpena (0 mendekotasun), Git semaforoarekin, 14 eguneko jarduerarekin, 2.000 hitzeko mugaren auditoriarekin, extra-projects.json euskarriarekin eta CLI promptaren botoiarekin.</li><li>Koordinatzailearen zuzeneko demo interaktiboa fikziozko 10 proiekturekin eta 7 galderako Autodiagnosi Galdetegia neurrira egindako prompt-sortzailearekin.</li><li>Hardware anitzeko dokumentazioa 24/7 nodorako (Synology/QNAP/TrueNAS NASa, Linux Mini-PCa, Raspberry Pi edo zerbitzaririk gabeko modua) eta MIAE 2.1 4. mailako adierazpen gardena.</li></ul></article>
+    </section>
+    
+  </main>
+
+  <footer class="app-footer">
+    <div class="footer-content">
+      <div class="footer-badge">
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" title="Creative Commons BY-SA 4.0">
+          <img src="https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-sa.svg" alt="CC BY-SA 4.0" width="88" height="31" />
+        </a>
+      </div>
+      <p class="footer-line1">© David Cordones · 2026</p>
+      <p class="footer-line2">
+        Kodearen lizentzia: AGPL v3 · Edukia: CC BY-SA 4.0 ·
+        <a href="https://jjdeharo.github.io/miae/eu/" target="_blank" rel="noopener noreferrer">AArekin landua · MIAE 2.1eko 4. maila (Kosorkuntza)</a>
+      </p>
+      <p>Juan José de Haroren «Memoria hedatua» ekosisteman eta MIAE esparruan inspiratua, eta irakasle-komunitatearekin kontrastatua.</p>
+      <div class="footer-links">
+        <a href="novetats.md">Orri hau Markdown formatuan</a>
+        <a href="../LLMS.md">Agenteentzako aurkibidea (LLMS.md)</a>
+        <a href="../kit/arquitectura-workspace-ia-kit.zip">Deskargatu Kita (.zip)</a>
+        <a href="../VERSION.json">VERSION.json (v1.0.0)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>

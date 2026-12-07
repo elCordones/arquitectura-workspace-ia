@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="eu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bilakaera, Heldutasun-egoera eta MIAE 2.1 · AA Lan-eremuaren Arkitektura</title>
+  <meta name="description" content="Benetako bilakaeraren kontakizun didaktikoa, osagai bakoitzaren heldutasun-matrize zintzoa eta MIAE 2.1 esparruaren araberako adierazpen gardena." />
+  <link rel="canonical" href="https://elcordones.github.io/arquitectura-workspace-ia/eu/maduresa.html" />
+  <link rel="alternate" hreflang="ca" href="https://elcordones.github.io/arquitectura-workspace-ia/ca/maduresa.html" />
+  <link rel="alternate" hreflang="es" href="https://elcordones.github.io/arquitectura-workspace-ia/es/maduresa.html" />
+  <link rel="alternate" hreflang="gl" href="https://elcordones.github.io/arquitectura-workspace-ia/gl/maduresa.html" />
+  <link rel="alternate" hreflang="eu" href="https://elcordones.github.io/arquitectura-workspace-ia/eu/maduresa.html" />
+  <link rel="alternate" hreflang="en" href="https://elcordones.github.io/arquitectura-workspace-ia/en/maduresa.html" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Joan eduki nagusira</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <rect width="64" height="64" rx="14" fill="var(--accent)"/>
+  <path d="M32 10L52 21V43L32 54L12 43V21L32 10Z" stroke="var(--accent-ink)" stroke-width="2.5" stroke-linejoin="round" opacity="0.9"/>
+  <path d="M32 10V32M32 32L52 21M32 32L12 21" stroke="var(--accent-ink)" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+  <path d="M20 38L32 45L44 38" stroke="var(--terra)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="32" cy="32" r="3.6" fill="var(--terra)"/>
+</svg>
+        <span>AA Lan-eremuaren Arkitektura</span>
+        <span class="brand-ver">v1.0.0</span>
+      </a>
+      <div class="header-tools">
+        <nav class="lang-nav" aria-label="Language"><a href="../ca/maduresa.html" hreflang="ca">CA</a><a href="../es/maduresa.html" hreflang="es">ES</a><a href="../gl/maduresa.html" hreflang="gl">GL</a><a href="../eu/maduresa.html" hreflang="eu" aria-current="page">EU</a><a href="../en/maduresa.html" hreflang="en">EN</a></nav>
+        <button id="theme-toggle" class="theme-btn" type="button" data-label-dark="Iluna" data-label-light="Argia">☾</button>
+      </div>
+    </div>
+    <nav class="main-nav" aria-label="Primary">
+      <div class="main-nav-inner"><a href="index.html">Ikuspegi orokorra</a><a href="memoria.html">Memoria mugatua</a><a href="coordinador.html">Koordinatzailea</a><a href="sincronitzacio.html">3-2-1 Babeskopia eta DBEO</a><a href="diagnostic.html">Autodiagnosia eta Promptak</a><a href="maduresa.html" aria-current="page">Heldutasuna eta MIAE</a><a href="novetats.html">Berritasunak v1.0</a></div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="page-main">
+    
+    <section class="hero">
+      <span class="eyebrow">GARDENTASUN TEKNIKO ETA PEDAGOGIKOA</span>
+      <h1>Bilakaera Prozesua, Egungo Heldutasuna eta MIAE 2.1 Esparrua</h1>
+      <p class="lead">Arkitektura bat benetan erabilgarria da bidean zer huts egin duen, egunerokoan zer dagoen finkatuta eta zer jarraitzen duen esplorazio-fasean ere azaltzen badu.</p>
+    </section>
+
+    <section>
+      <h2>Nola bilakatu den sistema (2 geruzatik egungo arkitekturara)</h2>
+      <div class="grid-2"><article class="card"><span class="card-tag">1. fasea · Oinarrizko jarraipena</span><p>Proiektu bakoitzeko PROJECT_STATUS.md fitxategi bat eta arau globalak GEMINI.md fitxategian. Proiektu bakoitzaren barruko testuinguru-galera konpontzen du, baina aurkibide globalik eta tamaina-mugarik gabe.</p></article><article class="card"><span class="card-tag">2. fasea · Ekipo anitzeko 3-2-1 sinkronizazioa</span><p>Mahaigainekoaren eta irakasle-eramangarriaren artean aldatzean, .git gaineko bezero generikoak baztertu eta kanal bikoitza (GitHub Pribatua + rclone DBEO) hartzen da, Dockerren dabilen 24/7 etxeko nodo batekin.</p></article><article class="card"><span class="card-tag">3. fasea · Gobernantza bisuala (Koordinatzailea)</span><p>50 proiekturekin karpetak jada ez dira nahikoa: scan_projects.py sortzen da egoera, Git osasuna, 14 eguneko jarduera, lehentasunezko atazak eta CLI promptak HTML estatiko batean indexatzeko.</p></article><article class="card"><span class="card-tag">4. fasea · Memoria mugatua (300 / 2.000 hitz)</span><p>Sistema Juanjo de Haroren Memoria hedatuarekin kontrastatuz eta benetako lan-eremua neurtuz (16.000 hitz proiektu bakar batean!), PROFILE.md + notes/INDEX.md, Auditoriako muga automatikoa eta galera gabeko errotazioa gehitzen dira.</p></article></div>
+    </section>
+
+    <section>
+      <h2>Osagai bakoitzaren egungo heldutasun-egoera</h2>
+      <div class="table-wrap"><table><thead><tr><th>Osagaia</th><th>Egoera</th><th>Benetako ebidentzia</th><th>Oharrak / Mugak</th></tr></thead><tbody><tr><td><strong>Taxonomia laua + PROJECT_STATUS.md mugarekin</strong></td><td><span class="status-pill status-prod">🟢 Ekoizpen finkatua</span></td><td>51/51 proiektu indexatuta, muga automatikoki auditatuta</td><td>Saioa ixtean HISTORIC_SESSIONS.md fitxategian artxibatzeko diziplina eskatzen du.</td></tr><tr><td><strong>Profila eta Ohar partekatuak (&lt;= 400w)</strong></td><td><span class="status-pill status-prod">🟢 Ekoizpen finkatua</span></td><td>327 hitz batera Git bidez sinkronizatuta</td><td>Ohar luzeak notes/&lt;gaia&gt;.md fitxategietara mugitzea komeni da 400w ez gainditzeko.</td></tr><tr><td><strong>Lan-eremuaren Koordinatzailea (scan_projects.py)</strong></td><td><span class="status-pill status-prod">🟢 Ekoizpen finkatua</span></td><td>HTML + MD + JSON ~10 segundotan 51 biltegitarako, 0 mendekotasun</td><td>Estatikoa (irakurketa hutsa); edizioak CLI agentearen esku uzten dira.</td></tr><tr><td><strong>GitHub Pribatua + rclone DBEO kanal bikoitza</strong></td><td><span class="status-pill status-wip">🟡 Trantsizio operatiboan</span></td><td>Eguneroko sinkronizazio egonkorra PC, eramangarri eta NASean</td><td>2026an zehar Google Cloud-eko OAuth Client ID propiora migratu behar da.</td></tr><tr><td><strong>24/7 Docker nodoa + Btrfs snapshotak</strong></td><td><span class="status-pill status-prod">🟢 Ekoizpen finkatua</span></td><td>15 minuturoko zikloak martxan</td><td>Berdin aplika daiteke Linux Mini-PC edo Raspberry Pi batean.</td></tr><tr><td><strong>Koordinatzailearen mugikorreko bisorea VPN bidez (Tailscale)</strong></td><td><span class="status-pill status-next">🔵 Ibilbide-orria</span></td><td>HTMLa mugikorreko PWA gisa egokituta dago jada</td><td>Sare pribatura soilik irekitako irakurketa hutseko nginx edukiontzia egiteke.</td></tr><tr><td><strong>Elkarrizketen tokiko bilatzailea (transcript.jsonl)</strong></td><td><span class="status-pill status-next">🔵 Ibilbide-orria</span></td><td>Diseinu-fasean</td><td>Erabaki zaharrak bilatzeko aukera emango du elkarrizketak testuinguruan kargatu gabe.</td></tr></tbody></table></div>
+    </section>
+
+    <section>
+      <h2>MIAE 2.1 esparruaren araberako AA erabilera-adierazpena</h2>
+      <p>Juan José de Haroren <strong>AA sortzailea integratzeko esparruari (MIAE 2.1)</strong> jarraituz, osagaikako benetako lan-banaketa deklaratzen dugu, eta ez etiketa generiko soil bat:</p>
+      <div class="grid-2"><article class="card"><span class="card-tag terra">4. maila · Kosorkuntza (Globala)</span><p>Arkitektura David Cordonesen 50 proiektu baino gehiago operatzeko benetako esperientziatik sortzen da, agentearekin (AGY CLI) egindako norabide biko elkarrizketa iteratibo bidez auditatua, kontrastatua eta findua. Egileak hartzen ditu erabaki tekniko, pribatutasuneko, irismeneko eta baliozkotzeko guztiak.</p></article><article class="card"><span class="card-tag terra">4.–5. maila · Sorkuntzan ikuskaritza teknikoa</span><p>Sortzaile estatikoaren idazketa, SVG diagrama bektorialak eta 5 hizkuntzatako egokitzapena AAren laguntza aurreratuarekin landu dira, zehaztapenaren, berrikuspenaren, pribatutasun-auditoriaren eta azken giza baliozkotzearen pean.</p></article></div>
+      <div class="cta-row mt-1">
+        <a class="btn btn-secondary" href="https://jjdeharo.github.io/miae/eu/" target="_blank" rel="noopener noreferrer">Kontsultatu MIAE 2.1 esparru ofiziala →</a>
+      </div>
+    </section>
+    
+  </main>
+
+  <footer class="app-footer">
+    <div class="footer-content">
+      <div class="footer-badge">
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" title="Creative Commons BY-SA 4.0">
+          <img src="https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-sa.svg" alt="CC BY-SA 4.0" width="88" height="31" />
+        </a>
+      </div>
+      <p class="footer-line1">© David Cordones · 2026</p>
+      <p class="footer-line2">
+        Kodearen lizentzia: AGPL v3 · Edukia: CC BY-SA 4.0 ·
+        <a href="https://jjdeharo.github.io/miae/eu/" target="_blank" rel="noopener noreferrer">AArekin landua · MIAE 2.1eko 4. maila (Kosorkuntza)</a>
+      </p>
+      <p>Juan José de Haroren «Memoria hedatua» ekosisteman eta MIAE esparruan inspiratua, eta irakasle-komunitatearekin kontrastatua.</p>
+      <div class="footer-links">
+        <a href="maduresa.md">Orri hau Markdown formatuan</a>
+        <a href="../LLMS.md">Agenteentzako aurkibidea (LLMS.md)</a>
+        <a href="../kit/arquitectura-workspace-ia-kit.zip">Deskargatu Kita (.zip)</a>
+        <a href="../VERSION.json">VERSION.json (v1.0.0)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>

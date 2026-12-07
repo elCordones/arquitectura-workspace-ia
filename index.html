@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arquitectura de Workspace IA (v1.0.0)</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <script>
+    (function () {
+      if (window.location.search.indexOf("choose=1") !== -1) return;
+      var nav = (navigator.language || "ca").toLowerCase().slice(0, 2);
+      var supported = ["ca", "es", "gl", "eu", "en"];
+      var target = supported.indexOf(nav) !== -1 ? nav : "ca";
+      window.location.replace(target + "/index.html");
+    })();
+  </script>
+</head>
+<body>
+  <main class="page-main">
+    <span class="eyebrow">WORKSPACE ARCHITECTURE · v1.0.0</span>
+    <h1>Arquitectura de Workspace IA</h1>
+    <p class="lead">Tria el teu idioma / Elige tu idioma / Escolle o teu idioma / Aukeratu hizkuntza / Choose your language:</p>
+    <div class="grid-3"><a class="card" style="text-decoration:none;" href="ca/index.html"><span class="card-tag">CA</span><h3>Català</h3><p>Memòria acotada, coordinador determinista i backup 3-2-1 RGPD per a agents d&#x27;escriptori</p></a><a class="card" style="text-decoration:none;" href="es/index.html"><span class="card-tag">ES</span><h3>Castellano</h3><p>Memoria acotada, coordinador determinista y backup 3-2-1 RGPD para agentes de escritorio</p></a><a class="card" style="text-decoration:none;" href="gl/index.html"><span class="card-tag">GL</span><h3>Galego</h3><p>Memoria acoutada, coordinador determinista e backup 3-2-1 RGPD para axentes de escritorio</p></a><a class="card" style="text-decoration:none;" href="eu/index.html"><span class="card-tag">EU</span><h3>Euskara</h3><p>Memoria mugatua, koordinatzaile determinista eta 3-2-1 DBEO babeskopia mahaigaineko agenteentzat</p></a><a class="card" style="text-decoration:none;" href="en/index.html"><span class="card-tag">EN</span><h3>English</h3><p>Bounded memory, deterministic coordinator, and GDPR 3-2-1 backup for desktop agents</p></a></div>
+  </main>
+</body>
+</html>

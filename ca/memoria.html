@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Memòria Acotada i Notes Compartides · Arquitectura de Workspace IA</title>
+  <meta name="description" content="Sistema de 3 capes actives amb sostre de paraules (350 / 400 / 2.000) i arxiu fred sota demanda per evitar la degradació del context." />
+  <link rel="canonical" href="https://elcordones.github.io/arquitectura-workspace-ia/ca/memoria.html" />
+  <link rel="alternate" hreflang="ca" href="https://elcordones.github.io/arquitectura-workspace-ia/ca/memoria.html" />
+  <link rel="alternate" hreflang="es" href="https://elcordones.github.io/arquitectura-workspace-ia/es/memoria.html" />
+  <link rel="alternate" hreflang="gl" href="https://elcordones.github.io/arquitectura-workspace-ia/gl/memoria.html" />
+  <link rel="alternate" hreflang="eu" href="https://elcordones.github.io/arquitectura-workspace-ia/eu/memoria.html" />
+  <link rel="alternate" hreflang="en" href="https://elcordones.github.io/arquitectura-workspace-ia/en/memoria.html" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Anar al contingut principal</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <rect width="64" height="64" rx="14" fill="var(--accent)"/>
+  <path d="M32 10L52 21V43L32 54L12 43V21L32 10Z" stroke="var(--accent-ink)" stroke-width="2.5" stroke-linejoin="round" opacity="0.9"/>
+  <path d="M32 10V32M32 32L52 21M32 32L12 21" stroke="var(--accent-ink)" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+  <path d="M20 38L32 45L44 38" stroke="var(--terra)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="32" cy="32" r="3.6" fill="var(--terra)"/>
+</svg>
+        <span>Arquitectura de Workspace IA</span>
+        <span class="brand-ver">v1.0.0</span>
+      </a>
+      <div class="header-tools">
+        <nav class="lang-nav" aria-label="Language"><a href="../ca/memoria.html" hreflang="ca" aria-current="page">CA</a><a href="../es/memoria.html" hreflang="es">ES</a><a href="../gl/memoria.html" hreflang="gl">GL</a><a href="../eu/memoria.html" hreflang="eu">EU</a><a href="../en/memoria.html" hreflang="en">EN</a></nav>
+        <button id="theme-toggle" class="theme-btn" type="button" data-label-dark="Fosc" data-label-light="Clar">☾</button>
+      </div>
+    </div>
+    <nav class="main-nav" aria-label="Primary">
+      <div class="main-nav-inner"><a href="index.html">Visió general</a><a href="memoria.html" aria-current="page">Memòria acotada</a><a href="coordinador.html">Coordinador</a><a href="sincronitzacio.html">Backup 3-2-1 i RGPD</a><a href="diagnostic.html">Autodiagnosi i Prompts</a><a href="maduresa.html">Maduresa i MIAE</a><a href="novetats.html">Novetats v1.0</a></div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="page-main">
+    
+    <section class="hero">
+      <span class="eyebrow">PILAR 01 · GESTIÓ DEL CONTEXT</span>
+      <h1>Memòria Acotada en 3 Capes i Notes Compartides</h1>
+      <p class="lead">Tenir 50 projectes no satura la memòria d&#x27;un agent perquè no es llegeixen tots alhora. El perill real és un únic PROJECT_STATUS.md que creix sense fre sessió rere sessió.</p>
+    </section>
+
+    <figure class="diagram-figure">
+      <svg viewBox="0 0 920 360" role="img" aria-labelledby="mem-svg-t mem-svg-d" xmlns="http://www.w3.org/2000/svg">
+  <title id="mem-svg-t">Corba d&#x27;acumulació de context vs sostre de 2.000 paraules</title>
+  <desc id="mem-svg-d">Comparació entre creixement il·limitat fins a 16.000 paraules i rotació lossless a 1.705 paraules.</desc>
+  <rect x="0" y="0" width="920" height="360" rx="10" fill="var(--svg-panel)"/>
+
+  <!-- Left panel: Unbounded bloat vs Bounded ceiling chart -->
+  <g transform="translate(26, 24)">
+    <rect width="464" height="312" rx="10" fill="var(--svg-bg)" stroke="var(--border-default)"/>
+    <text x="20" y="30" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--terra)">CAS REAL ANONIMITZAT · CREIXEMENT VS ROTACIÓ</text>
+
+    <!-- Axes -->
+    <line x1="64" y1="60" x2="64" y2="258" stroke="var(--svg-line)" stroke-width="1.4"/>
+    <line x1="64" y1="258" x2="438" y2="258" stroke="var(--svg-line)" stroke-width="1.4"/>
+
+    <!-- 2000w ceiling dashed line -->
+    <line x1="64" y1="226" x2="438" y2="226" stroke="var(--green)" stroke-width="1.6" stroke-dasharray="6 4"/>
+    <text x="56" y="230" text-anchor="end" font-family="var(--font-mono)" font-size="9.5" font-weight="700" fill="var(--green)">2k w</text>
+    <text x="56" y="74" text-anchor="end" font-family="var(--font-mono)" font-size="9.5" fill="var(--terra)">16k w</text>
+    <text x="56" y="152" text-anchor="end" font-family="var(--font-mono)" font-size="9.5" fill="var(--svg-muted)">8k w</text>
+
+    <!-- Unbounded red curve (real case: 1k -> 16k words over 33 sessions) -->
+    <path d="M 70 245 C 145 235, 220 198, 290 142 C 345 100, 385 80, 424 72" fill="none" stroke="var(--terra)" stroke-width="3"/>
+    <circle cx="424" cy="72" r="5" fill="var(--terra)"/>
+    <rect x="292" y="54" width="122" height="24" rx="5" fill="var(--terra-soft)" stroke="var(--terra)"/>
+    <text x="353" y="70" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--terra)">16.000w (871 ln)</text>
+
+    <!-- Bounded teal/green sawtooth curve staying under 2000w -->
+    <path d="M 70 245 L 145 230 L 155 242 L 240 228 L 250 241 L 340 228 L 350 240 L 424 231" fill="none" stroke="var(--green)" stroke-width="2.8"/>
+    <circle cx="424" cy="231" r="5" fill="var(--green)"/>
+    <rect x="288" y="192" width="136" height="24" rx="5" fill="var(--green-soft)" stroke="var(--green)"/>
+    <text x="356" y="208" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--green)">1.705w (-89%)</text>
+
+    <text x="250" y="282" text-anchor="middle" font-family="var(--font-sans)" font-size="10.5" fill="var(--svg-muted)">Sessions de treball acumulades (33 sessions)</text>
+    <text x="20" y="300" font-family="var(--font-mono)" font-size="9.5" fill="var(--svg-muted)">Terracotta: sense sostre | Verd: rotació a HISTORIC_SESSIONS.md</text>
+  </g>
+
+  <!-- Right panel: 3 Active Bounded Layers + Cold Archive -->
+  <g transform="translate(508, 24)">
+    <rect width="386" height="312" rx="10" fill="var(--svg-bg)" stroke="var(--border-default)"/>
+    <text x="20" y="30" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--accent)">LES 3 CAPES ACTIVES + ARXIU FRED</text>
+
+    <rect x="20" y="48" width="346" height="52" rx="7" fill="var(--accent-soft)" stroke="var(--accent)"/>
+    <text x="34" y="70" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--accent)">L1 · GEMINI / CLAUDE / AGENTS.md</text>
+    <text x="34" y="88" font-family="var(--font-sans)" font-size="10.5" fill="var(--svg-ink)">~350w · Regles invariants de treball</text>
+
+    <rect x="20" y="110" width="346" height="54" rx="7" fill="var(--accent-soft)" stroke="var(--accent)"/>
+    <text x="34" y="132" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--accent)">L2 · PROFILE.md + notes/INDEX.md</text>
+    <text x="34" y="150" font-family="var(--font-sans)" font-size="10.5" fill="var(--svg-ink)">&lt;= 400w · Perfil i decisions entre projectes</text>
+
+    <rect x="20" y="174" width="346" height="56" rx="7" fill="var(--green-soft)" stroke="var(--green)"/>
+    <text x="34" y="196" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--green)">L3 · PROJECT_STATUS.md</text>
+    <text x="34" y="214" font-family="var(--font-sans)" font-size="10.5" fill="var(--svg-ink)">&lt;= 2.000w · Estat viu + Checkpoint + [ ]</text>
+
+    <rect x="20" y="242" width="346" height="52" rx="7" fill="var(--svg-panel)" stroke="var(--svg-line)" stroke-dasharray="5 3"/>
+    <text x="34" y="264" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--svg-muted)">COLD · HISTORIC_SESSIONS.md</text>
+    <text x="34" y="282" font-family="var(--font-sans)" font-size="10.5" fill="var(--svg-muted)">Actes antigues · 0 tokens en arrencar</text>
+  </g>
+</svg>
+      <figcaption>Figura 2. Evidència d&#x27;auditoria real (projecte d&#x27;automatització domèstica anonimitzat): la rotació lossless va passar de 16.000 paraules (871 línies) a 1.705 paraules (-89% de context en obrir sessió), arxivant 14.296 paraules a HISTORIC_SESSIONS.md.</figcaption>
+    </figure>
+
+    <section>
+      <h2>Anatomia de les 3 capes actives + arxiu fred</h2>
+      <div class="table-wrap"><table><thead><tr><th>Capa</th><th>Fitxers</th><th>Sostre</th><th>Quan es llegeix</th><th>Funció principal</th></tr></thead><tbody><tr><td>Capa 1 · Regles fixes</td><td>GEMINI.md / CLAUDE.md / AGENTS.md</td><td>~350 paraules</td><td>Sempre (arrencada)</td><td>Protocol de continuïtat, normes RGPD i regla del sostre.</td></tr><tr><td>Capa 2 · Experiència compartida</td><td>PROFILE.md + notes/INDEX.md</td><td>&lt;= 400 paraules</td><td>Sempre / transversal</td><td>Entorn operatiu, eines preferides i decisions vàlides per a tots els projectes.</td></tr><tr><td>Capa 3 · Estat viu de projecte</td><td>PROJECT_STATUS.md</td><td>&lt;= 2.000 paraules</td><td>Només en entrar al projecte</td><td>Especificacions vigents, última sessió, Checkpoint exacte i tasques [ ].</td></tr><tr><td>Arxiu fred (sense pèrdua)</td><td>HISTORIC_SESSIONS.md</td><td>Sense límit</td><td>Només sota demanda</td><td>Actes històriques i llistes [x] antigues. 0 tokens a l&#x27;inici de sessió.</td></tr></tbody></table></div>
+    </section>
+
+    <section>
+      <h2>Notes compartides entre projectes sense duplicacions</h2>
+      <p>Una correcció feta treballant en un projecte (per exemple: «no proposis botons de VS Code perquè treballo en CLI», o «cal migrar a OAuth propi per a rclone») ha de servir per a tots els altres projectes. Això viu dins del repositori central de configuració (<code>workspace-config/</code>) en dos fitxers ultracurts: <code>PROFILE.md</code> (~160 paraules) i <code>notes/INDEX.md</code> (~170 paraules).</p><p>Quan un apunt transversal creix més enllà de 5–8 línies, s'extreu a un fitxer específic dins <code>notes/&lt;tema&gt;.md</code> i a <code>INDEX.md</code> només hi queda una línia d'enllaç. Així el conjunt transversal es manté sempre al voltant de les <strong>300–400 paraules</strong>.</p>
+      <div class="callout terra">
+        <strong>El cas real de les 16.000 paraules (per què cal un sostre)</strong>
+        <p>En auditar el nostre propi workspace abans d'implantar el sostre, la mitjana dels 50 projectes era saludable (1.042 paraules), però un projecte molt actiu amb 33 sessions acumulades havia arribat a <strong>16.000 paraules (871 línies)</strong> i fins i tot contenia tasques duplicades literalment. En aplicar la rotació lossless cap a <code>HISTORIC_SESSIONS.md</code>, el fitxer viu va baixar a <strong>1.705 paraules</strong> conservant el 100% de l'històric consultable.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Rotació determinista vs «Agent del son» (dreaming nocturn)</h2>
+      <p>El model de <em>Memòria expandida</em> proposa un repàs diari amb IA que rellegeix converses i consolida les capes. És una idea excel·lent quan es combinen moltes converses informals.</p><p>En la nostra arquitectura orientem el manteniment de manera <strong>determinista i a cost zero de tokens</strong>: l'agent actualitza <code>PROJECT_STATUS.md</code> al tancament de sessió i <code>scan_projects.py</code> vigila automàticament si cap projecte supera les 2.000 paraules, destacant-lo a la pestanya <code>Auditoria</code> i afegint la instrucció de compactació al botó de prompt CLI. Tot queda sota supervisió humana directa.</p>
+    </section>
+    
+  </main>
+
+  <footer class="app-footer">
+    <div class="footer-content">
+      <div class="footer-badge">
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" title="Creative Commons BY-SA 4.0">
+          <img src="https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-sa.svg" alt="CC BY-SA 4.0" width="88" height="31" />
+        </a>
+      </div>
+      <p class="footer-line1">© David Cordones · 2026</p>
+      <p class="footer-line2">
+        Llicència del codi: AGPL v3 · Contingut: CC BY-SA 4.0 ·
+        <a href="https://jjdeharo.github.io/miae/ca/" target="_blank" rel="noopener noreferrer">Elaborat amb IA · Nivell 4 del MIAE 2.1 (Cocreació)</a>
+      </p>
+      <p>Inspirat en l&#x27;ecosistema de Memòria expandida i el marc MIAE de Juan José de Haro, i contrastat amb la comunitat docent.</p>
+      <div class="footer-links">
+        <a href="memoria.md">Aquesta pàgina en Markdown</a>
+        <a href="../LLMS.md">Índex per a agents (LLMS.md)</a>
+        <a href="../kit/arquitectura-workspace-ia-kit.zip">Descarregar Kit (.zip)</a>
+        <a href="../VERSION.json">VERSION.json (v1.0.0)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>

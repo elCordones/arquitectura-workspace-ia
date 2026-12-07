@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coordinador del Workspace · Arquitectura de Workspace IA</title>
+  <meta name="description" content="Taxonomía plana por prefijos, script Python sin dependencias y panel HTML/MD/JSON con semáforo Git, auditoría de salud y demo interactiva." />
+  <link rel="canonical" href="https://elcordones.github.io/arquitectura-workspace-ia/es/coordinador.html" />
+  <link rel="alternate" hreflang="ca" href="https://elcordones.github.io/arquitectura-workspace-ia/ca/coordinador.html" />
+  <link rel="alternate" hreflang="es" href="https://elcordones.github.io/arquitectura-workspace-ia/es/coordinador.html" />
+  <link rel="alternate" hreflang="gl" href="https://elcordones.github.io/arquitectura-workspace-ia/gl/coordinador.html" />
+  <link rel="alternate" hreflang="eu" href="https://elcordones.github.io/arquitectura-workspace-ia/eu/coordinador.html" />
+  <link rel="alternate" hreflang="en" href="https://elcordones.github.io/arquitectura-workspace-ia/en/coordinador.html" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Ir al contenido principal</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <rect width="64" height="64" rx="14" fill="var(--accent)"/>
+  <path d="M32 10L52 21V43L32 54L12 43V21L32 10Z" stroke="var(--accent-ink)" stroke-width="2.5" stroke-linejoin="round" opacity="0.9"/>
+  <path d="M32 10V32M32 32L52 21M32 32L12 21" stroke="var(--accent-ink)" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+  <path d="M20 38L32 45L44 38" stroke="var(--terra)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="32" cy="32" r="3.6" fill="var(--terra)"/>
+</svg>
+        <span>Arquitectura de Workspace IA</span>
+        <span class="brand-ver">v1.0.0</span>
+      </a>
+      <div class="header-tools">
+        <nav class="lang-nav" aria-label="Language"><a href="../ca/coordinador.html" hreflang="ca">CA</a><a href="../es/coordinador.html" hreflang="es" aria-current="page">ES</a><a href="../gl/coordinador.html" hreflang="gl">GL</a><a href="../eu/coordinador.html" hreflang="eu">EU</a><a href="../en/coordinador.html" hreflang="en">EN</a></nav>
+        <button id="theme-toggle" class="theme-btn" type="button" data-label-dark="Oscuro" data-label-light="Claro">☾</button>
+      </div>
+    </div>
+    <nav class="main-nav" aria-label="Primary">
+      <div class="main-nav-inner"><a href="index.html">Visión general</a><a href="memoria.html">Memoria acotada</a><a href="coordinador.html" aria-current="page">Coordinador</a><a href="sincronitzacio.html">Backup 3-2-1 y RGPD</a><a href="diagnostic.html">Autodiagnóstico y Prompts</a><a href="maduresa.html">Madurez y MIAE</a><a href="novetats.html">Novedades v1.0</a></div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="page-main">
+    
+    <section class="hero">
+      <span class="eyebrow">PILAR 02 · GOBERNANZA VISUAL Y PARA AGENTES</span>
+      <h1>El Coordinador del Workspace (scan_projects.py)</h1>
+      <p class="lead">Cuando gestionas decenas de carpetas, el problema ya no es programar, sino saber qué hay a medias, qué tiene cambios sin subir a Git y qué proyecto necesita mantenimiento documental.</p>
+      <div class="callout green">
+        <strong>Prueba el Coordinador ahora mismo (sin instalar nada)</strong>
+        <p>Hemos preparado una demo interactiva completa con 10 proyectos ficticios (incluido un proyecto que supera las 2.000 palabras, uno con cambios Git locales y uno de domótica solo-local).</p>
+        <div class="cta-row"><a class="btn btn-primary" href="demo.html">Abrir Demo Interactiva del Coordinador →</a></div>
+      </div>
+    </section>
+
+    <figure class="diagram-figure">
+      <svg viewBox="0 0 920 330" role="img" aria-labelledby="coord-svg-t coord-svg-d" xmlns="http://www.w3.org/2000/svg">
+  <title id="coord-svg-t">Pipeline de indexación triple de scan_projects.py</title>
+  <desc id="coord-svg-d">Carpetas con prefijos y proyectos locales indexados hacia JSON, Markdown y HTML.</desc>
+  <defs>
+    <marker id="c-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="920" height="330" rx="10" fill="var(--svg-panel)"/>
+
+  <!-- Left: Inputs (Flat taxonomy + external local) -->
+  <g transform="translate(24, 24)">
+    <rect width="246" height="282" rx="10" fill="var(--svg-bg)" stroke="var(--border-default)"/>
+    <text x="16" y="28" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--accent)">TAXONOMÍA PLANA (+50 PROY.)</text>
+
+    <rect x="16" y="44" width="214" height="36" rx="6" fill="var(--accent-soft)"/>
+    <text x="26" y="66" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--accent)">EDU - *  (31)</text>
+
+    <rect x="16" y="88" width="214" height="36" rx="6" fill="var(--svg-panel)" stroke="var(--border-default)"/>
+    <text x="26" y="110" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--svg-ink)">JOC - *  (7)</text>
+
+    <rect x="16" y="132" width="214" height="36" rx="6" fill="var(--green-soft)"/>
+    <text x="26" y="154" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--green)">NAS - *  (4)</text>
+
+    <rect x="16" y="176" width="214" height="36" rx="6" fill="var(--amber-soft)"/>
+    <text x="26" y="198" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--amber)">PERS - * (8)</text>
+
+    <rect x="16" y="222" width="214" height="44" rx="6" fill="var(--terra-soft)" stroke="var(--terra)" stroke-dasharray="4 2"/>
+    <text x="26" y="241" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--terra)">extra-projects.json</text>
+    <text x="26" y="257" font-family="var(--font-sans)" font-size="9.5" fill="var(--svg-ink)">Proyectos locales fuera de Git</text>
+  </g>
+
+  <line x1="270" y1="165" x2="314" y2="165" stroke="var(--accent)" stroke-width="2.2" marker-end="url(#c-arr)"/>
+
+  <!-- Middle: scan_projects.py engine -->
+  <g transform="translate(318, 52)">
+    <rect width="230" height="226" rx="12" fill="var(--svg-bg)" stroke="var(--accent)" stroke-width="2"/>
+    <rect width="230" height="40" rx="12" fill="var(--accent)"/>
+    <text x="115" y="25" text-anchor="middle" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--accent-ink)">scan_projects.py</text>
+    <text x="18" y="64" font-family="var(--font-mono)" font-size="10" fill="var(--accent)">Python 3 stdlib · 0 deps</text>
+    <text x="18" y="90" font-family="var(--font-sans)" font-size="10.5" fill="var(--svg-ink)">1. Parser tolerante Markdown</text>
+    <text x="18" y="116" font-family="var(--font-sans)" font-size="10.5" fill="var(--svg-ink)">2. Estado Git + commits 14 días</text>
+    <text x="18" y="142" font-family="var(--font-sans)" font-size="10.5" fill="var(--svg-ink)">3. Recuento de palabras (&lt;=2k)</text>
+    <text x="18" y="168" font-family="var(--font-sans)" font-size="10.5" fill="var(--svg-ink)">4. Auditoría salud y prioridades</text>
+    <text x="18" y="202" font-family="var(--font-mono)" font-size="9.5" fill="var(--green)">Windows · macOS · Linux/NAS</text>
+  </g>
+
+  <line x1="548" y1="100" x2="594" y2="78" stroke="var(--accent)" stroke-width="2" marker-end="url(#c-arr)"/>
+  <line x1="548" y1="165" x2="594" y2="165" stroke="var(--accent)" stroke-width="2" marker-end="url(#c-arr)"/>
+  <line x1="548" y1="230" x2="594" y2="252" stroke="var(--accent)" stroke-width="2" marker-end="url(#c-arr)"/>
+
+  <!-- Right: 3 Synchronized Outputs -->
+  <g transform="translate(598, 24)">
+    <rect width="298" height="84" rx="9" fill="var(--svg-bg)" stroke="var(--border-default)"/>
+    <text x="16" y="28" font-family="var(--font-mono)" font-size="11.5" font-weight="700" fill="var(--accent)">WORKSPACE_INDEX.json</text>
+    <text x="16" y="50" font-family="var(--font-sans)" font-size="10.5" fill="var(--svg-muted)">Índice estructurado para herramientas e IA</text>
+    <text x="16" y="69" font-family="var(--font-mono)" font-size="9.5" fill="var(--svg-ink)">51+ projects · metrics · health[]</text>
+
+    <rect y="99" width="298" height="84" rx="9" fill="var(--svg-bg)" stroke="var(--border-default)"/>
+    <text x="16" y="127" font-family="var(--font-mono)" font-size="11.5" font-weight="700" fill="var(--green)">WORKSPACE_DASHBOARD.md</text>
+    <text x="16" y="149" font-family="var(--font-sans)" font-size="10.5" fill="var(--svg-muted)">Mapa global ligero para consultas</text>
+    <text x="16" y="168" font-family="var(--font-mono)" font-size="9.5" fill="var(--green)">~1.8k words · AI global map</text>
+
+    <rect y="198" width="298" height="84" rx="9" fill="var(--svg-bg)" stroke="var(--terra)"/>
+    <text x="16" y="226" font-family="var(--font-mono)" font-size="11.5" font-weight="700" fill="var(--terra)">WORKSPACE_DASHBOARD.html</text>
+    <text x="16" y="248" font-family="var(--font-sans)" font-size="10.5" fill="var(--svg-muted)">Dashboard interactivo autocontenido</text>
+    <text x="16" y="267" font-family="var(--font-mono)" font-size="9.5" fill="var(--terra)">4 tabs · PWA · 1-click CLI prompt</text>
+  </g>
+</svg>
+      <figcaption>Figura 3. Pipeline de scan_projects.py: escanea la taxonomía plana + extra-projects.json y genera tres salidas sincronizadas para humanos y agentes.</figcaption>
+    </figure>
+
+    <section>
+      <h2>Taxonomía plana por prefijos (por qué no subcarpetas profundas)</h2>
+      <p>En lugar de crear árboles anidados (<code>Proyectos/Educacion/CicloSuperior/Mates/...</code>) que alargan las rutas en Windows y dificultan los scripts, todos los proyectos viven en un solo nivel con prefijos visuales estándar: <code>EDU -</code>, <code>JOC -</code>, <code>NAS -</code> y <code>PERS -</code>.</p><p>Esto garantiza un orden alfabético natural en el Explorador de archivos, rutas cortas para el terminal CLI y categorización automática instantánea dentro del Coordinador.</p>
+    </section>
+
+    <section>
+      <h2>Qué aporta cada salida generada</h2>
+      <div class="grid-2"><article class="card"><span class="card-tag ">WORKSPACE_INDEX.json</span><h3>Base de datos estructurada</h3><p>Contiene todos los proyectos, contadores de palabras, estado Git, commits de los últimos 14 días, tareas pendientes y avisos de salud para cualquier automatización o agente.</p></article><article class="card"><span class="card-tag green">WORKSPACE_DASHBOARD.md</span><h3>Mapa global de &lt; 2.000 palabras para la IA</h3><p>Permite que el agente responda preguntas transversales («¿qué tarea prioritaria tengo en EDU?») leyendo un único archivo corto en lugar de abrir 50 carpetas.</p></article><article class="card"><span class="card-tag ">WORKSPACE_DASHBOARD.html</span><h3>Panel interactivo autocontenido (PWA)</h3><p>4 pestañas (Proyectos, Tareas pendientes con detección PRIORITARIO, Actividad 14d y Auditoría), barra de progreso, filtro de cambios Git y modo móvil listo para consultar vía VPN.</p></article><article class="card"><span class="card-tag terra">extra-projects.json</span><h3>Proyectos locales fuera de Git</h3><p>Permite indexar carpetas sensibles o locales (ej. domótica) dentro del mismo panel con la etiqueta LOCAL, sin forzarlas a subir a GitHub ni generar falsos avisos de auditoría.</p></article></div>
+    </section>
+
+    <section>
+      <h2>Diseñado para flujos CLI (sin depender de ningún IDE)</h2>
+      <p>Cada modal de proyecto incluye tres acciones prácticas para usuarios de terminal (AGY CLI, Claude Code, Codex, Gemini CLI): <strong>Copiar comando cd</strong>, <strong>Copiar ruta</strong> y <strong>Copiar prompt CLI</strong>.</p><p>El botón de prompt genera automáticamente un encargo contextual con el nombre del proyecto, el Checkpoint vigente, la primera tarea pendiente, los avisos de auditoría y —si supera las 2.000 palabras— la instrucción exacta para compactar el histórico hacia <code>HISTORIC_SESSIONS.md</code>.</p>
+    </section>
+    
+  </main>
+
+  <footer class="app-footer">
+    <div class="footer-content">
+      <div class="footer-badge">
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" title="Creative Commons BY-SA 4.0">
+          <img src="https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-sa.svg" alt="CC BY-SA 4.0" width="88" height="31" />
+        </a>
+      </div>
+      <p class="footer-line1">© David Cordones · 2026</p>
+      <p class="footer-line2">
+        Licencia del código: AGPL v3 · Contenido: CC BY-SA 4.0 ·
+        <a href="https://jjdeharo.github.io/miae/es/" target="_blank" rel="noopener noreferrer">Elaborado con IA · Nivel 4 del MIAE 2.1 (Cocreación)</a>
+      </p>
+      <p>Inspirado en el ecosistema de Memoria expandida y el marco MIAE de Juan José de Haro, y contrastado con la comunidad docente.</p>
+      <div class="footer-links">
+        <a href="coordinador.md">Esta página en Markdown</a>
+        <a href="../LLMS.md">Índice para agentes (LLMS.md)</a>
+        <a href="../kit/arquitectura-workspace-ia-kit.zip">Descargar Kit (.zip)</a>
+        <a href="../VERSION.json">VERSION.json (v1.0.0)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>

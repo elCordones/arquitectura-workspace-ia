@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Autodiagnóstico Interactivo y Prompts · Arquitectura de Workspace IA</title>
+  <meta name="description" content="Test de 7 preguntas para valorar la adopción parcial o total y catálogo de prompts copiables para auditar e implantar la arquitectura con cualquier agente." />
+  <link rel="canonical" href="https://elcordones.github.io/arquitectura-workspace-ia/es/diagnostic.html" />
+  <link rel="alternate" hreflang="ca" href="https://elcordones.github.io/arquitectura-workspace-ia/ca/diagnostic.html" />
+  <link rel="alternate" hreflang="es" href="https://elcordones.github.io/arquitectura-workspace-ia/es/diagnostic.html" />
+  <link rel="alternate" hreflang="gl" href="https://elcordones.github.io/arquitectura-workspace-ia/gl/diagnostic.html" />
+  <link rel="alternate" hreflang="eu" href="https://elcordones.github.io/arquitectura-workspace-ia/eu/diagnostic.html" />
+  <link rel="alternate" hreflang="en" href="https://elcordones.github.io/arquitectura-workspace-ia/en/diagnostic.html" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Ir al contenido principal</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <rect width="64" height="64" rx="14" fill="var(--accent)"/>
+  <path d="M32 10L52 21V43L32 54L12 43V21L32 10Z" stroke="var(--accent-ink)" stroke-width="2.5" stroke-linejoin="round" opacity="0.9"/>
+  <path d="M32 10V32M32 32L52 21M32 32L12 21" stroke="var(--accent-ink)" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+  <path d="M20 38L32 45L44 38" stroke="var(--terra)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="32" cy="32" r="3.6" fill="var(--terra)"/>
+</svg>
+        <span>Arquitectura de Workspace IA</span>
+        <span class="brand-ver">v1.0.0</span>
+      </a>
+      <div class="header-tools">
+        <nav class="lang-nav" aria-label="Language"><a href="../ca/diagnostic.html" hreflang="ca">CA</a><a href="../es/diagnostic.html" hreflang="es" aria-current="page">ES</a><a href="../gl/diagnostic.html" hreflang="gl">GL</a><a href="../eu/diagnostic.html" hreflang="eu">EU</a><a href="../en/diagnostic.html" hreflang="en">EN</a></nav>
+        <button id="theme-toggle" class="theme-btn" type="button" data-label-dark="Oscuro" data-label-light="Claro">☾</button>
+      </div>
+    </div>
+    <nav class="main-nav" aria-label="Primary">
+      <div class="main-nav-inner"><a href="index.html">Visión general</a><a href="memoria.html">Memoria acotada</a><a href="coordinador.html">Coordinador</a><a href="sincronitzacio.html">Backup 3-2-1 y RGPD</a><a href="diagnostic.html" aria-current="page">Autodiagnóstico y Prompts</a><a href="maduresa.html">Madurez y MIAE</a><a href="novetats.html">Novedades v1.0</a></div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="page-main">
+    
+    <section class="hero">
+      <span class="eyebrow">EVALUACIÓN MODULAR · PROMPTS LISTOS PARA COPIAR</span>
+      <h1>Autodiagnóstico Interactivo y Catálogo de Prompts</h1>
+      <p class="lead">No todo el mundo necesita un NAS ni 50 repositorios. Responde 7 preguntas rápidas para obtener una valoración honesta de qué te encaja —y qué te ahorras—, o utiliza directamente los prompts de auditoría con tu agente.</p>
+    </section>
+
+    <section>
+      <h2>Cuestionario de autodiagnóstico (7 preguntas)</h2>
+      <p>Responde según tu organización actual. El cálculo se hace 100% en tu navegador (cero datos enviados) y genera una recomendación modular honesta + un prompt personalizado para tu agente.</p>
+      <form id="diag-form">
+        <fieldset class="diag-fieldset"><legend>1. ¿Cuántos proyectos o carpetas activas mantienes habitualmente?</legend><div class="diag-options"><label class="diag-opt"><input type="radio" name="q_projects" value="small" required /><span>Entre 1 y 5 proyectos</span></label><label class="diag-opt"><input type="radio" name="q_projects" value="medium" required /><span>Entre 6 y 15 proyectos</span></label><label class="diag-opt"><input type="radio" name="q_projects" value="large" required /><span>Más de 15 proyectos (ecosistema grande)</span></label></div></fieldset><fieldset class="diag-fieldset"><legend>2. ¿Desde cuántos equipos trabajas con agentes de IA?</legend><div class="diag-options"><label class="diag-opt"><input type="radio" name="q_devices" value="single" required /><span>1 solo ordenador</span></label><label class="diag-opt"><input type="radio" name="q_devices" value="two" required /><span>2 equipos (ej. sobremesa + portátil)</span></label><label class="diag-opt"><input type="radio" name="q_devices" value="nas" required /><span>Varios equipos y quiero copia automática 24/7</span></label></div></fieldset><fieldset class="diag-fieldset"><legend>3. ¿Qué tipo de datos sensibles hay dentro de tus carpetas?</legend><div class="diag-options"><label class="diag-opt"><input type="radio" name="q_privacy" value="public" required /><span>Solo código o textos sin datos privados</span></label><label class="diag-opt"><input type="radio" name="q_privacy" value="secrets" required /><span>Claves API, archivos .env o configuraciones MCP</span></label><label class="diag-opt"><input type="radio" name="q_privacy" value="rgpd" required /><span>Datos personales o de alumnado (RGPD: .xlsx, .csv, .db)</span></label></div></fieldset><fieldset class="diag-fieldset"><legend>4. ¿Qué herramienta de IA utilizas principalmente?</legend><div class="diag-options"><label class="diag-opt"><input type="radio" name="q_agent" value="cli" required /><span>Agente de terminal (AGY CLI, Claude Code, Codex, Gemini CLI)</span></label><label class="diag-opt"><input type="radio" name="q_agent" value="ide" required /><span>Editor IA (Cursor, Windsurf, VS Code + agente)</span></label><label class="diag-opt"><input type="radio" name="q_agent" value="web" required /><span>Principalmente chat web (pero quiero pasar a agente local)</span></label></div></fieldset><fieldset class="diag-fieldset"><legend>5. ¿Cómo gestionas hoy la memoria entre sesiones?</legend><div class="diag-options"><label class="diag-opt"><input type="radio" name="q_memory" value="zero" required /><span>Empiezo de cero o vuelvo a explicar el contexto cada vez</span></label><label class="diag-opt"><input type="radio" name="q_memory" value="single_file" required /><span>Tengo un archivo global de instrucciones, pero sin orden por proyecto</span></label><label class="diag-opt"><input type="radio" name="q_memory" value="bloated" required /><span>Ya tengo documentos de estado, pero crecen sin límite y se inflan</span></label></div></fieldset><fieldset class="diag-fieldset"><legend>6. ¿Cuál es tu principal cuello de botella ahora mismo?</legend><div class="diag-options"><label class="diag-opt"><input type="radio" name="q_pain" value="context" required /><span>Perder el hilo de un proyecto de una semana para otra</span></label><label class="diag-opt"><input type="radio" name="q_pain" value="governance" required /><span>No saber de un vistazo qué tengo pendiente o modificado en Git</span></label><label class="diag-opt"><input type="radio" name="q_pain" value="sync" required /><span>Miedo a desincronizar equipos o filtrar datos privados en GitHub</span></label></div></fieldset><fieldset class="diag-fieldset"><legend>7. ¿Dispones de algún hardware encendido 24/7 para copias automáticas?</legend><div class="diag-options"><label class="diag-opt"><input type="radio" name="q_server" value="none" required /><span>Ningún servidor extra (solo PC/portátil y nube)</span></label><label class="diag-opt"><input type="radio" name="q_server" value="sbc" required /><span>Mini-PC Linux o Raspberry Pi con SSD</span></label><label class="diag-opt"><input type="radio" name="q_server" value="nas" required /><span>NAS doméstico (Synology, QNAP, TrueNAS o similar)</span></label></div></fieldset>
+        <div class="cta-row"><button type="submit" class="btn btn-primary">Calcular valoración y generar prompt</button></div>
+      </form>
+
+      <div id="diag-result" class="diag-result" hidden aria-live="polite">
+        <span id="diag-level-badge" class="diag-level-badge"></span>
+        <h3 id="diag-level-title" style="margin-top:0.25rem;"></h3>
+        <p id="diag-level-summary"></p>
+        <div class="grid-2 mt-1">
+          <div class="card">
+            <span class="card-tag green">ADOPT</span>
+            <h4>Qué te conviene adoptar ahora</h4>
+            <ul id="diag-adopt-list"></ul>
+          </div>
+          <div class="card">
+            <span class="card-tag terra">SKIP FOR NOW</span>
+            <h4>Qué NO necesitas todavía (evita sobreingeniería)</h4>
+            <ul id="diag-skip-list"></ul>
+          </div>
+        </div>
+        <div class="prompt-box mt-2">
+          <div class="prompt-head">
+            <span class="prompt-title">Prompt generado a medida para tu agente</span>
+            <button type="button" class="copy-btn" data-copy-target="diag-custom-prompt" data-copied="¡Copiado!">Copiar</button>
+          </div>
+          <pre class="prompt-body" id="diag-custom-prompt" tabindex="0"></pre>
+        </div>
+      </div>
+      <script type="application/json" id="diag-i18n">{"kitUrl": "https://elcordones.github.io/arquitectura-workspace-ia/kit/arquitectura-workspace-ia-kit.zip", "llmsUrl": "https://elcordones.github.io/arquitectura-workspace-ia/LLMS.md", "agentLabels": {"cli": "un agente de terminal (AGY CLI / Claude Code / Codex / Gemini CLI)", "ide": "un editor IA de escritorio", "web": "un entorno local nuevo de agente de escritorio"}, "serverLabels": {"none": "sin servidor 24/7 (solo sincronización bajo demanda)", "sbc": "nodo 24/7 en Mini-PC Linux o Raspberry Pi", "nas": "NAS doméstico 24/7 (Synology/QNAP/TrueNAS con Docker y snapshots)"}, "privacyLabels": {"public": "código sin datos sensibles", "secrets": "claves API / .env / MCPs", "rgpd": "datos sensibles o escolares sujetos a RGPD (.xlsx/.csv/.db)"}, "levels": {"1": {"badge": "NIVEL 1 · ADOPCIÓN PARCIAL LIGERA", "title": "Memoria Acotada en 3 Capas (Sin infraestructura extra)", "summary": "Con pocos proyectos en un solo equipo, la mayor mejora llega ordenando la memoria en 3 capas con techo de 400 / 2.000 palabras. Te da continuidad inmediata sin añadir ningún script complejo.", "adopt": ["Archivo de instrucciones fijas (GEMINI.md / CLAUDE.md / AGENTS.md) con la regla del techo.", "PROFILE.md + notes/INDEX.md (<= 400 palabras) compartidos entre todos los proyectos.", "PROJECT_STATUS.md (<= 2.000 palabras) y archivo HISTORIC_SESSIONS.md bajo demanda."], "skip": ["Scripts de sincronización multiequipo y servidor NAS 24/7.", "Mapa complejo de repositorios mientras trabajes en una sola máquina."]}, "2": {"badge": "NIVEL 2 · ADOPCIÓN PARCIAL DE GOBERNANZA", "title": "Memoria Acotada + Coordinador del Workspace (scan_projects.py)", "summary": "El volumen de proyectos o de histórico ya exige visibilidad global. El Coordinador te da panel HTML, lista global de tareas [ ], semáforo Git y aviso automático cuando un archivo supera las 2.000 palabras.", "adopt": ["Todas las piezas del Nivel 1 (3 capas acotadas y notas compartidas).", "Taxonomía plana por prefijos (EDU -, JOC -, PERS -...) y scan_projects.py.", "Consulta de WORKSPACE_DASHBOARD.md para preguntas globales y botón de prompt CLI."], "skip": ["Contenedor Docker 24/7 mientras no necesites copia desatendida ni acceso multiequipo continuo."]}, "3": {"badge": "NIVEL 3 · ADOPCIÓN AVANZADA MULTIEQUIPO Y RGPD", "title": "Memoria + Coordinador + Doble Canal Seguro (GitHub Privado + rclone)", "summary": "Trabajar en más de un equipo o tratar datos sensibles/RGPD exige separar físicamente el código de los datos privados desde el primer minuto, manteniendo una sincronización en 1 clic fiable.", "adopt": ["Todas las piezas de los Niveles 1 y 2 (memoria acotada + Coordinador).", "Blindaje global obligatorio con .gitignore_global antes de subir ningún repositorio.", "Doble canal: GitHub Privado con projects-map.json + rclone (con OAuth propio) hacia la nube privada.", "Script de sincronización en 1 clic (sync-windows.ps1 o equivalente) al cambiar de equipo."], "skip": ["Despliegue de NAS o Mini-PC 24/7 si la sincronización manual en 1 clic ya cubre tu día a día."]}, "4": {"badge": "NIVEL 4 · ADOPCIÓN TOTAL (ECOSISTEMA 3-2-1)", "title": "Arquitectura Completa con Nodo Doméstico 24/7 y Snapshots", "summary": "Tu configuración encaja plenamente con la arquitectura completa en producción: memoria acotada, gobernanza visual, doble canal RGPD y un nodo 24/7 (NAS, Mini-PC o Raspberry Pi) con snapshots inmutables.", "adopt": ["Todas las piezas de los Niveles 1, 2 y 3.", "Nodo 24/7 (NAS Synology/QNAP/TrueNAS, Mini-PC Linux o Raspberry Pi) con sync-nas.sh cada 15 minutos.", "Snapshots Btrfs o ZFS como defensa frente a borrados accidentales y ransomware.", "Proyectos domésticos/locales sensibles vinculados al Coordinador vía extra-projects.json (fuera de Git)."], "skip": ["No hace falta montar agentes nocturnos que gasten tokens reescribiendo notas: la auditoría determinista de scan_projects.py cubre el control de calidad a coste cero."]}}, "promptTemplate": "Quiero evaluar e implantar el NIVEL {LEVEL_NUM} ({LEVEL_TITLE}) de la Arquitectura de Workspace IA en mi entorno.\nContexto: trabajo con {AGENT}, gestiono {PRIVACY} y mi escenario de servidor es: {SERVER}.\n\nPasos obligatorios:\n1. Lee primero el índice público {LLMS_URL} y descarga el kit limpio desde {KIT_URL}.\n2. Lee INSTALACIO_IA.md completo y audita mi workspace actual EN MODO LECTURA (sin borrar ni sobrescribir nada).\n3. Muéstrame un resumen breve con: cuántos proyectos tengo, si algún documento de estado supera las 2.000 palabras, si hay riesgo de filtrar archivos sensibles a Git y el plan exacto para el Nivel {LEVEL_NUM}.\n4. Espera mi confirmación antes de aplicar ningún cambio y pregúntame solo los datos que no puedas deducir."}</script>
+    </section>
+
+    <section>
+      <h2>Catálogo de 4 prompts estándar para tu agente de escritorio</h2>
+      <p>Todos los prompts están redactados para funcionar indistintamente con <strong>AGY CLI, Claude Code, Codex, Gemini CLI</strong> o editores con agente integrado.</p>
+      <div class="prompt-box">
+  <div class="prompt-head">
+    <span class="prompt-title">Prompt 1 · Auditoría diagnóstica de tu equipo (Solo lectura)</span>
+    <button type="button" class="copy-btn" data-copy-target="p-audit" data-copied="¡Copiado!">Copiar</button>
+  </div>
+  <pre class="prompt-body" id="p-audit" tabindex="0">Audita mi workspace actual EN MODO SOLO LECTURA (no crees ni modifiques ningún archivo) tomando como referencia https://elcordones.github.io/arquitectura-workspace-ia/LLMS.md.
+Analiza y preséntame una tabla breve con:
+1. Número de carpetas de proyecto y cuáles tienen documento de estado o README.
+2. Recuento de palabras de mis archivos de instrucciones globales y de estado de proyecto (marca los que superen las 2.000 palabras).
+3. Riesgos de privacidad: detecta si existen archivos .env, .xlsx, .csv o .db dentro de carpetas con .git y comprueba si tengo core.excludesfile configurado.
+4. Recomendación honesta de qué Nivel (1, 2, 3 o 4) de Arquitectura de Workspace IA me aporta más valor ahora mismo.</pre>
+</div><div class="prompt-box">
+  <div class="prompt-head">
+    <span class="prompt-title">Prompt 2 · Compactación lossless de un PROJECT_STATUS.md inflado (&gt; 2.000 palabras)</span>
+    <button type="button" class="copy-btn" data-copy-target="p-compact" data-copied="¡Copiado!">Copiar</button>
+  </div>
+  <pre class="prompt-body" id="p-compact" tabindex="0">Audita el archivo PROJECT_STATUS.md de este proyecto y cuenta cuántas palabras tiene.
+Si supera las 2.000 palabras, aplica una rotación LOSSLESS (cero pérdida de información):
+1. Mueve todas las actas de sesiones anteriores (excepto la última) y listas antiguas de tareas completadas [x] a HISTORIC_SESSIONS.md (o docs/HISTORIC_SESSIONS.md).
+2. Deja en PROJECT_STATUS.md solo: Especificaciones vigentes, Estado general, Última sesión, Punto exacto donde nos quedamos, enlace a HISTORIC_SESSIONS.md y Tareas pendientes [ ] (eliminando duplicados literales si los hay).
+3. Verifica con recuento de palabras que PROJECT_STATUS.md queda por debajo de 2.000 palabras antes de cerrar.</pre>
+</div><div class="prompt-box">
+  <div class="prompt-head">
+    <span class="prompt-title">Prompt 3 · Auditoría de blindaje RGPD y secretos antes de sincronizar</span>
+    <button type="button" class="copy-btn" data-copy-target="p-rgpd" data-copied="¡Copiado!">Copiar</button>
+  </div>
+  <pre class="prompt-body" id="p-rgpd" tabindex="0">Haz una auditoría de seguridad sobre este workspace antes de configurar ninguna sincronización Git:
+1. Comprueba si git config --global core.excludesfile apunta a un .gitignore_global válido.
+2. Compara sus reglas con https://elcordones.github.io/arquitectura-workspace-ia/kit/gitignore_global.txt.
+3. Busca en todos los repositorios locales si hay algún archivo .env, .xlsx, .csv, .db, .sqlite o mcp_config.json rastreado por Git (`git ls-files`).
+4. Si encuentras riesgos, propón el plan de remediación paso a paso sin subir ni borrar nada automáticamente.</pre>
+</div><div class="prompt-box">
+  <div class="prompt-head">
+    <span class="prompt-title">Prompt 4 · Implantar el Coordinador (scan_projects.py) en mi workspace</span>
+    <button type="button" class="copy-btn" data-copy-target="p-deploy" data-copied="¡Copiado!">Copiar</button>
+  </div>
+  <pre class="prompt-body" id="p-deploy" tabindex="0">Descarga https://elcordones.github.io/arquitectura-workspace-ia/kit/scan_projects.py, revisa el código fuente delante de mí para confirmar que no tiene dependencias externas ni rutas extrañas, guárdalo en mi carpeta de scripts del workspace y ejecútalo en local para generar WORKSPACE_INDEX.json, WORKSPACE_DASHBOARD.md y WORKSPACE_DASHBOARD.html.
+Al terminar, resúmeme los avisos detectados en la pestaña Auditoría.</pre>
+</div>
+    </section>
+    
+  </main>
+
+  <footer class="app-footer">
+    <div class="footer-content">
+      <div class="footer-badge">
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" title="Creative Commons BY-SA 4.0">
+          <img src="https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-sa.svg" alt="CC BY-SA 4.0" width="88" height="31" />
+        </a>
+      </div>
+      <p class="footer-line1">© David Cordones · 2026</p>
+      <p class="footer-line2">
+        Licencia del código: AGPL v3 · Contenido: CC BY-SA 4.0 ·
+        <a href="https://jjdeharo.github.io/miae/es/" target="_blank" rel="noopener noreferrer">Elaborado con IA · Nivel 4 del MIAE 2.1 (Cocreación)</a>
+      </p>
+      <p>Inspirado en el ecosistema de Memoria expandida y el marco MIAE de Juan José de Haro, y contrastado con la comunidad docente.</p>
+      <div class="footer-links">
+        <a href="diagnostic.md">Esta página en Markdown</a>
+        <a href="../LLMS.md">Índice para agentes (LLMS.md)</a>
+        <a href="../kit/arquitectura-workspace-ia-kit.zip">Descargar Kit (.zip)</a>
+        <a href="../VERSION.json">VERSION.json (v1.0.0)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sincronización Multiequipo, Backup 3-2-1 y RGPD · Arquitectura de Workspace IA</title>
+  <meta name="description" content="Doble canal Git + rclone, blindaje .gitignore_global contra filtraciones RGPD y opciones de hardware 24/7 (NAS Synology/QNAP, Mini-PC, Raspberry Pi)." />
+  <link rel="canonical" href="https://elcordones.github.io/arquitectura-workspace-ia/es/sincronitzacio.html" />
+  <link rel="alternate" hreflang="ca" href="https://elcordones.github.io/arquitectura-workspace-ia/ca/sincronitzacio.html" />
+  <link rel="alternate" hreflang="es" href="https://elcordones.github.io/arquitectura-workspace-ia/es/sincronitzacio.html" />
+  <link rel="alternate" hreflang="gl" href="https://elcordones.github.io/arquitectura-workspace-ia/gl/sincronitzacio.html" />
+  <link rel="alternate" hreflang="eu" href="https://elcordones.github.io/arquitectura-workspace-ia/eu/sincronitzacio.html" />
+  <link rel="alternate" hreflang="en" href="https://elcordones.github.io/arquitectura-workspace-ia/en/sincronitzacio.html" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Ir al contenido principal</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <rect width="64" height="64" rx="14" fill="var(--accent)"/>
+  <path d="M32 10L52 21V43L32 54L12 43V21L32 10Z" stroke="var(--accent-ink)" stroke-width="2.5" stroke-linejoin="round" opacity="0.9"/>
+  <path d="M32 10V32M32 32L52 21M32 32L12 21" stroke="var(--accent-ink)" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+  <path d="M20 38L32 45L44 38" stroke="var(--terra)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="32" cy="32" r="3.6" fill="var(--terra)"/>
+</svg>
+        <span>Arquitectura de Workspace IA</span>
+        <span class="brand-ver">v1.0.0</span>
+      </a>
+      <div class="header-tools">
+        <nav class="lang-nav" aria-label="Language"><a href="../ca/sincronitzacio.html" hreflang="ca">CA</a><a href="../es/sincronitzacio.html" hreflang="es" aria-current="page">ES</a><a href="../gl/sincronitzacio.html" hreflang="gl">GL</a><a href="../eu/sincronitzacio.html" hreflang="eu">EU</a><a href="../en/sincronitzacio.html" hreflang="en">EN</a></nav>
+        <button id="theme-toggle" class="theme-btn" type="button" data-label-dark="Oscuro" data-label-light="Claro">☾</button>
+      </div>
+    </div>
+    <nav class="main-nav" aria-label="Primary">
+      <div class="main-nav-inner"><a href="index.html">Visión general</a><a href="memoria.html">Memoria acotada</a><a href="coordinador.html">Coordinador</a><a href="sincronitzacio.html" aria-current="page">Backup 3-2-1 y RGPD</a><a href="diagnostic.html">Autodiagnóstico y Prompts</a><a href="maduresa.html">Madurez y MIAE</a><a href="novetats.html">Novedades v1.0</a></div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="page-main">
+    
+    <section class="hero">
+      <span class="eyebrow">PILAR 03 · CONTINUIDAD MULTIEQUIPO Y PRIVACIDAD</span>
+      <h1>Sincronización Híbrida, Backup 3-2-1 y Blindaje RGPD</h1>
+      <p class="lead">Sincronizar carpetas de código con clientes genéricos de nube (Dropbox, Drive Desktop, Synology Drive) acaba corrompiendo repositorios Git. Y subir hojas de alumnado o .env a GitHub es inaceptable. La solución es separar físicamente ambos canales.</p>
+    </section>
+
+    <figure class="diagram-figure">
+      <svg viewBox="0 0 920 390" role="img" aria-labelledby="sync-svg-t sync-svg-d" xmlns="http://www.w3.org/2000/svg">
+  <title id="sync-svg-t">Topología híbrida 3-2-1 de doble canal y cortafuegos RGPD</title>
+  <desc id="sync-svg-d">Separación física entre canal Git y canal rclone con nodo doméstico 24/7.</desc>
+  <defs>
+    <marker id="s-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)"/>
+    </marker>
+    <marker id="s-terra" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--terra)"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="920" height="390" rx="10" fill="var(--svg-panel)"/>
+
+  <!-- Left column: Workstations -->
+  <g transform="translate(24, 28)">
+    <rect width="215" height="104" rx="9" fill="var(--svg-bg)" stroke="var(--border-strong)"/>
+    <text x="16" y="28" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--svg-ink)">SOBREMESA</text>
+    <text x="16" y="50" font-family="var(--font-sans)" font-size="10.5" fill="var(--svg-muted)">Agente CLI / IDE · trabajo intensivo</text>
+    <rect x="16" y="66" width="183" height="24" rx="5" fill="var(--accent-soft)"/>
+    <text x="107" y="82" text-anchor="middle" font-family="var(--font-mono)" font-size="9.5" font-weight="700" fill="var(--accent)">1-click sync (manual)</text>
+
+    <rect y="124" width="215" height="104" rx="9" fill="var(--svg-bg)" stroke="var(--border-strong)"/>
+    <text x="16" y="152" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--svg-ink)">PORTÁTIL</text>
+    <text x="16" y="174" font-family="var(--font-sans)" font-size="10.5" fill="var(--svg-muted)">Movilidad / aula · mismo workspace</text>
+    <rect x="16" y="190" width="183" height="24" rx="5" fill="var(--accent-soft)"/>
+    <text x="107" y="206" text-anchor="middle" font-family="var(--font-mono)" font-size="9.5" font-weight="700" fill="var(--accent)">1-click sync (manual)</text>
+
+    <rect y="248" width="215" height="86" rx="9" fill="var(--green-soft)" stroke="var(--green)"/>
+    <text x="16" y="274" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--green)">NODO 24/7 (OPCIONAL)</text>
+    <text x="16" y="294" font-family="var(--font-sans)" font-size="10" fill="var(--svg-ink)">NAS Synology/QNAP · Mini-PC · RPi</text>
+    <text x="16" y="314" font-family="var(--font-mono)" font-size="9.5" fill="var(--green)">Docker 15m · Btrfs / ZFS</text>
+  </g>
+
+  <!-- Center firewall: .gitignore_global split -->
+  <g transform="translate(290, 28)">
+    <rect width="184" height="334" rx="10" fill="var(--svg-bg)" stroke="var(--terra)" stroke-width="1.8" stroke-dasharray="6 3"/>
+    <text x="92" y="32" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="800" fill="var(--terra)">CORTAFUEGOS RGPD</text>
+    <text x="92" y="50" text-anchor="middle" font-family="var(--font-mono)" font-size="9.5" fill="var(--svg-muted)">.gitignore_global</text>
+    <line x1="16" y1="64" x2="168" y2="64" stroke="var(--border-default)"/>
+
+    <rect x="14" y="82" width="156" height="96" rx="7" fill="var(--accent-soft)"/>
+    <text x="92" y="106" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--accent)">CHANNEL A · GIT</text>
+    <text x="92" y="126" text-anchor="middle" font-family="var(--font-sans)" font-size="10" fill="var(--svg-ink)">.py · .js · .html · .md</text>
+    <text x="92" y="144" text-anchor="middle" font-family="var(--font-sans)" font-size="10" fill="var(--svg-ink)">PROFILE · SKILLS</text>
+    <text x="92" y="162" text-anchor="middle" font-family="var(--font-mono)" font-size="9" fill="var(--accent)">projects-map.json</text>
+
+    <rect x="14" y="198" width="156" height="118" rx="7" fill="var(--terra-soft)"/>
+    <text x="92" y="222" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--terra)">CHANNEL B · RGPD</text>
+    <text x="92" y="242" text-anchor="middle" font-family="var(--font-mono)" font-size="9.5" fill="var(--svg-ink)">.env · mcp_config</text>
+    <text x="92" y="260" text-anchor="middle" font-family="var(--font-mono)" font-size="9.5" fill="var(--svg-ink)">.xlsx · .csv · .db</text>
+    <text x="92" y="280" text-anchor="middle" font-family="var(--font-sans)" font-size="9.5" font-weight="700" fill="var(--terra)">NUNCA EN GITHUB</text>
+    <text x="92" y="298" text-anchor="middle" font-family="var(--font-mono)" font-size="9" fill="var(--svg-muted)">rclone-filter.txt</text>
+  </g>
+
+  <!-- Arrows Left -> Firewall -->
+  <line x1="239" y1="80" x2="286" y2="120" stroke="var(--accent)" stroke-width="2" marker-end="url(#s-teal)"/>
+  <line x1="239" y1="196" x2="286" y2="196" stroke="var(--accent)" stroke-width="2" marker-end="url(#s-teal)"/>
+  <line x1="239" y1="312" x2="286" y2="275" stroke="var(--terra)" stroke-width="2" marker-end="url(#s-terra)"/>
+
+  <!-- Right column: Cloud + Offsite targets -->
+  <g transform="translate(526, 28)">
+    <rect width="370" height="152" rx="10" fill="var(--svg-bg)" stroke="var(--accent)" stroke-width="1.6"/>
+    <rect width="370" height="34" rx="10" fill="var(--accent-soft)"/>
+    <text x="16" y="22" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--accent)">GIT REMOTE · GITHUB / GITLAB / GITEA</text>
+    <text x="16" y="58" font-family="var(--font-sans)" font-size="11" font-weight="700" fill="var(--svg-ink)">Repos privados + públicos (Pages)</text>
+    <text x="16" y="79" font-family="var(--font-sans)" font-size="10.5" fill="var(--svg-muted)">• Preserva espacios/tildes (projects-map)</text>
+    <text x="16" y="100" font-family="var(--font-sans)" font-size="10.5" fill="var(--svg-muted)">• Sincroniza perfil, notas y skills</text>
+    <text x="16" y="128" font-family="var(--font-mono)" font-size="9.5" fill="var(--green)">3-2-1: Offsite versioned history</text>
+
+    <rect y="182" width="370" height="152" rx="10" fill="var(--svg-bg)" stroke="var(--terra)" stroke-width="1.6"/>
+    <rect y="182" width="370" height="34" rx="10" fill="var(--terra-soft)"/>
+    <text x="16" y="204" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--terra)">PRIVATE CLOUD · RCLONE (~0.3s)</text>
+    <text x="16" y="240" font-family="var(--font-sans)" font-size="11" font-weight="700" fill="var(--svg-ink)">Secretos y archivos personales/escolares</text>
+    <text x="16" y="261" font-family="var(--font-sans)" font-size="10.5" fill="var(--svg-muted)">• Solo mueve archivos filtrados (~0,3 s)</text>
+    <text x="16" y="282" font-family="var(--font-sans)" font-size="10.5" fill="var(--svg-muted)">• Excluye .git y node_modules</text>
+    <text x="16" y="310" font-family="var(--font-mono)" font-size="9.5" fill="var(--terra)">OAuth own client_id / Nextcloud / S3</text>
+  </g>
+
+  <!-- Arrows Firewall -> Right -->
+  <line x1="474" y1="128" x2="522" y2="105" stroke="var(--accent)" stroke-width="2.2" marker-end="url(#s-teal)"/>
+  <line x1="474" y1="255" x2="522" y2="258" stroke="var(--terra)" stroke-width="2.2" marker-end="url(#s-terra)"/>
+</svg>
+      <figcaption>Figura 4. Doble canal protegido en origen por .gitignore_global: el código y la memoria viajan por Git; los secretos y los datos RGPD viajan exclusivamente por rclone, respaldados por un nodo 24/7 con snapshots.</figcaption>
+    </figure>
+
+    <section>
+      <h2>Cómo se cumple la regla 3-2-1</h2>
+      <div class="grid-3"><article class="card"><span class="card-tag ">3+ COPIAS</span><h3>Sobremesa, Portátil, Nodo 24/7 y Nube</h3><p>Ningún equipo individual es un punto único de fallo. Un portátil perdido o averiado se recupera clonando el mapa de repositorios y descargando el canal privado.</p></article><article class="card"><span class="card-tag green">2 SOPORTES</span><h3>Local (NVMe/RAID Btrfs) + Externo</h3><p>Discos locales de los ordenadores y RAID del servidor doméstico combinados con almacenamiento externo versionado (GitHub Privado + Nube rclone).</p></article><article class="card"><span class="card-tag terra">1 FUERA DE CASA</span><h3>Copia offsite versionada</h3><p>Git conserva todo el historial de código y memoria fuera del domicilio; rclone replica los secretos y archivos sensibles en la nube privada elegida.</p></article></div>
+    </section>
+
+    <section>
+      <h2>Opciones de hardware para el Nodo 24/7 (no hace falta un NAS caro)</h2>
+      <p>En mi entorno en producción utilizo un <strong>NAS doméstico Synology</strong> con Docker y snapshots Btrfs, pero el script <code>sync-nas.sh</code> solo necesita Linux, Git, rclone, jq y Python 3. Puedes replicarlo con cualquiera de estas opciones:</p>
+      <div class="table-wrap"><table><thead><tr><th>Opción de hardware</th><th>Consumo / Coste orientativo</th><th>Puntos fuertes</th><th>Cuándo elegirla</th></tr></thead><tbody><tr><td>NAS doméstico (Synology, QNAP, UGREEN, TrueNAS)</td><td>~15–25 W · Coste medio-alto</td><td>RAID redundante, snapshots Btrfs/ZFS nativos, Docker integrado y gestión visual.</td><td>Si ya tienes un NAS en casa o quieres almacenamiento familiar centralizado (caso real del autor).</td></tr><tr><td>Mini-PC bajo consumo (Intel N100 / NUC + Linux o Proxmox)</td><td>~6–12 W · ~150–250 €</td><td>Muy potente para Docker, servicios locales y ZFS/Btrfs, silencioso y ampliable.</td><td>Mejor relación potencia/precio si montas un servidor doméstico desde cero.</td></tr><tr><td>Raspberry Pi 4 / 5 con SSD USB o NVMe</td><td>~3–6 W · ~80–130 €</td><td>Consumo mínimo 24/7, suficiente de sobra para Git + rclone + Coordinador cada 15 min.</td><td>Opción más económica y compacta para tener copia desatendida continua.</td></tr><tr><td>Sin servidor 24/7 (solo PC + Portátil)</td><td>0 € extra</td><td>Cero mantenimiento de servidor: el script en 1 clic sincroniza al cambiar de equipo.</td><td>Ideal en el Nivel 3 si ya tienes suficiente seguridad con PC + Portátil + GitHub + Nube.</td></tr></tbody></table></div>
+    </section>
+
+    <section>
+      <h2>4 lecciones reales aprendidas en producción</h2>
+      <details class="accordion"><summary>Nunca clientes de carpeta sobre .git</summary><p>Synology Drive, OneDrive o Google Drive Desktop generan conflictos de bloqueo (.git/index.lock) y duplican miles de archivos de node_modules. La ejecución manual en 1 clic en los ordenadores Windows + ciclo cada 15 min en el nodo 24/7 evita bloqueos mientras trabajas.</p></details><details class="accordion"><summary>Preservar nombres reales con tildes y espacios (projects-map.json)</summary><p>Los slugs de GitHub no admiten tildes ni espacios. Un archivo JSON central mapea cada URL de repositorio hacia el nombre real de carpeta en todos los equipos, conciliando automáticamente los cambios de nombre.</p></details><details class="accordion"><summary>Evitar el «efecto bumerán» al borrar proyectos</summary><p>Si borras una carpeta local sin quitarla de projects-map.json, la siguiente sincronización volverá a clonarla automáticamente desde GitHub. Hay que desvincularla primero del mapa.</p></details><details class="accordion"><summary>Aviso crítico 2026: Client ID OAuth propio en rclone</summary><p>El client_id compartido de Google Drive en rclone se retira en 2026. Conviene crear una app OAuth propia (gratuita) en Google Cloud Console en modo Producción, o bien usar Nextcloud/WebDAV/S3 privado como destino de rclone.</p></details>
+    </section>
+    
+  </main>
+
+  <footer class="app-footer">
+    <div class="footer-content">
+      <div class="footer-badge">
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" title="Creative Commons BY-SA 4.0">
+          <img src="https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-sa.svg" alt="CC BY-SA 4.0" width="88" height="31" />
+        </a>
+      </div>
+      <p class="footer-line1">© David Cordones · 2026</p>
+      <p class="footer-line2">
+        Licencia del código: AGPL v3 · Contenido: CC BY-SA 4.0 ·
+        <a href="https://jjdeharo.github.io/miae/es/" target="_blank" rel="noopener noreferrer">Elaborado con IA · Nivel 4 del MIAE 2.1 (Cocreación)</a>
+      </p>
+      <p>Inspirado en el ecosistema de Memoria expandida y el marco MIAE de Juan José de Haro, y contrastado con la comunidad docente.</p>
+      <div class="footer-links">
+        <a href="sincronitzacio.md">Esta página en Markdown</a>
+        <a href="../LLMS.md">Índice para agentes (LLMS.md)</a>
+        <a href="../kit/arquitectura-workspace-ia-kit.zip">Descargar Kit (.zip)</a>
+        <a href="../VERSION.json">VERSION.json (v1.0.0)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="eu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lan-eremuaren Koordinatzailea · AA Lan-eremuaren Arkitektura</title>
+  <meta name="description" content="Aurrizki bidezko taxonomia laua, mendekotasunik gabeko Python scripta eta HTML/MD/JSON aginte-taula Git semaforoarekin, osasun-auditoriarekin eta demo interaktiboarekin." />
+  <link rel="canonical" href="https://elcordones.github.io/arquitectura-workspace-ia/eu/coordinador.html" />
+  <link rel="alternate" hreflang="ca" href="https://elcordones.github.io/arquitectura-workspace-ia/ca/coordinador.html" />
+  <link rel="alternate" hreflang="es" href="https://elcordones.github.io/arquitectura-workspace-ia/es/coordinador.html" />
+  <link rel="alternate" hreflang="gl" href="https://elcordones.github.io/arquitectura-workspace-ia/gl/coordinador.html" />
+  <link rel="alternate" hreflang="eu" href="https://elcordones.github.io/arquitectura-workspace-ia/eu/coordinador.html" />
+  <link rel="alternate" hreflang="en" href="https://elcordones.github.io/arquitectura-workspace-ia/en/coordinador.html" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Joan eduki nagusira</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <rect width="64" height="64" rx="14" fill="var(--accent)"/>
+  <path d="M32 10L52 21V43L32 54L12 43V21L32 10Z" stroke="var(--accent-ink)" stroke-width="2.5" stroke-linejoin="round" opacity="0.9"/>
+  <path d="M32 10V32M32 32L52 21M32 32L12 21" stroke="var(--accent-ink)" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+  <path d="M20 38L32 45L44 38" stroke="var(--terra)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="32" cy="32" r="3.6" fill="var(--terra)"/>
+</svg>
+        <span>AA Lan-eremuaren Arkitektura</span>
+        <span class="brand-ver">v1.0.0</span>
+      </a>
+      <div class="header-tools">
+        <nav class="lang-nav" aria-label="Language"><a href="../ca/coordinador.html" hreflang="ca">CA</a><a href="../es/coordinador.html" hreflang="es">ES</a><a href="../gl/coordinador.html" hreflang="gl">GL</a><a href="../eu/coordinador.html" hreflang="eu" aria-current="page">EU</a><a href="../en/coordinador.html" hreflang="en">EN</a></nav>
+        <button id="theme-toggle" class="theme-btn" type="button" data-label-dark="Iluna" data-label-light="Argia">☾</button>
+      </div>
+    </div>
+    <nav class="main-nav" aria-label="Primary">
+      <div class="main-nav-inner"><a href="index.html">Ikuspegi orokorra</a><a href="memoria.html">Memoria mugatua</a><a href="coordinador.html" aria-current="page">Koordinatzailea</a><a href="sincronitzacio.html">3-2-1 Babeskopia eta DBEO</a><a href="diagnostic.html">Autodiagnosia eta Promptak</a><a href="maduresa.html">Heldutasuna eta MIAE</a><a href="novetats.html">Berritasunak v1.0</a></div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="page-main">
+    
+    <section class="hero">
+      <span class="eyebrow">02. ZUTABEA · GOBERNANTZA BISUALA ETA AGENTEENTZAT</span>
+      <h1>Lan-eremuaren Koordinatzailea (scan_projects.py)</h1>
+      <p class="lead">Dozenaka karpeta kudeatzen dituzunean, arazoa jada ez da programatzea, baizik eta jakitea zer dagoen erdizka, zerk dituen Gitera igo gabeko aldaketak eta zein proiektuk behar duen dokumentazio-mantentzea.</p>
+      <div class="callout green">
+        <strong>Probatu Koordinatzailea oraintxe bertan (ezer instalatu gabe)</strong>
+        <p>Demo interaktibo oso bat prestatu dugu fikziozko 10 proiekturekin (tartean 2.000 hitz gainditzen dituen proiektu bat, tokiko Git aldaketak dituen bat eta tokikoa soilik den domotika-proiektu bat).</p>
+        <div class="cta-row"><a class="btn btn-primary" href="demo.html">Ireki Koordinatzailearen Demo Interaktiboa →</a></div>
+      </div>
+    </section>
+
+    <figure class="diagram-figure">
+      <svg viewBox="0 0 920 330" role="img" aria-labelledby="coord-svg-t coord-svg-d" xmlns="http://www.w3.org/2000/svg">
+  <title id="coord-svg-t">scan_projects.py scriptaren indexazio hirukoitzeko pipelinea</title>
+  <desc id="coord-svg-d">Aurrizkidun karpetak eta proiektu lokalak JSON, Markdown eta HTMLra indexatuta.</desc>
+  <defs>
+    <marker id="c-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="920" height="330" rx="10" fill="var(--svg-panel)"/>
+
+  <!-- Left: Inputs (Flat taxonomy + external local) -->
+  <g transform="translate(24, 24)">
+    <rect width="246" height="282" rx="10" fill="var(--svg-bg)" stroke="var(--border-default)"/>
+    <text x="16" y="28" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--accent)">TAXONOMIA LAUA (+50 PROI.)</text>
+
+    <rect x="16" y="44" width="214" height="36" rx="6" fill="var(--accent-soft)"/>
+    <text x="26" y="66" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--accent)">EDU - *  (31)</text>
+
+    <rect x="16" y="88" width="214" height="36" rx="6" fill="var(--svg-panel)" stroke="var(--border-default)"/>
+    <text x="26" y="110" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--svg-ink)">JOC - *  (7)</text>
+
+    <rect x="16" y="132" width="214" height="36" rx="6" fill="var(--green-soft)"/>
+    <text x="26" y="154" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--green)">NAS - *  (4)</text>
+
+    <rect x="16" y="176" width="214" height="36" rx="6" fill="var(--amber-soft)"/>
+    <text x="26" y="198" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--amber)">PERS - * (8)</text>
+
+    <rect x="16" y="222" width="214" height="44" rx="6" fill="var(--terra-soft)" stroke="var(--terra)" stroke-dasharray="4 2"/>
+    <text x="26" y="241" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--terra)">extra-projects.json</text>
+    <text x="26" y="257" font-family="var(--font-sans)" font-size="9.5" fill="var(--svg-ink)">Gitetik kanpoko proiektu lokalak</text>
+  </g>
+
+  <line x1="270" y1="165" x2="314" y2="165" stroke="var(--accent)" stroke-width="2.2" marker-end="url(#c-arr)"/>
+
+  <!-- Middle: scan_projects.py engine -->
+  <g transform="translate(318, 52)">
+    <rect width="230" height="226" rx="12" fill="var(--svg-bg)" stroke="var(--accent)" stroke-width="2"/>
+    <rect width="230" height="40" rx="12" fill="var(--accent)"/>
+    <text x="115" y="25" text-anchor="middle" font-family="var(--font-mono)" font-size="12" font-weight="700" fill="var(--accent-ink)">scan_projects.py</text>
+    <text x="18" y="64" font-family="var(--font-mono)" font-size="10" fill="var(--accent)">Python 3 stdlib · 0 deps</text>
+    <text x="18" y="90" font-family="var(--font-sans)" font-size="10.5" fill="var(--svg-ink)">1. Markdown analizatzaile malgua</text>
+    <text x="18" y="116" font-family="var(--font-sans)" font-size="10.5" fill="var(--svg-ink)">2. Git egoera + 14 eguneko commitak</text>
+    <text x="18" y="142" font-family="var(--font-sans)" font-size="10.5" fill="var(--svg-ink)">3. Hitz-kontaketa (&lt;=2k)</text>
+    <text x="18" y="168" font-family="var(--font-sans)" font-size="10.5" fill="var(--svg-ink)">4. Osasun- eta lehentasun-auditoria</text>
+    <text x="18" y="202" font-family="var(--font-mono)" font-size="9.5" fill="var(--green)">Windows · macOS · Linux/NAS</text>
+  </g>
+
+  <line x1="548" y1="100" x2="594" y2="78" stroke="var(--accent)" stroke-width="2" marker-end="url(#c-arr)"/>
+  <line x1="548" y1="165" x2="594" y2="165" stroke="var(--accent)" stroke-width="2" marker-end="url(#c-arr)"/>
+  <line x1="548" y1="230" x2="594" y2="252" stroke="var(--accent)" stroke-width="2" marker-end="url(#c-arr)"/>
+
+  <!-- Right: 3 Synchronized Outputs -->
+  <g transform="translate(598, 24)">
+    <rect width="298" height="84" rx="9" fill="var(--svg-bg)" stroke="var(--border-default)"/>
+    <text x="16" y="28" font-family="var(--font-mono)" font-size="11.5" font-weight="700" fill="var(--accent)">WORKSPACE_INDEX.json</text>
+    <text x="16" y="50" font-family="var(--font-sans)" font-size="10.5" fill="var(--svg-muted)">Tresna eta AArako aurkibide egituratua</text>
+    <text x="16" y="69" font-family="var(--font-mono)" font-size="9.5" fill="var(--svg-ink)">51+ projects · metrics · health[]</text>
+
+    <rect y="99" width="298" height="84" rx="9" fill="var(--svg-bg)" stroke="var(--border-default)"/>
+    <text x="16" y="127" font-family="var(--font-mono)" font-size="11.5" font-weight="700" fill="var(--green)">WORKSPACE_DASHBOARD.md</text>
+    <text x="16" y="149" font-family="var(--font-sans)" font-size="10.5" fill="var(--svg-muted)">Kontsultetarako mapa global arina</text>
+    <text x="16" y="168" font-family="var(--font-mono)" font-size="9.5" fill="var(--green)">~1.8k words · AI global map</text>
+
+    <rect y="198" width="298" height="84" rx="9" fill="var(--svg-bg)" stroke="var(--terra)"/>
+    <text x="16" y="226" font-family="var(--font-mono)" font-size="11.5" font-weight="700" fill="var(--terra)">WORKSPACE_DASHBOARD.html</text>
+    <text x="16" y="248" font-family="var(--font-sans)" font-size="10.5" fill="var(--svg-muted)">Aginte-taula interaktibo autonomoa</text>
+    <text x="16" y="267" font-family="var(--font-mono)" font-size="9.5" fill="var(--terra)">4 tabs · PWA · 1-click CLI prompt</text>
+  </g>
+</svg>
+      <figcaption>3. irudia. scan_projects.py scriptaren pipelinea: taxonomia laua + extra-projects.json eskaneatzen ditu eta gizakientzako zein agenteentzako sinkronizatutako hiru irteera sortzen ditu.</figcaption>
+    </figure>
+
+    <section>
+      <h2>Aurrizki bidezko taxonomia laua (zergatik ez azpikarpeta sakonak)</h2>
+      <p>Windowsen bideak luzatzen eta scriptak zailtzen dituzten zuhaitz habiaratuak sortu beharrean (<code>Proiektuak/Hezkuntza/GoiZikloa/Matematika/...</code>), proiektu guztiak maila bakar batean bizi dira aurrizki bisual estandarrekin: <code>EDU -</code>, <code>JOC -</code>, <code>NAS -</code> eta <code>PERS -</code>.</p><p>Horrek fitxategi-arakatzailean ordena alfabetiko naturala, CLI terminalerako bide laburrak eta Koordinatzailearen barruan berehalako kategorizazio automatikoa bermatzen ditu.</p>
+    </section>
+
+    <section>
+      <h2>Zer eskaintzen duen sortutako irteera bakoitzak</h2>
+      <div class="grid-2"><article class="card"><span class="card-tag ">WORKSPACE_INDEX.json</span><h3>Datu-base egituratua</h3><p>Proiektu guztiak, hitz-kontagailuak, Git egoera, azken 14 egunetako commitak, egiteke dauden atazak eta osasun-abisuak biltzen ditu edozein automatizazio edo agenterentzat.</p></article><article class="card"><span class="card-tag green">WORKSPACE_DASHBOARD.md</span><h3>AArako 2.000 hitzetik beherako mapa globala</h3><p>Agenteak zeharkako galderak erantzuteko aukera ematen du («zein lehentasunezko ataza dut EDUn?»), 50 karpeta ireki beharrean fitxategi labur bakar bat irakurriz.</p></article><article class="card"><span class="card-tag ">WORKSPACE_DASHBOARD.html</span><h3>Panel interaktibo autonomoa (PWA)</h3><p>4 fitxa (Proiektuak, Egiteke dauden atazak PRIORITARI detekzioarekin, 14 eguneko jarduera eta Auditoria), aurrerapen-barra, Git aldaketen iragazkia eta VPN bidez kontsultatzeko prest dagoen mugikorreko modua.</p></article><article class="card"><span class="card-tag terra">extra-projects.json</span><h3>Gitetik kanpoko proiektu lokalak</h3><p>Karpeta sentikorrak edo lokalak (adib. domotika) taula berean indexatzeko aukera ematen du LOCAL etiketarekin, GitHubera igotzera behartu edo auditoriako abisu faltsurik sortu gabe.</p></article></div>
+    </section>
+
+    <section>
+      <h2>CLI lan-fluxuetarako diseinatua (inolako IDEren mendekotasunik gabe)</h2>
+      <p>Proiektuko modal bakoitzak hiru ekintza praktiko dakartza terminaleko erabiltzaileentzat (AGY CLI, Claude Code, Codex, Gemini CLI): <strong>Kopiatu cd komandoa</strong>, <strong>Kopiatu bidea</strong> eta <strong>Kopiatu CLI prompta</strong>.</p><p>Prompt botoiak automatikoki sortzen du testuinguruko enkargu bat proiektuaren izenarekin, indarrean dagoen kontrol-puntuarekin, egiteke dagoen lehen atazarekin, auditoria-abisuekin eta —2.000 hitz gainditzen baditu— historikoa <code>HISTORIC_SESSIONS.md</code> fitxategira trinkotzeko jarraibide zehatzarekin.</p>
+    </section>
+    
+  </main>
+
+  <footer class="app-footer">
+    <div class="footer-content">
+      <div class="footer-badge">
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" title="Creative Commons BY-SA 4.0">
+          <img src="https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-sa.svg" alt="CC BY-SA 4.0" width="88" height="31" />
+        </a>
+      </div>
+      <p class="footer-line1">© David Cordones · 2026</p>
+      <p class="footer-line2">
+        Kodearen lizentzia: AGPL v3 · Edukia: CC BY-SA 4.0 ·
+        <a href="https://jjdeharo.github.io/miae/eu/" target="_blank" rel="noopener noreferrer">AArekin landua · MIAE 2.1eko 4. maila (Kosorkuntza)</a>
+      </p>
+      <p>Juan José de Haroren «Memoria hedatua» ekosisteman eta MIAE esparruan inspiratua, eta irakasle-komunitatearekin kontrastatua.</p>
+      <div class="footer-links">
+        <a href="coordinador.md">Orri hau Markdown formatuan</a>
+        <a href="../LLMS.md">Agenteentzako aurkibidea (LLMS.md)</a>
+        <a href="../kit/arquitectura-workspace-ia-kit.zip">Deskargatu Kita (.zip)</a>
+        <a href="../VERSION.json">VERSION.json (v1.0.0)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>
