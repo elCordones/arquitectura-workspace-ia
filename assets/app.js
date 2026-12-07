@@ -1,12 +1,12 @@
 (function () {
   "use strict";
 
-  // 1. Theme toggle (light / dark persistent)
+  // 1. Theme toggle (light / dark persistent). El tema inicial ja l'aplica un script al <head>.
   const root = document.documentElement;
-  const saved = localStorage.getItem("aw_theme");
-  const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-  const initialTheme = saved || (prefersDark ? "dark" : "light");
-  root.setAttribute("data-theme", initialTheme);
+  if (!root.getAttribute("data-theme")) {
+    const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    root.setAttribute("data-theme", localStorage.getItem("aw_theme") || (prefersDark ? "dark" : "light"));
+  }
 
   function syncThemeButton() {
     const btn = document.getElementById("theme-toggle");
@@ -59,6 +59,36 @@
         if (panel) panel.hidden = !selected;
       });
     }
+  });
+
+  // 3b. Tabs keyboard navigation (ARIA pattern: fletxes, Inici, Fi) amb tabindex itinerant
+  function syncTabIndex(bar) {
+    bar.querySelectorAll("[role='tab']").forEach((t) => {
+      t.tabIndex = t.getAttribute("aria-selected") === "true" ? 0 : -1;
+    });
+  }
+  document.addEventListener("keydown", (e) => {
+    const tab = e.target.closest && e.target.closest("[role='tab']");
+    if (!tab) return;
+    const bar = tab.closest("[role='tablist']");
+    if (!bar) return;
+    const tabs = Array.from(bar.querySelectorAll("[role='tab']"));
+    const i = tabs.indexOf(tab);
+    let next = -1;
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") next = (i + 1) % tabs.length;
+    else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = (i - 1 + tabs.length) % tabs.length;
+    else if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = tabs.length - 1;
+    if (next < 0) return;
+    e.preventDefault();
+    tabs[next].focus();
+    tabs[next].click();
+    syncTabIndex(bar);
+  });
+  document.addEventListener("click", (e) => {
+    const tab = e.target.closest && e.target.closest("[role='tab']");
+    const bar = tab && tab.closest("[role='tablist']");
+    if (bar) setTimeout(() => syncTabIndex(bar), 0);
   });
 
   // 4. Interactive 7-question Diagnostic Wizard
@@ -143,6 +173,7 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     syncThemeButton();
+    document.querySelectorAll("[role='tablist']").forEach(syncTabIndex);
     initDiagnostic();
   });
 })();

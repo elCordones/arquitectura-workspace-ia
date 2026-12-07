@@ -300,6 +300,8 @@ def get_demo_dataset(lang: str) -> Dict[str, Any]:
 
 
 def render_demo_html(lang: str, ui: Dict[str, str], miae_url: str) -> str:
+    from shell import SITE_BASE, footer_html, head_common
+
     payload = json.dumps(get_demo_dataset(lang), ensure_ascii=False).replace("</", "<\\/")
     t = lambda k: html.escape(ui[k])
 
@@ -309,11 +311,7 @@ def render_demo_html(lang: str, ui: Dict[str, str], miae_url: str) -> str:
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{t('demo_title')} · {t('site_title')}</title>
-  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/style.css" />
+  {head_common(lang, ui['demo_title'] + ' · ' + ui['site_title'], ui['demo_banner'], f"{SITE_BASE}/{lang}/demo.html", ui)}
   <style>
     .demo-banner {{
       background: var(--terra-soft);
@@ -481,17 +479,7 @@ def render_demo_html(lang: str, ui: Dict[str, str], miae_url: str) -> str:
     <div class="cta-row" id="dm-actions"></div>
   </dialog>
 
-  <footer class="app-footer">
-    <div class="footer-content">
-      <div class="footer-badge">
-        <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">
-          <img src="https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-sa.svg" alt="CC BY-SA 4.0" width="88" height="31" />
-        </a>
-      </div>
-      <p class="footer-line1">© David Cordones · 2026</p>
-      <p>{t('footer_lic')} · <a href="{miae_url}" target="_blank" rel="noopener noreferrer">{t('footer_miae')}</a></p>
-    </div>
-  </footer>
+  {footer_html(ui)}
 
   <script src="../assets/app.js"></script>
   <script>

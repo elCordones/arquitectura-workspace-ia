@@ -6,9 +6,11 @@
 
 L'ecosistema de Memòria expandida de Juan José de Haro va resoldre un problema fonamental: evitar l'amnèsia dels agents dins d'un ordinador compartint perfil, notes i wiki entre eines com Antigravity, Claude Code o Codex.
 
-Quan el volum creix fins a desenes de projectes reals —en el meu cas, 51 projectes actius entre aplicacions educatives, jocs d'aula, automatització domèstica i utilitats personals treballant amb Antigravity (AGY CLI)—, apareixen tres reptes nous: fitxers d'estat que s'inflen fins a milers de paraules, pèrdua de visibilitat global sobre centenars de tasques pendents i el risc crític de sincronitzar equips sense exposar mai dades escolars (RGPD) ni claus privades a GitHub.
+Quan el volum creix fins a desenes de projectes reals —en el meu cas, +50 projectes actius entre aplicacions educatives, jocs d'aula, automatització domèstica i utilitats personals treballant amb Antigravity (AGY CLI)—, apareixen tres reptes nous: fitxers d'estat que s'inflen fins a milers de paraules, pèrdua de visibilitat global sobre centenars de tasques pendents i el risc crític de sincronitzar equips sense exposar mai dades escolars (RGPD) ni claus privades a GitHub.
 
-Aquesta guia documenta una arquitectura modular, provada en producció i agnòstica d'eina: pots aplicar-la amb AGY CLI, Claude Code, Codex o Gemini CLI i adoptar-ne només el nivell que realment necessitis.
+Aquesta guia documenta una arquitectura modular, provada en producció, contrastada amb les comunitats docents de Telegram ChatGPT-IA-edu i Vibe Coding Educativo, i agnòstica d'eina: pots aplicar-la amb AGY CLI, Claude Code, Codex o Gemini CLI adoptant només el nivell que realment necessitis.
+
+> **Si no tens perfil tècnic, comença pel Nivell 1 (sense scripts ni servidor)** No cal muntar cap NAS, ni instal·lar rclone, ni tocar scripts per treure'n profit. Si només vols que el teu agent no perdi el fil d'un curs o d'unes quantes aplicacions d'aula, comença pel Nivell 1 (només 3 fitxers de text Markdown). Pots comprovar quin nivell et convé en 1 minut amb el test d'autodiagnosi de 7 preguntes.
 
 ## Comença amb el teu agent en 1 clic
 
@@ -22,7 +24,7 @@ Audita el meu workspace actual EN MODE NOMÉS LECTURA (sense crear ni modificar 
 3) Valora de manera honesta quin dels 4 nivells modulars em convé adoptar (Nivell 1, 2, 3 o 4) i quines parts NO em calen.
 ```
 
-### 2. Implantar el Kit — Prompt d'implantació modular guiada (v1.0.0)
+### 2. Implantar el Kit — Prompt d'implantació modular guiada (v1.1.0)
 
 ```text
 Vull implantar l'Arquitectura de Workspace IA adaptada a mi.
@@ -43,3 +45,16 @@ Si hi ha una versió nova, llegeix novetats.md i ACTUALITZACIO_IA.md, resumeix-m
 - **02 · GOVERNANÇA · [Coordinador del Workspace (+ Demo)](coordinador.md)**: Un sol script Python sense dependències genera JSON, Markdown i Dashboard HTML amb semàfor Git, auditoria i prompt CLI en 1 clic.
 - **03 · SEGURETAT · [Sincronització 3-2-1 i blindatge RGPD](sincronitzacio.md)**: Doble canal GitHub Privat + rclone, .gitignore_global, opcions de node 24/7 (NAS Synology/QNAP, Mini-PC, Raspberry Pi) i snapshots Btrfs/ZFS.
 - **04 · DECISIÓ · [Autodiagnosi interactiva i Prompts](diagnostic.md)**: Test de 7 preguntes per decidir una adopció parcial o total + generador de prompt a mida per a qualsevol agent d'escriptori.
+
+## Glossari ràpid per a docents i perfils no tècnics
+
+Definició planera dels termes tècnics que apareixen al llarg de la guia:
+
+- **Agent d'escriptori / CLI**: Un assistent d'IA (com AGY CLI, Claude Code, Codex o Gemini CLI) que treballa directament dins les carpetes del teu ordinador, no només en un xat web.
+- **Git i repositori**: Sistema que desa l'historial de canvis del codi i dels fitxers de text, permetent sincronitzar-los entre ordinadors i tornar enrere si cal.
+- **.gitignore_global**: Fitxer de regles globals que impedeix automàticament que Git pugi mai arxius sensibles (.env, fulls de càlcul d'alumnat, claus) a GitHub.
+- **rclone**: Eina lliure de línia d'ordres per copiar selectivament fitxers privats cap al teu núvol (Google Drive, Nextcloud, S3) separats del codi.
+- **Slug i projects-map.json**: Nom simplificat sense accents ni espais que fa servir GitHub per a una URL; el fitxer projects-map.json tradueix aquest nom cap a la teva carpeta real.
+- **Node 24/7 / NAS**: Un petit servidor domèstic encès tot el dia (NAS Synology/QNAP, Mini-PC o Raspberry Pi) que manté una còpia sincronitzada automàticament.
+- **Snapshots (Btrfs / ZFS)**: Instantànies immutables del disc que permeten recuperar fitxers d'hores o dies enrere en segons davant d'un esborrat accidental o ransomware.
+- **Client ID OAuth**: Identificador propi i gratuït que es crea a Google Cloud perquè rclone connecti amb el teu Google Drive sense dependre d'una clau compartida.

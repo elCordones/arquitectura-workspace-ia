@@ -1,9 +1,10 @@
 # Arquitectura de Workspace IA — Índex per a Agents d'IA (LLMS.md)
 
-> **Versió:** `1.0.0` (2026-12-07) · **Autor:** David Cordones · **Codi:** GNU AGPL v3 · **Contingut:** CC BY-SA 4.0 · **MIAE 2.1:** Nivell 4 (Cocreació)
+> **Versió:** `1.1.0` (2026-12-07) · **Autor:** David Cordones · **Codi:** GNU AGPL v3 · **Contingut:** CC BY-SA 4.0 · **MIAE 2.1:** Nivell 4 (arquitectura i codi) / Nivell 5 (traduccions ES/GL/EU/EN)
 > **Web:** https://elcordones.github.io/arquitectura-workspace-ia/
 > **Control de versió JSON:** https://elcordones.github.io/arquitectura-workspace-ia/VERSION.json
 > **Kit replicable (.zip):** https://elcordones.github.io/arquitectura-workspace-ia/kit/arquitectura-workspace-ia-kit.zip
+> **Comunitats docents (Telegram):** [ChatGPT-IA-edu](https://t.me/ChatGPTedu) · [Vibe Coding Educativo](https://t.me/vceduca)
 
 ## Resum executiu per a agents (AGY CLI, Claude Code, Codex, Gemini CLI)
 Aquesta arquitectura resol la gestió sostenible de desenes de projectes multi-equip amb agents d'IA d'escriptori mitjançant 4 nivells modulars (adopció parcial o total):
@@ -28,8 +29,9 @@ Cada idioma (`ca`, `es`, `gl`, `eu`, `en`) disposa de:
 - `/{lang}/coordinador.md` — Coordinador del Workspace (`scan_projects.py`)
 - `/{lang}/sincronitzacio.md` — Backup 3-2-1, doble canal RGPD i opcions de maquinari 24/7
 - `/{lang}/diagnostic.md` — Qüestionari d'autodiagnosi (7 preguntes) i 4 prompts estàndard
-- `/{lang}/maduresa.md` — Evolució, matriu honesta de maduresa i declaració MIAE 2.1
-- `/{lang}/novetats.md` — Registre de versions i actualització segura
+- `/{lang}/maduresa.md` — Procés evolutiu i matriu honesta de maduresa per component
+- `/{lang}/novetats.md` — Registre de versions (`v1.1.0`) i actualització segura
+- `/{lang}/credits.md` — Autoria, declaració MIAE 2.1 per components, comunitats docents, citació, llicències i privacitat zero-rastreig
 
 ## Fitxers del Kit (`kit/`)
 - `kit/INSTALACIO_IA.md` — Protocol pas a pas perquè un agent auditi i implanti el nivell triat

@@ -8,11 +8,19 @@
 Consulta https://elcordones.github.io/arquitectura-workspace-ia/VERSION.json y https://elcordones.github.io/arquitectura-workspace-ia/es/novetats.md. Dime cuál es la última versión publicada, qué aporta respecto a mi configuración actual y si merece la pena actualizar mi script scan_projects.py o mis plantillas.
 ```
 
+## v1.1.0 (2026-12-07) — Créditos y transparencia MIAE 2.1, fuentes locales RGPD, vista previa Telegram y glosario
+
+- Nueva página «Créditos y transparencia» (credits.html) con declaración MIAE 2.1 desglosada por componentes (Nivel 4 para arquitectura/código y Nivel 5 para traducciones), citación APA, licencias y política de privacidad cero-rastreo, aligerando el pie de página.
+- Referencia y enlaces explícitos a las comunidades docentes de Telegram ChatGPT-IA-edu (t.me/ChatGPTedu) y Vibe Coding Educativo (t.me/vceduca).
+- Alojamiento local de las tipografías Plus Jakarta Sans y JetBrains Mono (WOFF2) y de la insignia CC BY-SA: cero peticiones a Google Fonts ni a CDNs externos.
+- Tarjetas Open Graph (1200×630 PNG) localizadas en los 5 idiomas para previsualización limpia en Telegram, arranque sin parpadeo del tema oscuro, navegación por teclado ARIA en las pestañas y página 404 multilingüe.
+- Itinerario de entrada para perfiles no técnicos (Nivel 1), glosario desplegable de 8 términos y corrección de coherencia en cifras y terminología (350/400/2.000w, +50 proyectos, precisión de la métrica -89% y panel responsivo).
+
 ## v1.0.0 (2026-12-07) — Publicación inicial multilingüe y Kit Replicable
 
 - Publicación completa en 5 idiomas (Catalán, Castellano, Gallego, Euskera e Inglés) con versión Markdown paralela para agentes (LLMS.md y .md por página).
 - Especificación de la memoria acotada en 3 capas (350 / 400 / 2.000 palabras) + archivo frío lossless HISTORIC_SESSIONS.md.
 - Publicación de scan_projects.py sanitizado (0 dependencias) con semáforo Git, actividad 14 días, auditoría del límite de 2.000 palabras, extra-projects.json y botón de prompt CLI.
 - Demo interactiva en vivo del Coordinador con 10 proyectos ficticios y Cuestionario de Autodiagnóstico de 7 preguntas con generador de prompt a medida.
-- Documentación multihardware para el nodo 24/7 (NAS Synology/QNAP/TrueNAS, Mini-PC Linux, Raspberry Pi o modo sin servidor) y declaración transparente MIAE 2.1 Nivel 4.
+- Documentación multihardware para el nodo 24/7 (NAS Synology/QNAP/TrueNAS, Mini-PC Linux, Raspberry Pi o modo sin servidor) y declaración transparente MIAE 2.1.
 

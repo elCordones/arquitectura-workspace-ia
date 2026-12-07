@@ -3,19 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Evolució, Estat de Maduresa i MIAE 2.1 · Arquitectura de Workspace IA</title>
-  <meta name="description" content="Relat didàctic de l&#x27;evolució real, matriu honesta de maduresa per component i declaració transparent segons el marc MIAE 2.1." />
+  <title>Evolució i Estat de Maduresa · Arquitectura de Workspace IA</title>
   <link rel="canonical" href="https://elcordones.github.io/arquitectura-workspace-ia/ca/maduresa.html" />
   <link rel="alternate" hreflang="ca" href="https://elcordones.github.io/arquitectura-workspace-ia/ca/maduresa.html" />
   <link rel="alternate" hreflang="es" href="https://elcordones.github.io/arquitectura-workspace-ia/es/maduresa.html" />
   <link rel="alternate" hreflang="gl" href="https://elcordones.github.io/arquitectura-workspace-ia/gl/maduresa.html" />
   <link rel="alternate" hreflang="eu" href="https://elcordones.github.io/arquitectura-workspace-ia/eu/maduresa.html" />
   <link rel="alternate" hreflang="en" href="https://elcordones.github.io/arquitectura-workspace-ia/en/maduresa.html" />
+  <meta name="description" content="Relat didàctic de l&#x27;evolució real del sistema i matriu honesta de maduresa per component." />
+  <meta name="color-scheme" content="light dark" />
+  <script>(function(){try{var t=localStorage.getItem("aw_theme")||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/fonts.css" />
   <link rel="stylesheet" href="../assets/style.css" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Arquitectura de Workspace IA" />
+  <meta property="og:title" content="Evolució i Estat de Maduresa · Arquitectura de Workspace IA" />
+  <meta property="og:description" content="Relat didàctic de l&#x27;evolució real del sistema i matriu honesta de maduresa per component." />
+  <meta property="og:url" content="https://elcordones.github.io/arquitectura-workspace-ia/ca/maduresa.html" />
+  <meta property="og:locale" content="ca_ES" />
+  <meta property="og:image" content="https://elcordones.github.io/arquitectura-workspace-ia/assets/og/og-ca.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Arquitectura de Workspace IA — Memòria acotada, coordinador determinista i backup 3-2-1 RGPD per a agents d&#x27;escriptori" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://elcordones.github.io/arquitectura-workspace-ia/assets/og/og-ca.png" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Anar al contingut principal</a>
@@ -30,7 +42,7 @@
   <circle cx="32" cy="32" r="3.6" fill="var(--terra)"/>
 </svg>
         <span>Arquitectura de Workspace IA</span>
-        <span class="brand-ver">v1.0.0</span>
+        <span class="brand-ver">v1.1.0</span>
       </a>
       <div class="header-tools">
         <nav class="lang-nav" aria-label="Language"><a href="../ca/maduresa.html" hreflang="ca" aria-current="page">CA</a><a href="../es/maduresa.html" hreflang="es">ES</a><a href="../gl/maduresa.html" hreflang="gl">GL</a><a href="../eu/maduresa.html" hreflang="eu">EU</a><a href="../en/maduresa.html" hreflang="en">EN</a></nav>
@@ -38,58 +50,50 @@
       </div>
     </div>
     <nav class="main-nav" aria-label="Primary">
-      <div class="main-nav-inner"><a href="index.html">Visió general</a><a href="memoria.html">Memòria acotada</a><a href="coordinador.html">Coordinador</a><a href="sincronitzacio.html">Backup 3-2-1 i RGPD</a><a href="diagnostic.html">Autodiagnosi i Prompts</a><a href="maduresa.html" aria-current="page">Maduresa i MIAE</a><a href="novetats.html">Novetats v1.0</a></div>
+      <div class="main-nav-inner"><a href="index.html">Visió general</a><a href="memoria.html">Memòria acotada</a><a href="coordinador.html">Coordinador</a><a href="sincronitzacio.html">Backup 3-2-1 i RGPD</a><a href="diagnostic.html">Autodiagnosi i Prompts</a><a href="maduresa.html" aria-current="page">Evolució i maduresa</a><a href="novetats.html">Novetats</a><a href="credits.html">Crèdits</a></div>
     </nav>
   </header>
 
   <main id="main-content" class="page-main">
     
     <section class="hero">
-      <span class="eyebrow">TRANSPARÈNCIA TÈCNICA I PEDAGÒGICA</span>
-      <h1>Procés Evolutiu, Maduresa Actual i Marc MIAE 2.1</h1>
+      <span class="eyebrow">TRANSPARÈNCIA TÈCNICA I EVOLUCIÓ</span>
+      <h1>Procés Evolutiu i Estat de Maduresa Actual</h1>
       <p class="lead">Una arquitectura només és útil si explica també què ha fallat pel camí, què està consolidat en el dia a dia i què continua en fase d&#x27;exploració.</p>
     </section>
 
     <section>
       <h2>Com ha evolucionat el sistema (de 2 capes a l&#x27;arquitectura actual)</h2>
-      <div class="grid-2"><article class="card"><span class="card-tag">Fase 1 · Continuïtat bàsica</span><p>Un fitxer PROJECT_STATUS.md per projecte i regles globals a GEMINI.md. Resol la pèrdua de context dins de cada projecte, però sense índex global ni sostre de mida.</p></article><article class="card"><span class="card-tag">Fase 2 · Sincronització multi-equip 3-2-1</span><p>En canviar entre sobretaula i portàtil docent, es descarten clients genèrics sobre .git i s&#x27;adopta el doble canal (GitHub Privat + rclone RGPD) amb un node domèstic 24/7 en Docker.</p></article><article class="card"><span class="card-tag">Fase 3 · Governança visual (Coordinador)</span><p>Amb 50 projectes ja no n&#x27;hi ha prou amb carpetes: neix scan_projects.py per indexar estat, salut Git, activitat de 14 dies, tasques prioritàries i prompts CLI en un HTML estàtic.</p></article><article class="card"><span class="card-tag">Fase 4 · Memòria acotada (300 / 2.000 paraules)</span><p>Contrastant el sistema amb Memòria expandida de Juanjo de Haro i mesurant el workspace real (16.000 paraules en un sol projecte!), s&#x27;incorpora PROFILE.md + notes/INDEX.md, sostre automàtic a l&#x27;Auditoria i rotació lossless.</p></article></div>
+      <div class="grid-2"><article class="card"><span class="card-tag">Fase 1 · Continuïtat bàsica</span><p>Un fitxer PROJECT_STATUS.md per projecte i regles globals a GEMINI.md. Resol la pèrdua de context dins de cada projecte, però sense índex global ni sostre de mida.</p></article><article class="card"><span class="card-tag">Fase 2 · Sincronització multi-equip 3-2-1</span><p>En canviar entre sobretaula i portàtil docent, es descarten clients genèrics sobre .git i s&#x27;adopta el doble canal (GitHub Privat + rclone RGPD) amb un node domèstic 24/7 en Docker.</p></article><article class="card"><span class="card-tag">Fase 3 · Governança visual (Coordinador)</span><p>Amb 50 projectes ja no n&#x27;hi ha prou amb carpetes: neix scan_projects.py per indexar estat, salut Git, activitat de 14 dies, tasques prioritàries i prompts CLI en un HTML estàtic.</p></article><article class="card"><span class="card-tag">Fase 4 · Memòria acotada (350 / 400 / 2.000 paraules)</span><p>Contrastant el sistema amb Memòria expandida de Juan José de Haro i amb les comunitats docents ChatGPT-IA-edu i Vibe Coding Educativo —i mesurant el workspace real (16.000 paraules en un sol projecte!)—, s&#x27;incorpora PROFILE.md + notes/INDEX.md, sostre automàtic a l&#x27;Auditoria i rotació lossless.</p></article></div>
     </section>
 
     <section>
       <h2>Estat de maduresa actual per component</h2>
-      <div class="table-wrap"><table><thead><tr><th>Component</th><th>Estat</th><th>Evidència real</th><th>Notes / Limitacions</th></tr></thead><tbody><tr><td><strong>Taxonomia plana + PROJECT_STATUS.md amb sostre</strong></td><td><span class="status-pill status-prod">🟢 Producció consolidada</span></td><td>51/51 projectes indexats, sostre auditat automàticament</td><td>Requereix disciplina d&#x27;arxivar a HISTORIC_SESSIONS.md al tancament.</td></tr><tr><td><strong>Perfil i Notes compartides (&lt;= 400w)</strong></td><td><span class="status-pill status-prod">🟢 Producció consolidada</span></td><td>327 paraules conjuntes sincronitzades per Git</td><td>Convé moure apunts llargs a notes/&lt;tema&gt;.md per no superar 400w.</td></tr><tr><td><strong>Coordinador del Workspace (scan_projects.py)</strong></td><td><span class="status-pill status-prod">🟢 Producció consolidada</span></td><td>HTML + MD + JSON en ~10 s per a 51 repos, 0 dependències</td><td>Estàtic (només lectura); les edicions es deleguen a l&#x27;agent CLI.</td></tr><tr><td><strong>Doble canal GitHub Privat + rclone RGPD</strong></td><td><span class="status-pill status-wip">🟡 En transició operativa</span></td><td>Sincronització diària estable en PC, portàtil i NAS</td><td>Cal migrar a Client ID OAuth propi de Google Cloud durant el 2026.</td></tr><tr><td><strong>Node 24/7 Docker + Snapshots Btrfs</strong></td><td><span class="status-pill status-prod">🟢 Producció consolidada</span></td><td>Cicles cada 15 minuts operatius</td><td>Aplicable igualment a Mini-PC Linux o Raspberry Pi.</td></tr><tr><td><strong>Visor mòbil del Coordinador via VPN (Tailscale)</strong></td><td><span class="status-pill status-next">🔵 Full de ruta</span></td><td>HTML ja adaptat com a PWA mòbil</td><td>Pendent contenidor nginx només-lectura exposat només a xarxa privada.</td></tr><tr><td><strong>Cercador local de converses (transcript.jsonl)</strong></td><td><span class="status-pill status-next">🔵 Full de ruta</span></td><td>Fase de disseny</td><td>Permetrà cercar decisions antigues sense carregar converses al context.</td></tr></tbody></table></div>
+      <div class="table-wrap"><table><thead><tr><th>Component</th><th>Estat</th><th>Evidència real</th><th>Notes / Limitacions</th></tr></thead><tbody><tr><td><strong>Taxonomia plana + PROJECT_STATUS.md amb sostre</strong></td><td><span class="status-pill status-prod">🟢 Producció consolidada</span></td><td>+50 projectes indexats, sostre auditat automàticament</td><td>Requereix disciplina d&#x27;arxivar a HISTORIC_SESSIONS.md al tancament.</td></tr><tr><td><strong>Perfil i Notes compartides (&lt;= 400w)</strong></td><td><span class="status-pill status-prod">🟢 Producció consolidada</span></td><td>~330 paraules conjuntes sincronitzades per Git</td><td>Convé moure apunts llargs a notes/&lt;tema&gt;.md per no superar 400w.</td></tr><tr><td><strong>Coordinador del Workspace (scan_projects.py)</strong></td><td><span class="status-pill status-prod">🟢 Producció consolidada</span></td><td>HTML + MD + JSON en ~10 s per a +50 repos, 0 dependències</td><td>Estàtic (només lectura); les edicions es deleguen a l&#x27;agent CLI.</td></tr><tr><td><strong>Doble canal GitHub Privat + rclone RGPD</strong></td><td><span class="status-pill status-wip">🟡 En transició operativa</span></td><td>Sincronització diària estable en PC, portàtil i NAS</td><td>Cal migrar a Client ID OAuth propi de Google Cloud durant el 2026.</td></tr><tr><td><strong>Node 24/7 Docker + Snapshots Btrfs</strong></td><td><span class="status-pill status-prod">🟢 Producció consolidada</span></td><td>Cicles cada 15 minuts operatius</td><td>Aplicable igualment a Mini-PC Linux o Raspberry Pi.</td></tr><tr><td><strong>Visor mòbil del Coordinador via VPN (Tailscale)</strong></td><td><span class="status-pill status-next">🔵 Full de ruta</span></td><td>HTML responsiu ja adaptat a pantalles mòbils</td><td>Pendent contenidor nginx només-lectura exposat només a xarxa privada.</td></tr><tr><td><strong>Cercador local de converses (transcript.jsonl)</strong></td><td><span class="status-pill status-next">🔵 Full de ruta</span></td><td>Fase de disseny</td><td>Permetrà cercar decisions antigues sense carregar converses al context.</td></tr></tbody></table></div>
     </section>
 
-    <section>
-      <h2>Declaració d&#x27;ús d&#x27;IA segons el marc MIAE 2.1</h2>
-      <p>Seguint el <strong>Marc per a la integració de la IA generativa (MIAE 2.1)</strong> de Juan José de Haro, declarem el repartiment real del treball per components i no només una etiqueta genèrica:</p>
-      <div class="grid-2"><article class="card"><span class="card-tag terra">Nivell 4 · Cocreació (Global)</span><p>L&#x27;arquitectura neix de l&#x27;experiència real de David Cordones operant +50 projectes, auditada, contrastada i refinada mitjançant diàleg bidireccional iteratiu amb l&#x27;agent (AGY CLI). L&#x27;autor pren totes les decisions tècniques, de privacitat, d&#x27;abast i de validació.</p></article><article class="card"><span class="card-tag terra">Nivell 4–5 · Supervisió tècnica en generació</span><p>La redacció del generador estàtic, els diagrames vectorials SVG i l&#x27;adaptació als 5 idiomes s&#x27;han elaborat amb assistència avançada d&#x27;IA sota especificació, revisió, auditoria de privacitat i validació humana final.</p></article></div>
-      <div class="cta-row mt-1">
-        <a class="btn btn-secondary" href="https://jjdeharo.github.io/miae/ca/" target="_blank" rel="noopener noreferrer">Consultar el marc oficial MIAE 2.1 →</a>
-      </div>
-    </section>
+    <div class="callout">
+      <p>Vols conèixer el repartiment detallat entre persona i IA per components (marc MIAE 2.1), les comunitats docents o la política de privacitat? Consulta <a href="credits.html">Crèdits i transparència</a>.</p>
+    </div>
     
   </main>
 
   <footer class="app-footer">
     <div class="footer-content">
-      <div class="footer-badge">
-        <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" title="Creative Commons BY-SA 4.0">
-          <img src="https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-sa.svg" alt="CC BY-SA 4.0" width="88" height="31" />
+      <div class="footer-row">
+        <a class="footer-badge" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" title="Creative Commons BY-SA 4.0">
+          <img src="../assets/cc-by-sa.svg" alt="CC BY-SA 4.0" width="88" height="31" />
         </a>
+        <p class="footer-line1">© David Cordones · 2026 · <span class="footer-lic">Codi: AGPL v3 · Textos: CC BY-SA 4.0</span></p>
       </div>
-      <p class="footer-line1">© David Cordones · 2026</p>
-      <p class="footer-line2">
-        Llicència del codi: AGPL v3 · Contingut: CC BY-SA 4.0 ·
-        <a href="https://jjdeharo.github.io/miae/ca/" target="_blank" rel="noopener noreferrer">Elaborat amb IA · Nivell 4 del MIAE 2.1 (Cocreació)</a>
-      </p>
-      <p>Inspirat en l&#x27;ecosistema de Memòria expandida i el marc MIAE de Juan José de Haro, i contrastat amb la comunitat docent.</p>
-      <div class="footer-links">
+      <p class="footer-ai"><a href="credits.html#ia">Elaborat amb IA · Nivell 4 del MIAE 2.1 (vegeu desglossament per components)</a></p>
+      <nav class="footer-links" aria-label="Enllaços del peu de pàgina">
+        <a href="credits.html">Crèdits i transparència</a>
+        <a href="credits.html#privacitat">Privacitat</a>
         <a href="maduresa.md">Aquesta pàgina en Markdown</a>
         <a href="../LLMS.md">Índex per a agents (LLMS.md)</a>
-        <a href="../kit/arquitectura-workspace-ia-kit.zip">Descarregar Kit (.zip)</a>
-        <a href="../VERSION.json">VERSION.json (v1.0.0)</a>
-      </div>
+        <a href="../VERSION.json">VERSION.json (v1.1.0)</a>
+      </nav>
     </div>
   </footer>
 

@@ -4,18 +4,30 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AA Lan-eremuaren Arkitektura — Memoria, Koordinatzailea eta 3-2-1 Babeskopia</title>
-  <meta name="description" content="Gida teknikoa eta kit erreplikagarria mahaigaineko AA agenteekin dozenaka proiektu gobernatzeko: memoria mugatua, koordinatzaile determinista eta DBEO sinkronizazio hibridoa." />
   <link rel="canonical" href="https://elcordones.github.io/arquitectura-workspace-ia/eu/index.html" />
   <link rel="alternate" hreflang="ca" href="https://elcordones.github.io/arquitectura-workspace-ia/ca/index.html" />
   <link rel="alternate" hreflang="es" href="https://elcordones.github.io/arquitectura-workspace-ia/es/index.html" />
   <link rel="alternate" hreflang="gl" href="https://elcordones.github.io/arquitectura-workspace-ia/gl/index.html" />
   <link rel="alternate" hreflang="eu" href="https://elcordones.github.io/arquitectura-workspace-ia/eu/index.html" />
   <link rel="alternate" hreflang="en" href="https://elcordones.github.io/arquitectura-workspace-ia/en/index.html" />
+  <meta name="description" content="Gida teknikoa eta kit erreplikagarria mahaigaineko AA agenteekin dozenaka proiektu gobernatzeko: memoria mugatua, koordinatzaile determinista eta DBEO sinkronizazio hibridoa." />
+  <meta name="color-scheme" content="light dark" />
+  <script>(function(){try{var t=localStorage.getItem("aw_theme")||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/fonts.css" />
   <link rel="stylesheet" href="../assets/style.css" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="AA Lan-eremuaren Arkitektura" />
+  <meta property="og:title" content="AA Lan-eremuaren Arkitektura — Memoria, Koordinatzailea eta 3-2-1 Babeskopia" />
+  <meta property="og:description" content="Gida teknikoa eta kit erreplikagarria mahaigaineko AA agenteekin dozenaka proiektu gobernatzeko: memoria mugatua, koordinatzaile determinista eta DBEO sinkronizazio hibridoa." />
+  <meta property="og:url" content="https://elcordones.github.io/arquitectura-workspace-ia/eu/index.html" />
+  <meta property="og:locale" content="eu_ES" />
+  <meta property="og:image" content="https://elcordones.github.io/arquitectura-workspace-ia/assets/og/og-eu.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="AA Lan-eremuaren Arkitektura — Memoria mugatua, koordinatzaile determinista eta 3-2-1 DBEO babeskopia mahaigaineko agenteentzat" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://elcordones.github.io/arquitectura-workspace-ia/assets/og/og-eu.png" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Joan eduki nagusira</a>
@@ -30,7 +42,7 @@
   <circle cx="32" cy="32" r="3.6" fill="var(--terra)"/>
 </svg>
         <span>AA Lan-eremuaren Arkitektura</span>
-        <span class="brand-ver">v1.0.0</span>
+        <span class="brand-ver">v1.1.0</span>
       </a>
       <div class="header-tools">
         <nav class="lang-nav" aria-label="Language"><a href="../ca/index.html" hreflang="ca">CA</a><a href="../es/index.html" hreflang="es">ES</a><a href="../gl/index.html" hreflang="gl">GL</a><a href="../eu/index.html" hreflang="eu" aria-current="page">EU</a><a href="../en/index.html" hreflang="en">EN</a></nav>
@@ -38,14 +50,14 @@
       </div>
     </div>
     <nav class="main-nav" aria-label="Primary">
-      <div class="main-nav-inner"><a href="index.html" aria-current="page">Ikuspegi orokorra</a><a href="memoria.html">Memoria mugatua</a><a href="coordinador.html">Koordinatzailea</a><a href="sincronitzacio.html">3-2-1 Babeskopia eta DBEO</a><a href="diagnostic.html">Autodiagnosia eta Promptak</a><a href="maduresa.html">Heldutasuna eta MIAE</a><a href="novetats.html">Berritasunak v1.0</a></div>
+      <div class="main-nav-inner"><a href="index.html" aria-current="page">Ikuspegi orokorra</a><a href="memoria.html">Memoria mugatua</a><a href="coordinador.html">Koordinatzailea</a><a href="sincronitzacio.html">3-2-1 Babeskopia eta DBEO</a><a href="diagnostic.html">Autodiagnosia eta Promptak</a><a href="maduresa.html">Bilakaera eta heldutasuna</a><a href="novetats.html">Berritasunak</a><a href="credits.html">Kredituak</a></div>
     </nav>
   </header>
 
   <main id="main-content" class="page-main">
     
     <section class="hero">
-      <span class="eyebrow">LAN-EREMUAREN INGENIARITZA · v1.0.0 · MIAE 2.1 4. MAILA</span>
+      <span class="eyebrow">LAN-EREMUAREN INGENIARITZA · v1.1.0</span>
       <h1>AA Agenteentzako Lan-eremuaren Arkitektura</h1>
       <p class="lead">Nola igaro elkarrizketa isolatuetatik 50 proiektu baino gehiago gobernatzera mahaigainekoaren, eramangarriaren eta 24/7 etxeko nodoaren artean: hitz-mugadun memoria partekatua, mendekotasunik gabeko aginte-taula koordinatzailea eta datu sentikorrentzako (DBEO) blindatutako 3-2-1 babeskopia.</p>
       <div class="cta-row">
@@ -53,7 +65,7 @@
         <a class="btn btn-secondary" href="demo.html">Probatu Koordinatzailearen demoa</a>
         <a class="btn btn-secondary" href="../kit/arquitectura-workspace-ia-kit.zip">Deskargatu Kita (.zip)</a>
       </div>
-      <div class="grid-4 mt-2"><div class="metric-card"><div class="metric-val ">51</div><div class="metric-lbl">Ekoizpenean gobernatutako proiektuak</div></div><div class="metric-card"><div class="metric-val terra">&lt;= 2.000w</div><div class="metric-lbl">PROJECT_STATUS.md fitxategirako muga zorrotza</div></div><div class="metric-card"><div class="metric-val green">-% 89</div><div class="metric-lbl">Testuinguru-aurrezpena trinkotze errealean</div></div><div class="metric-card"><div class="metric-val ">0 deps</div><div class="metric-lbl">Python 3 hutsa · % 100 auditagarria</div></div></div>
+      <div class="grid-4 mt-2"><div class="metric-card"><div class="metric-val ">+50</div><div class="metric-lbl">Ekoizpenean gobernatutako proiektuak</div></div><div class="metric-card"><div class="metric-val terra">&lt;= 2.000w</div><div class="metric-lbl">PROJECT_STATUS.md fitxategirako muga zorrotza</div></div><div class="metric-card"><div class="metric-val green">-% 89</div><div class="metric-lbl">Proiekturik puztuenean (16k → 1,7k)</div></div><div class="metric-card"><div class="metric-val ">0 deps</div><div class="metric-lbl">Python 3 hutsa · % 100 auditagarria</div></div></div>
     </section>
 
     <figure class="diagram-figure">
@@ -164,7 +176,11 @@
 
     <section>
       <h2>Zergatik arkitektura hau eta nola osatzen duen «Memoria hedatua»</h2>
-      <p>Juan José de Haroren <strong>Memoria hedatua</strong> ekosistemak funtsezko arazo bat ebatzi zuen: ordenagailu baten barruan agenteen amnesia saihestea, Antigravity, Claude Code edo Codex bezalako tresnen artean profila, oharrak eta wikia partekatuz.</p><p>Bolumena dozenaka proiektu errealetara hazten denean —nire kasuan, <strong>51 proiektu aktibo</strong> hezkuntza-aplikazioen, gelako jokoen, etxeko automatizazioaren eta tresna pertsonalen artean, <strong>Antigravity (AGY CLI)</strong> erabiliz—, hiru erronka berri agertzen dira: milaka hitzetaraino puzten diren egoera-fitxategiak, egiteke dauden ehunka atazaren ikuspegi globala galtzea eta ekipoak sinkronizatzean ikastetxeko datuak (DBEO/RGPD) edo gako pribatuak GitHubera agerian uzteko arrisku kritikoa.</p><p>Gida honek ekoizpenean probatutako eta <strong>tresnarekiko agnostikoa</strong> den arkitektura modular bat dokumentatzen du: <strong>AGY CLI, Claude Code, Codex edo Gemini CLI</strong> tresnekin aplika dezakezu, eta benetan behar duzun maila soilik ezarri.</p>
+      <p>Juan José de Haroren <strong>Memoria hedatua</strong> ekosistemak funtsezko arazo bat ebatzi zuen: ordenagailu baten barruan agenteen amnesia saihestea, Antigravity, Claude Code edo Codex bezalako tresnen artean profila, oharrak eta wikia partekatuz.</p><p>Bolumena dozenaka proiektu errealetara hazten denean —nire kasuan, <strong>+50 proiektu aktibo</strong> hezkuntza-aplikazioen, gelako jokoen, etxeko automatizazioaren eta tresna pertsonalen artean, <strong>Antigravity (AGY CLI)</strong> erabiliz—, hiru erronka berri agertzen dira: milaka hitzetaraino puzten diren egoera-fitxategiak, egiteke dauden ehunka atazaren ikuspegi globala galtzea eta ekipoak sinkronizatzean ikastetxeko datuak (DBEO/RGPD) edo gako pribatuak GitHubera agerian uzteko arrisku kritikoa.</p><p>Gida honek ekoizpenean probatutako, Telegrameko <a href="https://t.me/ChatGPTedu" target="_blank" rel="noopener noreferrer">ChatGPT-IA-edu</a> eta <a href="https://t.me/vceduca" target="_blank" rel="noopener noreferrer">Vibe Coding Educativo</a> irakasle-komunitateekin kontrastatutako eta <strong>tresnarekiko agnostikoa</strong> den arkitektura modular bat dokumentatzen du: <strong>AGY CLI, Claude Code, Codex edo Gemini CLI</strong> tresnekin aplika dezakezu, eta benetan behar duzun maila soilik ezarri.</p>
+      <div class="callout green">
+        <strong>Profil teknikorik ez baduzu, hasi 1. mailatik (scriptik eta zerbitzaririk gabe)</strong>
+        <p>Ez duzu NASik muntatu, <code>rclone</code> instalatu edo scriptik ukitu behar etekina ateratzeko. Zure agenteak ikastaro baten edo gelako aplikazio batzuen haria ez galtzea soilik nahi baduzu, hasi <strong>1. mailatik</strong> (3 Markdown testu-fitxategi besterik ez). Minutu 1ean egiazta dezakezu zein maila komeni zaizun <a href="diagnostic.html">7 galderako autodiagnosi-testarekin</a>.</p>
+      </div>
     </section>
 
     <section>
@@ -183,7 +199,7 @@ Auditatu nire egungo lan-eremua IRAKURKETA HUTSEKO MODUAN (fitxategirik sortu ed
 3) Baloratu modu zintzoan 4 maila modularretatik zein komeni zaidan ezartzea (1., 2., 3. edo 4. maila) eta zein zati EZ ditudan behar.</pre>
 </div></div><div class="tab-panel" role="tabpanel" id="panel-tab-install" aria-labelledby="btn-tab-install" hidden><div class="prompt-box">
   <div class="prompt-head">
-    <span class="prompt-title">Ezarpen modular gidaturako prompta (v1.0.0)</span>
+    <span class="prompt-title">Ezarpen modular gidaturako prompta (v1.1.0)</span>
     <button type="button" class="copy-btn" data-copy-target="pr-tab-install" data-copied="Kopiatuta!">Kopiatu</button>
   </div>
   <pre class="prompt-body" id="pr-tab-install" tabindex="0">Nire beharretara egokitutako AA Lan-eremuaren Arkitektura ezarri nahi dut.
@@ -203,28 +219,34 @@ Bertsio berri bat badago, irakurri novetats.md eta ACTUALITZACIO_IA.md, laburbil
       <h2>Arakatu arkitekturaren pieza bakoitza</h2>
       <div class="grid-2"><article class="card"><span class="card-tag ">01 · MEMORIA</span><h3><a href="memoria.html">Memoria mugatua eta ohar partekatuak</a></h3><p>350 / 400 / 2.000 hitzeko araua, HISTORIC_SESSIONS.md fitxategira egindako galera gabeko errotazioa eta 50 proiektu izateak testuinguru-kontsumoa zergatik ez duen biderkatzen.</p></article><article class="card"><span class="card-tag ">02 · GOBERNANTZA</span><h3><a href="coordinador.html">Lan-eremuaren Koordinatzailea (+ Demoa)</a></h3><p>Mendekotasunik gabeko Python script bakar batek JSON, Markdown eta HTML aginte-taula sortzen ditu, Git semaforoarekin, auditoriarekin eta klik bakarreko CLI promptarekin.</p></article><article class="card"><span class="card-tag terra">03 · SEGURTASUNA</span><h3><a href="sincronitzacio.html">3-2-1 sinkronizazioa eta DBEO blindajea</a></h3><p>GitHub Pribatua + rclone kanal bikoitza, .gitignore_global, 24/7 nodorako aukerak (Synology/QNAP NASa, Mini-PCa, Raspberry Pi) eta Btrfs/ZFS snapshotak.</p></article><article class="card"><span class="card-tag green">04 · ERABAKIA</span><h3><a href="diagnostic.html">Autodiagnosi interaktiboa eta Promptak</a></h3><p>7 galderako testa ezarpen partziala edo osoa erabakitzeko + mahaigaineko edozein agenterentzako neurrira egindako prompt-sortzailea.</p></article></div>
     </section>
+
+    <section id="glossari">
+      <h2>Glosario azkarra irakasleentzat eta profil ez-teknikoentzat</h2>
+      <p>Gidan zehar agertzen diren termino teknikoen definizio argia:</p>
+      <details class="accordion">
+        <summary>Zabaldu oinarrizko glosarioa (8 kontzeptu gako)</summary>
+        <dl class="glossary"><div class="gloss-item"><dt>Mahaigaineko agentea / CLI</dt><dd>Zure ordenagailuko karpeten barruan zuzenean lan egiten duen AA laguntzailea (AGY CLI, Claude Code, Codex edo Gemini CLI bezalakoa), ez web txat batean soilik.</dd></div><div class="gloss-item"><dt>Git eta biltegia</dt><dd>Kodearen eta testu-fitxategien aldaketen historia gordetzen duen sistema, ordenagailuen artean sinkronizatzeko eta behar izanez gero atzera egiteko aukera ematen duena.</dd></div><div class="gloss-item"><dt>.gitignore_global</dt><dd>Gitek fitxategi sentikorrak (.env, ikasleen kalkulu-orriak, gakoak) GitHubera inoiz ez igotzea automatikoki eragozten duen arau globalen fitxategia.</dd></div><div class="gloss-item"><dt>rclone</dt><dd>Komando-lerroko tresna librea, fitxategi pribatuak kodearengandik bereizita zure hodeira (Google Drive, Nextcloud, S3) modu selektiboan kopiatzeko.</dd></div><div class="gloss-item"><dt>Slug eta projects-map.json</dt><dd>GitHubek URL baterako erabiltzen duen azenturik eta zuriunerik gabeko izen sinplifikatua; projects-map.json fitxategiak izen hori zure benetako karpetara itzultzen du.</dd></div><div class="gloss-item"><dt>24/7 nodoa / NAS</dt><dd>Egun osoan piztuta dagoen etxeko zerbitzari txiki bat (Synology/QNAP NASa, Mini-PCa edo Raspberry Pi), kopia sinkronizatu bat automatikoki mantentzen duena.</dd></div><div class="gloss-item"><dt>Snapshotak (Btrfs / ZFS)</dt><dd>Diskoaren argazki aldaezinak, ustekabeko ezabatze edo ransomware baten aurrean ordu edo egun batzuk lehenagoko fitxategiak segundotan berreskuratzeko aukera ematen dutenak.</dd></div><div class="gloss-item"><dt>OAuth Client ID</dt><dd>Google Cloud-en sortzen den identifikatzaile propio eta doakoa, rclone zure Google Drive-rekin gako partekatu baten mende egon gabe konekta dadin.</dd></div></dl>
+      </details>
+    </section>
     
   </main>
 
   <footer class="app-footer">
     <div class="footer-content">
-      <div class="footer-badge">
-        <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" title="Creative Commons BY-SA 4.0">
-          <img src="https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-sa.svg" alt="CC BY-SA 4.0" width="88" height="31" />
+      <div class="footer-row">
+        <a class="footer-badge" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" title="Creative Commons BY-SA 4.0">
+          <img src="../assets/cc-by-sa.svg" alt="CC BY-SA 4.0" width="88" height="31" />
         </a>
+        <p class="footer-line1">© David Cordones · 2026 · <span class="footer-lic">Kodearen lizentzia: AGPL v3 · Edukia: CC BY-SA 4.0</span></p>
       </div>
-      <p class="footer-line1">© David Cordones · 2026</p>
-      <p class="footer-line2">
-        Kodearen lizentzia: AGPL v3 · Edukia: CC BY-SA 4.0 ·
-        <a href="https://jjdeharo.github.io/miae/eu/" target="_blank" rel="noopener noreferrer">AArekin landua · MIAE 2.1eko 4. maila (Kosorkuntza)</a>
-      </p>
-      <p>Juan José de Haroren «Memoria hedatua» ekosisteman eta MIAE esparruan inspiratua, eta irakasle-komunitatearekin kontrastatua.</p>
-      <div class="footer-links">
+      <p class="footer-ai"><a href="credits.html#ia">AArekin landua · MIAE 2.1eko 4. maila (ikusi osagaikako banaketa)</a></p>
+      <nav class="footer-links" aria-label="Orri-oineko estekak">
+        <a href="credits.html">Kredituak eta gardentasuna</a>
+        <a href="credits.html#privacitat">Pribatutasuna</a>
         <a href="index.md">Orri hau Markdown formatuan</a>
         <a href="../LLMS.md">Agenteentzako aurkibidea (LLMS.md)</a>
-        <a href="../kit/arquitectura-workspace-ia-kit.zip">Deskargatu Kita (.zip)</a>
-        <a href="../VERSION.json">VERSION.json (v1.0.0)</a>
-      </div>
+        <a href="../VERSION.json">VERSION.json (v1.1.0)</a>
+      </nav>
     </div>
   </footer>
 

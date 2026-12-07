@@ -2,8 +2,8 @@
 """
 Compilador estatic 0-dependencies per a «Arquitectura de Workspace IA».
 Genera:
-  - /ca/, /es/, /gl/, /eu/, /en/ (7 pagines HTML + 7 Markdown + demo.html per idioma)
-  - index.html arrel (selector i redireccio accessible)
+  - /ca/, /es/, /gl/, /eu/, /en/ (8 pagines HTML + 8 Markdown + demo.html per idioma)
+  - index.html arrel (selector i redireccio accessible) i 404.html
   - kit/arquitectura-workspace-ia-kit.zip
   - Validacio d'esquema multilingue, d'enllacos interns i de privacitat basica
 """
@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from demo_data import render_demo_html  # noqa: E402
+from shell import RELEASE_DATE, SITE_BASE, VERSION, footer_html, head_common  # noqa: E402
 from svgs import (  # noqa: E402
     svg_brand_mark,
     svg_coordinator_pipeline,
@@ -30,10 +31,8 @@ from svgs import (  # noqa: E402
 )
 
 LANGS = ("ca", "es", "gl", "eu", "en")
-PAGE_ORDER = ("index", "memoria", "coordinador", "sincronitzacio", "diagnostic", "maduresa", "novetats")
-SITE_BASE = "https://elcordones.github.io/arquitectura-workspace-ia"
-VERSION = "1.0.0"
-RELEASE_DATE = "2026-12-07"
+PAGE_ORDER = ("index", "memoria", "coordinador", "sincronitzacio", "diagnostic", "maduresa", "novetats", "credits")
+TELEGRAM_GROUPS = ("https://t.me/ChatGPTedu", "https://t.me/vceduca")
 
 
 def _e(s: str) -> str:
@@ -81,7 +80,6 @@ def render_shell(
     data: Dict[str, Any],
 ) -> str:
     ui = data["ui"]
-    miae_url = data["miae_url"]
 
     hreflangs = "\n  ".join(
         f'<link rel="alternate" hreflang="{l}" href="{SITE_BASE}/{l}/{page_slug}.html" />'
@@ -104,14 +102,9 @@ def render_shell(
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{_e(meta_title)}</title>
-  <meta name="description" content="{_e(meta_desc)}" />
   <link rel="canonical" href="{SITE_BASE}/{lang}/{page_slug}.html" />
   {hreflangs}
-  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/style.css" />
+  {head_common(lang, meta_title, meta_desc, f"{SITE_BASE}/{lang}/{page_slug}.html", ui)}
 </head>
 <body>
   <a class="skip-link" href="#main-content">{_e(ui['skip_link'])}</a>
@@ -136,27 +129,7 @@ def render_shell(
     {main_html}
   </main>
 
-  <footer class="app-footer">
-    <div class="footer-content">
-      <div class="footer-badge">
-        <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" title="Creative Commons BY-SA 4.0">
-          <img src="https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-sa.svg" alt="CC BY-SA 4.0" width="88" height="31" />
-        </a>
-      </div>
-      <p class="footer-line1">© David Cordones · 2026</p>
-      <p class="footer-line2">
-        {_e(ui['footer_lic'])} ·
-        <a href="{miae_url}" target="_blank" rel="noopener noreferrer">{_e(ui['footer_miae'])}</a>
-      </p>
-      <p>{_e(ui['footer_credits'])}</p>
-      <div class="footer-links">
-        <a href="{page_slug}.md">{_e(ui['md_link'])}</a>
-        <a href="../LLMS.md">{_e(ui['llms_link'])}</a>
-        <a href="../kit/arquitectura-workspace-ia-kit.zip">{_e(ui['kit_link'])}</a>
-        <a href="../VERSION.json">{_e(ui['ver_link'])}</a>
-      </div>
-    </div>
-  </footer>
+  {footer_html(ui, f"{page_slug}.md")}
 
   <script src="../assets/app.js"></script>
 </body>
@@ -186,6 +159,9 @@ def build_index_page(data: Dict[str, Any]) -> tuple[str, str]:
         for tag, title, desc, href, cls in p["pillars"]
     )
     intro_html = "".join(f"<p>{para}</p>" for para in p["intro_ps"])
+    glossary_html = "".join(
+        f"<div class=\"gloss-item\"><dt>{_e(term)}</dt><dd>{_e(defi)}</dd></div>" for term, defi in p["glossary"]
+    )
 
     body = f"""
     <section class="hero">
@@ -208,6 +184,10 @@ def build_index_page(data: Dict[str, Any]) -> tuple[str, str]:
     <section>
       <h2>{_e(p['intro_h2'])}</h2>
       {intro_html}
+      <div class="callout green">
+        <strong>{_e(p['beginner_title'])}</strong>
+        <p>{p['beginner_body']}</p>
+      </div>
     </section>
 
     <section>
@@ -221,6 +201,15 @@ def build_index_page(data: Dict[str, Any]) -> tuple[str, str]:
       <h2>{_e(p['pillars_h2'])}</h2>
       <div class="grid-2">{pillars_html}</div>
     </section>
+
+    <section id="glossari">
+      <h2>{_e(p['glossary_h2'])}</h2>
+      <p>{_e(p['glossary_intro'])}</p>
+      <details class="accordion">
+        <summary>{_e(p['glossary_summary'])}</summary>
+        <dl class="glossary">{glossary_html}</dl>
+      </details>
+    </section>
     """
 
     md_lines = [
@@ -231,6 +220,8 @@ def build_index_page(data: Dict[str, Any]) -> tuple[str, str]:
         f"## {p['intro_h2']}",
         "",
         *(_strip_tags(x) + "\n" for x in p["intro_ps"]),
+        f"> **{p['beginner_title']}** {_strip_tags(p['beginner_body'])}",
+        "",
         f"## {p['quick_h2']}",
         "",
     ]
@@ -239,6 +230,8 @@ def build_index_page(data: Dict[str, Any]) -> tuple[str, str]:
     md_lines.append(f"## {p['pillars_h2']}\n")
     for tag, title, desc, href, _ in p["pillars"]:
         md_lines.append(f"- **{tag} · [{title}]({href.replace('.html', '.md')})**: {desc}")
+    md_lines.extend(["", f"## {p['glossary_h2']}", "", p["glossary_intro"], ""])
+    md_lines.extend(f"- **{term}**: {defi}" for term, defi in p["glossary"])
 
     return body, "\n".join(md_lines) + "\n"
 
@@ -522,7 +515,6 @@ def build_diagnostic_page(data: Dict[str, Any]) -> tuple[str, str]:
 
 def build_maduresa_page(data: Dict[str, Any]) -> tuple[str, str]:
     p = data["pages"]["maduresa"]
-    miae_url = data["miae_url"]
     journey_html = "".join(
         f'<article class="card"><span class="card-tag">{_e(t)}</span><p>{_e(b)}</p></article>'
         for t, b in p["journey_steps"]
@@ -534,10 +526,6 @@ def build_maduresa_page(data: Dict[str, Any]) -> tuple[str, str]:
         trs.append(
             f'<tr><td><strong>{_e(comp)}</strong></td><td><span class="status-pill status-{st_key}">{_e(st_lbl)}</span></td><td>{_e(evid)}</td><td>{_e(notes)}</td></tr>'
         )
-    miae_cards = "".join(
-        f'<article class="card"><span class="card-tag terra">{_e(t)}</span><p>{_e(b)}</p></article>'
-        for t, b in p["miae_rows"]
-    )
 
     body = f"""
     <section class="hero">
@@ -556,14 +544,9 @@ def build_maduresa_page(data: Dict[str, Any]) -> tuple[str, str]:
       <div class="table-wrap"><table><thead><tr>{ths}</tr></thead><tbody>{''.join(trs)}</tbody></table></div>
     </section>
 
-    <section>
-      <h2>{_e(p['miae_h2'])}</h2>
-      <p>{p['miae_intro']}</p>
-      <div class="grid-2">{miae_cards}</div>
-      <div class="cta-row mt-1">
-        <a class="btn btn-secondary" href="{miae_url}" target="_blank" rel="noopener noreferrer">{_e(p['miae_link_label'])}</a>
-      </div>
-    </section>
+    <div class="callout">
+      <p>{p['transparency_note']}</p>
+    </div>
     """
 
     md = [
@@ -581,13 +564,99 @@ def build_maduresa_page(data: Dict[str, Any]) -> tuple[str, str]:
         "| " + " | ".join(["---"] * len(p["matrix_head"])) + " |",
         *("| " + " | ".join([c, p["status_labels"][s], e, n]) + " |" for c, s, e, n in p["matrix_rows"]),
         "",
-        f"## {p['miae_h2']}",
-        "",
-        _strip_tags(p["miae_intro"]),
-        "",
-        *(f"- **{t}**: {b}" for t, b in p["miae_rows"]),
-        "",
-        f"MIAE 2.1: {miae_url}",
+        _strip_tags(p["transparency_note"]) + " (credits.md)",
+    ]
+    return body, "\n".join(md) + "\n"
+
+
+def build_credits_page(data: Dict[str, Any]) -> tuple[str, str]:
+    """Pagina de credits, declaracio MIAE per components, comunitats, citacio, llicencies i privacitat."""
+    p = data["pages"]["credits"]
+    miae_url = data["miae_url"]
+    paras = lambda key: "".join(f"<p>{x}</p>" for x in p[key])
+    miae_trs = "".join(
+        f'<tr><td><span class="status-pill miae-{_e(num)}">{_e(lvl)}</span></td>'
+        f"<td><strong>{_e(comp)}</strong></td><td>{_e(desc)}</td></tr>"
+        for num, lvl, comp, desc in p["miae_rows"]
+    )
+    ths = "".join(f"<th>{_e(h)}</th>" for h in p["miae_head"])
+    community_html = "".join(
+        f'<article class="card"><span class="card-tag green">Telegram</span>'
+        f'<h3><a href="{_e(url)}" target="_blank" rel="noopener noreferrer">{_e(name)}</a></h3>'
+        f"<p>{_e(desc)}</p></article>"
+        for name, url, desc in p["community"]
+    )
+    refs_html = "".join(
+        f'<li>{_e(text)} <a href="{_e(url)}" target="_blank" rel="noopener noreferrer">{_e(url)}</a></li>'
+        for text, url in p["refs"]
+    )
+    cite = p["cite_body"].replace("{VERSION}", VERSION)
+
+    body = f"""
+    <section class="hero">
+      <span class="eyebrow">{_e(p['eyebrow'])}</span>
+      <h1>{_e(p['h1'])}</h1>
+      <p class="lead">{_e(p['lead'])}</p>
+    </section>
+
+    <section id="autoria">
+      <h2>{_e(p['author_h2'])}</h2>
+      {paras('author_ps')}
+    </section>
+
+    <section id="ia">
+      <h2>{_e(p['miae_h2'])}</h2>
+      <p>{p['miae_intro']}</p>
+      <div class="table-wrap"><table><thead><tr>{ths}</tr></thead><tbody>{miae_trs}</tbody></table></div>
+      <p>{p['miae_tools']}</p>
+      <div class="callout amber"><p>{p['miae_translation_note']}</p></div>
+      <div class="cta-row">
+        <a class="btn btn-secondary" href="{miae_url}" target="_blank" rel="noopener noreferrer">{_e(p['miae_link_label'])}</a>
+      </div>
+    </section>
+
+    <section id="comunitat">
+      <h2>{_e(p['community_h2'])}</h2>
+      <p>{p['community_intro']}</p>
+      <div class="grid-2">{community_html}</div>
+    </section>
+
+    <section id="referencies">
+      <h2>{_e(p['refs_h2'])}</h2>
+      <ul>{refs_html}</ul>
+    </section>
+
+    <section id="citar">
+      <h2>{_e(p['cite_h2'])}</h2>
+      {render_prompt_box("pr-cite", p["cite_h2"], cite, data["ui"])}
+    </section>
+
+    <section id="llicencies">
+      <h2>{_e(p['license_h2'])}</h2>
+      {paras('license_ps')}
+    </section>
+
+    <section id="privacitat">
+      <h2>{_e(p['privacy_h2'])}</h2>
+      {paras('privacy_ps')}
+    </section>
+    """
+
+    md = [
+        f"# {p['h1']}", "", f"> {p['lead']}", "",
+        f"## {p['author_h2']}", "", *(_strip_tags(x) + "\n" for x in p["author_ps"]),
+        f"## {p['miae_h2']}", "", _strip_tags(p["miae_intro"]), "",
+        "| " + " | ".join(p["miae_head"]) + " |",
+        "| " + " | ".join(["---"] * len(p["miae_head"])) + " |",
+        *(f"| {l} | {c} | {d} |" for _, l, c, d in p["miae_rows"]),
+        "", _strip_tags(p["miae_tools"]), "", _strip_tags(p["miae_translation_note"]), "",
+        f"MIAE 2.1: {miae_url}", "",
+        f"## {p['community_h2']}", "", _strip_tags(p["community_intro"]), "",
+        *(f"- **[{n}]({u})**: {d}" for n, u, d in p["community"]),
+        "", f"## {p['refs_h2']}", "", *(f"- {t} {u}" for t, u in p["refs"]),
+        "", f"## {p['cite_h2']}", "", "```text", cite, "```", "",
+        f"## {p['license_h2']}", "", *(_strip_tags(x) + "\n" for x in p["license_ps"]),
+        f"## {p['privacy_h2']}", "", *(_strip_tags(x) + "\n" for x in p["privacy_ps"]),
     ]
     return body, "\n".join(md) + "\n"
 
@@ -644,6 +713,7 @@ BUILDERS = {
     "diagnostic": build_diagnostic_page,
     "maduresa": build_maduresa_page,
     "novetats": build_novetats_page,
+    "credits": build_credits_page,
 }
 
 
@@ -662,8 +732,7 @@ def build_root_redirect(all_data: Dict[str, Dict[str, Any]]) -> str:
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Arquitectura de Workspace IA (v{VERSION})</title>
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-  <link rel="stylesheet" href="assets/style.css" />
+  {head_common("ca", "Arquitectura de Workspace IA", all_data["ca"]["pages"]["index"]["meta_desc"], SITE_BASE + "/", all_data["ca"]["ui"], prefix="")}
   <script>
     (function () {{
       if (window.location.search.indexOf("choose=1") !== -1) return;
@@ -680,6 +749,36 @@ def build_root_redirect(all_data: Dict[str, Dict[str, Any]]) -> str:
     <h1>Arquitectura de Workspace IA</h1>
     <p class="lead">Tria el teu idioma / Elige tu idioma / Escolle o teu idioma / Aukeratu hizkuntza / Choose your language:</p>
     <div class="grid-3">{cards}</div>
+  </main>
+</body>
+</html>
+"""
+
+
+def build_404(all_data: Dict[str, Dict[str, Any]]) -> str:
+    """Pagina 404 multilingue. Rutes absolutes perque GitHub Pages la serveix des de qualsevol URL."""
+    links = "".join(
+        f'<a class="card" style="text-decoration:none;" href="{SITE_BASE}/{l}/index.html">'
+        f'<span class="card-tag">{l.upper()}</span><h3>{_e(all_data[l]["lang_name"])}</h3>'
+        f'<p>{_e(all_data[l]["ui"]["not_found"])}</p></a>'
+        for l in LANGS
+    )
+    return f"""<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>404 · Arquitectura de Workspace IA</title>
+  <link rel="icon" type="image/svg+xml" href="{SITE_BASE}/assets/favicon.svg" />
+  <link rel="stylesheet" href="{SITE_BASE}/assets/fonts.css" />
+  <link rel="stylesheet" href="{SITE_BASE}/assets/style.css" />
+</head>
+<body>
+  <main class="page-main">
+    <span class="eyebrow">404</span>
+    <h1>Arquitectura de Workspace IA</h1>
+    <div class="grid-3">{links}</div>
   </main>
 </body>
 </html>
@@ -714,6 +813,29 @@ def validate_outputs() -> None:
     for l in LANGS:
         html_files.extend(sorted((ROOT / l).glob("*.html")))
 
+    # Coherencia de credits: cada pagina enllaca credits.html i la pagina de credits cita els grups docents.
+    missing: List[str] = []
+    for l in LANGS:
+        for hf in sorted((ROOT / l).glob("*.html")):
+            if 'href="credits.html' not in hf.read_text(encoding="utf-8"):
+                missing.append(f"{hf.relative_to(ROOT)} sense enllac a credits.html")
+        credits_txt = (ROOT / l / "credits.html").read_text(encoding="utf-8")
+        for url in TELEGRAM_GROUPS:
+            if url not in credits_txt:
+                missing.append(f"{l}/credits.html sense {url}")
+        index_txt = (ROOT / l / "index.html").read_text(encoding="utf-8")
+        if not all(url in index_txt for url in TELEGRAM_GROUPS):
+            missing.append(f"{l}/index.html sense els grups de Telegram")
+    for l in LANGS:
+        if not (ROOT / "assets" / "og" / f"og-{l}.png").is_file():
+            missing.append(f"Falta imatge Open Graph: assets/og/og-{l}.png")
+    for hf in html_files + [ROOT / "404.html"]:
+        txt = hf.read_text(encoding="utf-8")
+        if "fonts.googleapis" in txt or "fonts.gstatic" in txt or "mirrors.creativecommons.org" in txt:
+            missing.append(f"{hf.relative_to(ROOT)} carrega recursos de tercers")
+    if missing:
+        raise RuntimeError("Credits / privacy coherence errors:\n" + "\n".join(missing[:30]))
+
     for hf in html_files:
         txt = hf.read_text(encoding="utf-8")
         for m in re.findall(r'(?:href|src)="([^"]+)"', txt):
@@ -724,7 +846,7 @@ def validate_outputs() -> None:
                 broken.append(f"{hf.relative_to(ROOT)} -> {m}")
 
     for p in ROOT.rglob("*"):
-        if not p.is_file() or p.suffix in {".zip", ".png", ".jpg", ".pyc"} or ".git" in p.parts or "__pycache__" in p.parts:
+        if not p.is_file() or p.suffix in {".zip", ".png", ".jpg", ".pyc", ".woff2"} or ".git" in p.parts or "__pycache__" in p.parts:
             continue
         if p.name == "build_site.py":
             continue
@@ -774,7 +896,8 @@ def main() -> None:
         total_html += 1
 
     (ROOT / "index.html").write_text(build_root_redirect(all_data), encoding="utf-8")
-    total_html += 1
+    (ROOT / "404.html").write_text(build_404(all_data), encoding="utf-8")
+    total_html += 2
 
     validate_outputs()
     print(f"[OK] Built {total_html} HTML pages, {total_md} Markdown pages, and {zip_path.name}.")

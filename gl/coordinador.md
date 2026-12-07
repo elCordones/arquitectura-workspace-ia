@@ -12,7 +12,7 @@ Isto garante unha orde alfabética natural no Explorador de ficheiros, rutas cur
 
 - **WORKSPACE_INDEX.json (Base de datos estruturada)**: Contén todos os proxectos, contadores de palabras, estado Git, commits dos últimos 14 días, tarefas pendentes e avisos de saúde para calquera automatización ou axente.
 - **WORKSPACE_DASHBOARD.md (Mapa global de < 2.000 palabras para a IA)**: Permite que o axente responda preguntas transversais («que tarefa prioritaria teño en EDU?») lendo un único ficheiro curto en lugar de abrir 50 cartafois.
-- **WORKSPACE_DASHBOARD.html (Panel interactivo autocontido (PWA))**: 4 lapelas (Proxectos, Tarefas pendentes con detección PRIORITARIO, Actividade 14d e Auditoría), barra de progreso, filtro de cambios Git e modo móbil listo para consultar vía VPN.
+- **WORKSPACE_DASHBOARD.html (Panel interactivo autocontido e adaptado a móbil)**: 4 lapelas (Proxectos, Tarefas pendentes con detección PRIORITARIO, Actividade 14d e Auditoría), barra de progreso, filtro de cambios Git e deseño responsivo listo para consultar desde o móbil vía VPN.
 - **extra-projects.json (Proxectos locais fóra de Git)**: Permite indexar cartafois sensibles ou locais (ex. domótica) dentro do mesmo panel coa etiqueta LOCAL, sen forzalos a subir a GitHub nin xerar falsos avisos de auditoría.
 
 ## Deseñado para fluxos CLI (sen depender de ningún IDE)

@@ -4,18 +4,30 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Novetats i Registre de Versions · Arquitectura de Workspace IA</title>
-  <meta name="description" content="Historial de versions (v1.0.0), control automàtic mitjançant VERSION.json i procediment d&#x27;actualització segura per a agents." />
   <link rel="canonical" href="https://elcordones.github.io/arquitectura-workspace-ia/ca/novetats.html" />
   <link rel="alternate" hreflang="ca" href="https://elcordones.github.io/arquitectura-workspace-ia/ca/novetats.html" />
   <link rel="alternate" hreflang="es" href="https://elcordones.github.io/arquitectura-workspace-ia/es/novetats.html" />
   <link rel="alternate" hreflang="gl" href="https://elcordones.github.io/arquitectura-workspace-ia/gl/novetats.html" />
   <link rel="alternate" hreflang="eu" href="https://elcordones.github.io/arquitectura-workspace-ia/eu/novetats.html" />
   <link rel="alternate" hreflang="en" href="https://elcordones.github.io/arquitectura-workspace-ia/en/novetats.html" />
+  <meta name="description" content="Historial de versions (v1.1.0), control automàtic mitjançant VERSION.json i procediment d&#x27;actualització segura per a agents." />
+  <meta name="color-scheme" content="light dark" />
+  <script>(function(){try{var t=localStorage.getItem("aw_theme")||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/fonts.css" />
   <link rel="stylesheet" href="../assets/style.css" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Arquitectura de Workspace IA" />
+  <meta property="og:title" content="Novetats i Registre de Versions · Arquitectura de Workspace IA" />
+  <meta property="og:description" content="Historial de versions (v1.1.0), control automàtic mitjançant VERSION.json i procediment d&#x27;actualització segura per a agents." />
+  <meta property="og:url" content="https://elcordones.github.io/arquitectura-workspace-ia/ca/novetats.html" />
+  <meta property="og:locale" content="ca_ES" />
+  <meta property="og:image" content="https://elcordones.github.io/arquitectura-workspace-ia/assets/og/og-ca.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Arquitectura de Workspace IA — Memòria acotada, coordinador determinista i backup 3-2-1 RGPD per a agents d&#x27;escriptori" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://elcordones.github.io/arquitectura-workspace-ia/assets/og/og-ca.png" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Anar al contingut principal</a>
@@ -30,7 +42,7 @@
   <circle cx="32" cy="32" r="3.6" fill="var(--terra)"/>
 </svg>
         <span>Arquitectura de Workspace IA</span>
-        <span class="brand-ver">v1.0.0</span>
+        <span class="brand-ver">v1.1.0</span>
       </a>
       <div class="header-tools">
         <nav class="lang-nav" aria-label="Language"><a href="../ca/novetats.html" hreflang="ca" aria-current="page">CA</a><a href="../es/novetats.html" hreflang="es">ES</a><a href="../gl/novetats.html" hreflang="gl">GL</a><a href="../eu/novetats.html" hreflang="eu">EU</a><a href="../en/novetats.html" hreflang="en">EN</a></nav>
@@ -38,7 +50,7 @@
       </div>
     </div>
     <nav class="main-nav" aria-label="Primary">
-      <div class="main-nav-inner"><a href="index.html">Visió general</a><a href="memoria.html">Memòria acotada</a><a href="coordinador.html">Coordinador</a><a href="sincronitzacio.html">Backup 3-2-1 i RGPD</a><a href="diagnostic.html">Autodiagnosi i Prompts</a><a href="maduresa.html">Maduresa i MIAE</a><a href="novetats.html" aria-current="page">Novetats v1.0</a></div>
+      <div class="main-nav-inner"><a href="index.html">Visió general</a><a href="memoria.html">Memòria acotada</a><a href="coordinador.html">Coordinador</a><a href="sincronitzacio.html">Backup 3-2-1 i RGPD</a><a href="diagnostic.html">Autodiagnosi i Prompts</a><a href="maduresa.html">Evolució i maduresa</a><a href="novetats.html" aria-current="page">Novetats</a><a href="credits.html">Crèdits</a></div>
     </nav>
   </header>
 
@@ -61,30 +73,27 @@
     </section>
 
     <section>
-      <article class="card mt-1"><span class="card-tag">v1.0.0 · 2026-12-07</span><h3>Publicació inicial multilingüe i Kit Replicable</h3><ul><li>Publicació completa en 5 idiomes (Català, Castellà, Gallec, Euskera i Anglès) amb versió Markdown paral·lela per a agents (LLMS.md i .md per pàgina).</li><li>Especificació de la memòria acotada en 3 capes (350 / 400 / 2.000 paraules) + arxiu fred lossless HISTORIC_SESSIONS.md.</li><li>Publicació de scan_projects.py sanititzat (0 dependències) amb semàfor Git, activitat 14 dies, auditoria del límit de 2.000 paraules, extra-projects.json i botó de prompt CLI.</li><li>Demo interactiva en viu del Coordinador amb 10 projectes ficticis i Qüestionari d&#x27;Autodiagnosi de 7 preguntes amb generador de prompt a mida.</li><li>Documentació multi-maquinari per al node 24/7 (NAS Synology/QNAP/TrueNAS, Mini-PC Linux, Raspberry Pi o mode sense servidor) i declaració transparent MIAE 2.1 Nivell 4.</li></ul></article>
+      <article class="card mt-1"><span class="card-tag">v1.1.0 · 2026-12-07</span><h3>Crèdits i transparència MIAE 2.1, fonts locals RGPD, vista prèvia Telegram i glossari</h3><ul><li>Nova pàgina «Crèdits i transparència» (credits.html) amb declaració MIAE 2.1 desglossada per components (Nivell 4 per a arquitectura/codi i Nivell 5 per a traduccions), citació APA, llicències i política de privacitat zero-rastreig, alleugerint el peu de pàgina.</li><li>Referència i enllaços explícits a les comunitats docents de Telegram ChatGPT-IA-edu (t.me/ChatGPTedu) i Vibe Coding Educativo (t.me/vceduca).</li><li>Allotjament local de les tipografies Plus Jakarta Sans i JetBrains Mono (WOFF2) i de la insígnia CC BY-SA: zero peticions a Google Fonts ni a CDNs externs.</li><li>Targetes Open Graph (1200×630 PNG) localitzades en els 5 idiomes per a previsualització neta a Telegram, arrencada sense parpelleig del tema fosc, navegació per teclat ARIA a les pestanyes i pàgina 404 multilingüe.</li><li>Itinerari d&#x27;entrada per a perfils no tècnics (Nivell 1), glossari desplegable de 8 termes i correcció de coherència en xifres i terminologia (350/400/2.000w, +50 projectes, precisió de la mètrica -89% i panell responsiu).</li></ul></article><article class="card mt-1"><span class="card-tag">v1.0.0 · 2026-12-07</span><h3>Publicació inicial multilingüe i Kit Replicable</h3><ul><li>Publicació completa en 5 idiomes (Català, Castellà, Gallec, Euskera i Anglès) amb versió Markdown paral·lela per a agents (LLMS.md i .md per pàgina).</li><li>Especificació de la memòria acotada en 3 capes (350 / 400 / 2.000 paraules) + arxiu fred lossless HISTORIC_SESSIONS.md.</li><li>Publicació de scan_projects.py sanititzat (0 dependències) amb semàfor Git, activitat 14 dies, auditoria del límit de 2.000 paraules, extra-projects.json i botó de prompt CLI.</li><li>Demo interactiva en viu del Coordinador amb 10 projectes ficticis i Qüestionari d&#x27;Autodiagnosi de 7 preguntes amb generador de prompt a mida.</li><li>Documentació multi-maquinari per al node 24/7 (NAS Synology/QNAP/TrueNAS, Mini-PC Linux, Raspberry Pi o mode sense servidor) i declaració transparent MIAE 2.1.</li></ul></article>
     </section>
     
   </main>
 
   <footer class="app-footer">
     <div class="footer-content">
-      <div class="footer-badge">
-        <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" title="Creative Commons BY-SA 4.0">
-          <img src="https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-sa.svg" alt="CC BY-SA 4.0" width="88" height="31" />
+      <div class="footer-row">
+        <a class="footer-badge" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" title="Creative Commons BY-SA 4.0">
+          <img src="../assets/cc-by-sa.svg" alt="CC BY-SA 4.0" width="88" height="31" />
         </a>
+        <p class="footer-line1">© David Cordones · 2026 · <span class="footer-lic">Codi: AGPL v3 · Textos: CC BY-SA 4.0</span></p>
       </div>
-      <p class="footer-line1">© David Cordones · 2026</p>
-      <p class="footer-line2">
-        Llicència del codi: AGPL v3 · Contingut: CC BY-SA 4.0 ·
-        <a href="https://jjdeharo.github.io/miae/ca/" target="_blank" rel="noopener noreferrer">Elaborat amb IA · Nivell 4 del MIAE 2.1 (Cocreació)</a>
-      </p>
-      <p>Inspirat en l&#x27;ecosistema de Memòria expandida i el marc MIAE de Juan José de Haro, i contrastat amb la comunitat docent.</p>
-      <div class="footer-links">
+      <p class="footer-ai"><a href="credits.html#ia">Elaborat amb IA · Nivell 4 del MIAE 2.1 (vegeu desglossament per components)</a></p>
+      <nav class="footer-links" aria-label="Enllaços del peu de pàgina">
+        <a href="credits.html">Crèdits i transparència</a>
+        <a href="credits.html#privacitat">Privacitat</a>
         <a href="novetats.md">Aquesta pàgina en Markdown</a>
         <a href="../LLMS.md">Índex per a agents (LLMS.md)</a>
-        <a href="../kit/arquitectura-workspace-ia-kit.zip">Descarregar Kit (.zip)</a>
-        <a href="../VERSION.json">VERSION.json (v1.0.0)</a>
-      </div>
+        <a href="../VERSION.json">VERSION.json (v1.1.0)</a>
+      </nav>
     </div>
   </footer>
 

@@ -4,18 +4,30 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Arquitectura de Workspace IA — Memòria, Coordinador i Backup 3-2-1</title>
-  <meta name="description" content="Guia tècnica i kit replicable per governar desenes de projectes amb agents d&#x27;IA d&#x27;escriptori: memòria acotada, coordinador determinista i sincronització híbrida RGPD." />
   <link rel="canonical" href="https://elcordones.github.io/arquitectura-workspace-ia/ca/index.html" />
   <link rel="alternate" hreflang="ca" href="https://elcordones.github.io/arquitectura-workspace-ia/ca/index.html" />
   <link rel="alternate" hreflang="es" href="https://elcordones.github.io/arquitectura-workspace-ia/es/index.html" />
   <link rel="alternate" hreflang="gl" href="https://elcordones.github.io/arquitectura-workspace-ia/gl/index.html" />
   <link rel="alternate" hreflang="eu" href="https://elcordones.github.io/arquitectura-workspace-ia/eu/index.html" />
   <link rel="alternate" hreflang="en" href="https://elcordones.github.io/arquitectura-workspace-ia/en/index.html" />
+  <meta name="description" content="Guia tècnica i kit replicable per governar desenes de projectes amb agents d&#x27;IA d&#x27;escriptori: memòria acotada, coordinador determinista i sincronització híbrida RGPD." />
+  <meta name="color-scheme" content="light dark" />
+  <script>(function(){try{var t=localStorage.getItem("aw_theme")||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/fonts.css" />
   <link rel="stylesheet" href="../assets/style.css" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Arquitectura de Workspace IA" />
+  <meta property="og:title" content="Arquitectura de Workspace IA — Memòria, Coordinador i Backup 3-2-1" />
+  <meta property="og:description" content="Guia tècnica i kit replicable per governar desenes de projectes amb agents d&#x27;IA d&#x27;escriptori: memòria acotada, coordinador determinista i sincronització híbrida RGPD." />
+  <meta property="og:url" content="https://elcordones.github.io/arquitectura-workspace-ia/ca/index.html" />
+  <meta property="og:locale" content="ca_ES" />
+  <meta property="og:image" content="https://elcordones.github.io/arquitectura-workspace-ia/assets/og/og-ca.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Arquitectura de Workspace IA — Memòria acotada, coordinador determinista i backup 3-2-1 RGPD per a agents d&#x27;escriptori" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://elcordones.github.io/arquitectura-workspace-ia/assets/og/og-ca.png" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Anar al contingut principal</a>
@@ -30,7 +42,7 @@
   <circle cx="32" cy="32" r="3.6" fill="var(--terra)"/>
 </svg>
         <span>Arquitectura de Workspace IA</span>
-        <span class="brand-ver">v1.0.0</span>
+        <span class="brand-ver">v1.1.0</span>
       </a>
       <div class="header-tools">
         <nav class="lang-nav" aria-label="Language"><a href="../ca/index.html" hreflang="ca" aria-current="page">CA</a><a href="../es/index.html" hreflang="es">ES</a><a href="../gl/index.html" hreflang="gl">GL</a><a href="../eu/index.html" hreflang="eu">EU</a><a href="../en/index.html" hreflang="en">EN</a></nav>
@@ -38,14 +50,14 @@
       </div>
     </div>
     <nav class="main-nav" aria-label="Primary">
-      <div class="main-nav-inner"><a href="index.html" aria-current="page">Visió general</a><a href="memoria.html">Memòria acotada</a><a href="coordinador.html">Coordinador</a><a href="sincronitzacio.html">Backup 3-2-1 i RGPD</a><a href="diagnostic.html">Autodiagnosi i Prompts</a><a href="maduresa.html">Maduresa i MIAE</a><a href="novetats.html">Novetats v1.0</a></div>
+      <div class="main-nav-inner"><a href="index.html" aria-current="page">Visió general</a><a href="memoria.html">Memòria acotada</a><a href="coordinador.html">Coordinador</a><a href="sincronitzacio.html">Backup 3-2-1 i RGPD</a><a href="diagnostic.html">Autodiagnosi i Prompts</a><a href="maduresa.html">Evolució i maduresa</a><a href="novetats.html">Novetats</a><a href="credits.html">Crèdits</a></div>
     </nav>
   </header>
 
   <main id="main-content" class="page-main">
     
     <section class="hero">
-      <span class="eyebrow">ENGINYERIA DE WORKSPACE · v1.0.0 · MIAE 2.1 NIVELL 4</span>
+      <span class="eyebrow">ENGINYERIA DE WORKSPACE · v1.1.0</span>
       <h1>Arquitectura de Workspace per a Agents d&#x27;IA</h1>
       <p class="lead">Com passar de converses aïllades a governar més de 50 projectes entre sobretaula, portàtil i node domèstic 24/7: memòria compartida amb sostre de paraules, tauler coordinador sense dependències i còpia 3-2-1 blindada per a dades sensibles (RGPD).</p>
       <div class="cta-row">
@@ -53,7 +65,7 @@
         <a class="btn btn-secondary" href="demo.html">Provar demo del Coordinador</a>
         <a class="btn btn-secondary" href="../kit/arquitectura-workspace-ia-kit.zip">Descarregar Kit (.zip)</a>
       </div>
-      <div class="grid-4 mt-2"><div class="metric-card"><div class="metric-val ">51</div><div class="metric-lbl">Projectes governats en producció</div></div><div class="metric-card"><div class="metric-val terra">&lt;= 2.000w</div><div class="metric-lbl">Sostre estricte per PROJECT_STATUS.md</div></div><div class="metric-card"><div class="metric-val green">-89%</div><div class="metric-lbl">Estalvi de context en compactació real</div></div><div class="metric-card"><div class="metric-val ">0 deps</div><div class="metric-lbl">Python 3 pur · 100% auditable</div></div></div>
+      <div class="grid-4 mt-2"><div class="metric-card"><div class="metric-val ">+50</div><div class="metric-lbl">Projectes governats en producció</div></div><div class="metric-card"><div class="metric-val terra">&lt;= 2.000w</div><div class="metric-lbl">Sostre estricte per PROJECT_STATUS.md</div></div><div class="metric-card"><div class="metric-val green">-89%</div><div class="metric-lbl">En el projecte més inflat (16k → 1,7k)</div></div><div class="metric-card"><div class="metric-val ">0 deps</div><div class="metric-lbl">Python 3 pur · 100% auditable</div></div></div>
     </section>
 
     <figure class="diagram-figure">
@@ -164,7 +176,11 @@
 
     <section>
       <h2>Per què aquesta arquitectura i com complementa «Memòria expandida»</h2>
-      <p>L'ecosistema de <strong>Memòria expandida</strong> de Juan José de Haro va resoldre un problema fonamental: evitar l'amnèsia dels agents dins d'un ordinador compartint perfil, notes i wiki entre eines com Antigravity, Claude Code o Codex.</p><p>Quan el volum creix fins a desenes de projectes reals —en el meu cas, <strong>51 projectes actius</strong> entre aplicacions educatives, jocs d'aula, automatització domèstica i utilitats personals treballant amb <strong>Antigravity (AGY CLI)</strong>—, apareixen tres reptes nous: fitxers d'estat que s'inflen fins a milers de paraules, pèrdua de visibilitat global sobre centenars de tasques pendents i el risc crític de sincronitzar equips sense exposar mai dades escolars (RGPD) ni claus privades a GitHub.</p><p>Aquesta guia documenta una arquitectura modular, provada en producció i <strong>agnòstica d'eina</strong>: pots aplicar-la amb <strong>AGY CLI, Claude Code, Codex o Gemini CLI</strong> i adoptar-ne només el nivell que realment necessitis.</p>
+      <p>L'ecosistema de <strong>Memòria expandida</strong> de Juan José de Haro va resoldre un problema fonamental: evitar l'amnèsia dels agents dins d'un ordinador compartint perfil, notes i wiki entre eines com Antigravity, Claude Code o Codex.</p><p>Quan el volum creix fins a desenes de projectes reals —en el meu cas, <strong>+50 projectes actius</strong> entre aplicacions educatives, jocs d'aula, automatització domèstica i utilitats personals treballant amb <strong>Antigravity (AGY CLI)</strong>—, apareixen tres reptes nous: fitxers d'estat que s'inflen fins a milers de paraules, pèrdua de visibilitat global sobre centenars de tasques pendents i el risc crític de sincronitzar equips sense exposar mai dades escolars (RGPD) ni claus privades a GitHub.</p><p>Aquesta guia documenta una arquitectura modular, provada en producció, contrastada amb les comunitats docents de Telegram <a href="https://t.me/ChatGPTedu" target="_blank" rel="noopener noreferrer">ChatGPT-IA-edu</a> i <a href="https://t.me/vceduca" target="_blank" rel="noopener noreferrer">Vibe Coding Educativo</a>, i <strong>agnòstica d'eina</strong>: pots aplicar-la amb <strong>AGY CLI, Claude Code, Codex o Gemini CLI</strong> adoptant només el nivell que realment necessitis.</p>
+      <div class="callout green">
+        <strong>Si no tens perfil tècnic, comença pel Nivell 1 (sense scripts ni servidor)</strong>
+        <p>No cal muntar cap NAS, ni instal·lar <code>rclone</code>, ni tocar scripts per treure'n profit. Si només vols que el teu agent no perdi el fil d'un curs o d'unes quantes aplicacions d'aula, comença pel <strong>Nivell 1</strong> (només 3 fitxers de text Markdown). Pots comprovar quin nivell et convé en 1 minut amb el <a href="diagnostic.html">test d'autodiagnosi de 7 preguntes</a>.</p>
+      </div>
     </section>
 
     <section>
@@ -183,7 +199,7 @@ Audita el meu workspace actual EN MODE NOMÉS LECTURA (sense crear ni modificar 
 3) Valora de manera honesta quin dels 4 nivells modulars em convé adoptar (Nivell 1, 2, 3 o 4) i quines parts NO em calen.</pre>
 </div></div><div class="tab-panel" role="tabpanel" id="panel-tab-install" aria-labelledby="btn-tab-install" hidden><div class="prompt-box">
   <div class="prompt-head">
-    <span class="prompt-title">Prompt d&#x27;implantació modular guiada (v1.0.0)</span>
+    <span class="prompt-title">Prompt d&#x27;implantació modular guiada (v1.1.0)</span>
     <button type="button" class="copy-btn" data-copy-target="pr-tab-install" data-copied="Copiat!">Copia</button>
   </div>
   <pre class="prompt-body" id="pr-tab-install" tabindex="0">Vull implantar l&#x27;Arquitectura de Workspace IA adaptada a mi.
@@ -203,28 +219,34 @@ Si hi ha una versió nova, llegeix novetats.md i ACTUALITZACIO_IA.md, resumeix-m
       <h2>Explora cada peça de l&#x27;arquitectura</h2>
       <div class="grid-2"><article class="card"><span class="card-tag ">01 · MEMÒRIA</span><h3><a href="memoria.html">Memòria acotada i notes compartides</a></h3><p>Regla 350 / 400 / 2.000 paraules, rotació lossless a HISTORIC_SESSIONS.md i per què tenir 50 projectes no multiplica el consum de context.</p></article><article class="card"><span class="card-tag ">02 · GOVERNANÇA</span><h3><a href="coordinador.html">Coordinador del Workspace (+ Demo)</a></h3><p>Un sol script Python sense dependències genera JSON, Markdown i Dashboard HTML amb semàfor Git, auditoria i prompt CLI en 1 clic.</p></article><article class="card"><span class="card-tag terra">03 · SEGURETAT</span><h3><a href="sincronitzacio.html">Sincronització 3-2-1 i blindatge RGPD</a></h3><p>Doble canal GitHub Privat + rclone, .gitignore_global, opcions de node 24/7 (NAS Synology/QNAP, Mini-PC, Raspberry Pi) i snapshots Btrfs/ZFS.</p></article><article class="card"><span class="card-tag green">04 · DECISIÓ</span><h3><a href="diagnostic.html">Autodiagnosi interactiva i Prompts</a></h3><p>Test de 7 preguntes per decidir una adopció parcial o total + generador de prompt a mida per a qualsevol agent d&#x27;escriptori.</p></article></div>
     </section>
+
+    <section id="glossari">
+      <h2>Glossari ràpid per a docents i perfils no tècnics</h2>
+      <p>Definició planera dels termes tècnics que apareixen al llarg de la guia:</p>
+      <details class="accordion">
+        <summary>Desplegar el glossari bàsic (8 conceptes clau)</summary>
+        <dl class="glossary"><div class="gloss-item"><dt>Agent d&#x27;escriptori / CLI</dt><dd>Un assistent d&#x27;IA (com AGY CLI, Claude Code, Codex o Gemini CLI) que treballa directament dins les carpetes del teu ordinador, no només en un xat web.</dd></div><div class="gloss-item"><dt>Git i repositori</dt><dd>Sistema que desa l&#x27;historial de canvis del codi i dels fitxers de text, permetent sincronitzar-los entre ordinadors i tornar enrere si cal.</dd></div><div class="gloss-item"><dt>.gitignore_global</dt><dd>Fitxer de regles globals que impedeix automàticament que Git pugi mai arxius sensibles (.env, fulls de càlcul d&#x27;alumnat, claus) a GitHub.</dd></div><div class="gloss-item"><dt>rclone</dt><dd>Eina lliure de línia d&#x27;ordres per copiar selectivament fitxers privats cap al teu núvol (Google Drive, Nextcloud, S3) separats del codi.</dd></div><div class="gloss-item"><dt>Slug i projects-map.json</dt><dd>Nom simplificat sense accents ni espais que fa servir GitHub per a una URL; el fitxer projects-map.json tradueix aquest nom cap a la teva carpeta real.</dd></div><div class="gloss-item"><dt>Node 24/7 / NAS</dt><dd>Un petit servidor domèstic encès tot el dia (NAS Synology/QNAP, Mini-PC o Raspberry Pi) que manté una còpia sincronitzada automàticament.</dd></div><div class="gloss-item"><dt>Snapshots (Btrfs / ZFS)</dt><dd>Instantànies immutables del disc que permeten recuperar fitxers d&#x27;hores o dies enrere en segons davant d&#x27;un esborrat accidental o ransomware.</dd></div><div class="gloss-item"><dt>Client ID OAuth</dt><dd>Identificador propi i gratuït que es crea a Google Cloud perquè rclone connecti amb el teu Google Drive sense dependre d&#x27;una clau compartida.</dd></div></dl>
+      </details>
+    </section>
     
   </main>
 
   <footer class="app-footer">
     <div class="footer-content">
-      <div class="footer-badge">
-        <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" title="Creative Commons BY-SA 4.0">
-          <img src="https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-sa.svg" alt="CC BY-SA 4.0" width="88" height="31" />
+      <div class="footer-row">
+        <a class="footer-badge" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" title="Creative Commons BY-SA 4.0">
+          <img src="../assets/cc-by-sa.svg" alt="CC BY-SA 4.0" width="88" height="31" />
         </a>
+        <p class="footer-line1">© David Cordones · 2026 · <span class="footer-lic">Codi: AGPL v3 · Textos: CC BY-SA 4.0</span></p>
       </div>
-      <p class="footer-line1">© David Cordones · 2026</p>
-      <p class="footer-line2">
-        Llicència del codi: AGPL v3 · Contingut: CC BY-SA 4.0 ·
-        <a href="https://jjdeharo.github.io/miae/ca/" target="_blank" rel="noopener noreferrer">Elaborat amb IA · Nivell 4 del MIAE 2.1 (Cocreació)</a>
-      </p>
-      <p>Inspirat en l&#x27;ecosistema de Memòria expandida i el marc MIAE de Juan José de Haro, i contrastat amb la comunitat docent.</p>
-      <div class="footer-links">
+      <p class="footer-ai"><a href="credits.html#ia">Elaborat amb IA · Nivell 4 del MIAE 2.1 (vegeu desglossament per components)</a></p>
+      <nav class="footer-links" aria-label="Enllaços del peu de pàgina">
+        <a href="credits.html">Crèdits i transparència</a>
+        <a href="credits.html#privacitat">Privacitat</a>
         <a href="index.md">Aquesta pàgina en Markdown</a>
         <a href="../LLMS.md">Índex per a agents (LLMS.md)</a>
-        <a href="../kit/arquitectura-workspace-ia-kit.zip">Descarregar Kit (.zip)</a>
-        <a href="../VERSION.json">VERSION.json (v1.0.0)</a>
-      </div>
+        <a href="../VERSION.json">VERSION.json (v1.1.0)</a>
+      </nav>
     </div>
   </footer>
 

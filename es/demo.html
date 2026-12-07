@@ -4,11 +4,24 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Demo Interactiva del Coordinador · Arquitectura de Workspace IA</title>
+  <meta name="description" content="Datos 100% ficticios para probar filtros, pestañas, auditoría de 2.000 palabras y copia de prompt CLI." />
+  <meta name="color-scheme" content="light dark" />
+  <script>(function(){try{var t=localStorage.getItem("aw_theme")||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/fonts.css" />
   <link rel="stylesheet" href="../assets/style.css" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Arquitectura de Workspace IA" />
+  <meta property="og:title" content="Demo Interactiva del Coordinador · Arquitectura de Workspace IA" />
+  <meta property="og:description" content="Datos 100% ficticios para probar filtros, pestañas, auditoría de 2.000 palabras y copia de prompt CLI." />
+  <meta property="og:url" content="https://elcordones.github.io/arquitectura-workspace-ia/es/demo.html" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:image" content="https://elcordones.github.io/arquitectura-workspace-ia/assets/og/og-es.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Arquitectura de Workspace IA — Memoria acotada, coordinador determinista y backup 3-2-1 RGPD para agentes de escritorio" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://elcordones.github.io/arquitectura-workspace-ia/assets/og/og-es.png" />
   <style>
     .demo-banner {
       background: var(--terra-soft);
@@ -178,13 +191,20 @@
 
   <footer class="app-footer">
     <div class="footer-content">
-      <div class="footer-badge">
-        <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">
-          <img src="https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-sa.svg" alt="CC BY-SA 4.0" width="88" height="31" />
+      <div class="footer-row">
+        <a class="footer-badge" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" title="Creative Commons BY-SA 4.0">
+          <img src="../assets/cc-by-sa.svg" alt="CC BY-SA 4.0" width="88" height="31" />
         </a>
+        <p class="footer-line1">© David Cordones · 2026 · <span class="footer-lic">Código: AGPL v3 · Textos: CC BY-SA 4.0</span></p>
       </div>
-      <p class="footer-line1">© David Cordones · 2026</p>
-      <p>Licencia del código: AGPL v3 · Contenido: CC BY-SA 4.0 · <a href="https://jjdeharo.github.io/miae/es/" target="_blank" rel="noopener noreferrer">Elaborado con IA · Nivel 4 del MIAE 2.1 (Cocreación)</a></p>
+      <p class="footer-ai"><a href="credits.html#ia">Elaborado con IA · Nivel 4 del MIAE 2.1 (ver desglose por componentes)</a></p>
+      <nav class="footer-links" aria-label="Enlaces del pie de página">
+        <a href="credits.html">Créditos y transparencia</a>
+        <a href="credits.html#privacitat">Privacidad</a>
+        
+        <a href="../LLMS.md">Índice para agentes (LLMS.md)</a>
+        <a href="../VERSION.json">VERSION.json (v1.1.0)</a>
+      </nav>
     </div>
   </footer>
 

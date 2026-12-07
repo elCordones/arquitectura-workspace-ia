@@ -4,18 +4,30 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>What&#x27;s New &amp; Changelog · AI Workspace Architecture</title>
-  <meta name="description" content="Version history (v1.0.0), automated checks via VERSION.json, and safe update workflow for agents." />
   <link rel="canonical" href="https://elcordones.github.io/arquitectura-workspace-ia/en/novetats.html" />
   <link rel="alternate" hreflang="ca" href="https://elcordones.github.io/arquitectura-workspace-ia/ca/novetats.html" />
   <link rel="alternate" hreflang="es" href="https://elcordones.github.io/arquitectura-workspace-ia/es/novetats.html" />
   <link rel="alternate" hreflang="gl" href="https://elcordones.github.io/arquitectura-workspace-ia/gl/novetats.html" />
   <link rel="alternate" hreflang="eu" href="https://elcordones.github.io/arquitectura-workspace-ia/eu/novetats.html" />
   <link rel="alternate" hreflang="en" href="https://elcordones.github.io/arquitectura-workspace-ia/en/novetats.html" />
+  <meta name="description" content="Version history (v1.1.0), automated checks via VERSION.json, and safe update workflow for agents." />
+  <meta name="color-scheme" content="light dark" />
+  <script>(function(){try{var t=localStorage.getItem("aw_theme")||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/fonts.css" />
   <link rel="stylesheet" href="../assets/style.css" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="AI Workspace Architecture" />
+  <meta property="og:title" content="What&#x27;s New &amp; Changelog · AI Workspace Architecture" />
+  <meta property="og:description" content="Version history (v1.1.0), automated checks via VERSION.json, and safe update workflow for agents." />
+  <meta property="og:url" content="https://elcordones.github.io/arquitectura-workspace-ia/en/novetats.html" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:image" content="https://elcordones.github.io/arquitectura-workspace-ia/assets/og/og-en.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="AI Workspace Architecture — Bounded memory, deterministic coordinator, and GDPR 3-2-1 backup for desktop agents" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://elcordones.github.io/arquitectura-workspace-ia/assets/og/og-en.png" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -30,7 +42,7 @@
   <circle cx="32" cy="32" r="3.6" fill="var(--terra)"/>
 </svg>
         <span>AI Workspace Architecture</span>
-        <span class="brand-ver">v1.0.0</span>
+        <span class="brand-ver">v1.1.0</span>
       </a>
       <div class="header-tools">
         <nav class="lang-nav" aria-label="Language"><a href="../ca/novetats.html" hreflang="ca">CA</a><a href="../es/novetats.html" hreflang="es">ES</a><a href="../gl/novetats.html" hreflang="gl">GL</a><a href="../eu/novetats.html" hreflang="eu">EU</a><a href="../en/novetats.html" hreflang="en" aria-current="page">EN</a></nav>
@@ -38,7 +50,7 @@
       </div>
     </div>
     <nav class="main-nav" aria-label="Primary">
-      <div class="main-nav-inner"><a href="index.html">Overview</a><a href="memoria.html">Bounded Memory</a><a href="coordinador.html">Coordinator</a><a href="sincronitzacio.html">3-2-1 Backup &amp; GDPR</a><a href="diagnostic.html">Self-Assessment &amp; Prompts</a><a href="maduresa.html">Maturity &amp; MIAE</a><a href="novetats.html" aria-current="page">What&#x27;s New v1.0</a></div>
+      <div class="main-nav-inner"><a href="index.html">Overview</a><a href="memoria.html">Bounded Memory</a><a href="coordinador.html">Coordinator</a><a href="sincronitzacio.html">3-2-1 Backup &amp; GDPR</a><a href="diagnostic.html">Self-Assessment &amp; Prompts</a><a href="maduresa.html">Evolution &amp; Maturity</a><a href="novetats.html" aria-current="page">What&#x27;s New</a><a href="credits.html">Credits</a></div>
     </nav>
   </header>
 
@@ -61,30 +73,27 @@
     </section>
 
     <section>
-      <article class="card mt-1"><span class="card-tag">v1.0.0 · 2026-12-07</span><h3>Initial Multilingual Release &amp; Replicable Kit</h3><ul><li>Full release in 5 languages (Catalan, Spanish, Galician, Basque, and English) with parallel Markdown versions for agents (LLMS.md and per-page .md).</li><li>Specification of 3-layer bounded memory (350 / 400 / 2,000 words) + lossless cold archive HISTORIC_SESSIONS.md.</li><li>Release of sanitized scan_projects.py (0 dependencies) with Git status indicators, 14-day activity, 2,000-word ceiling audit, extra-projects.json, and 1-click CLI prompt button.</li><li>Live interactive Coordinator Demo with 10 synthetic projects and 7-question Self-Assessment Quiz with tailored prompt generator.</li><li>Multi-hardware documentation for the 24/7 node (Synology/QNAP/TrueNAS NAS, Linux Mini-PC, Raspberry Pi, or serverless mode) and transparent MIAE 2.1 Level 4 disclosure.</li></ul></article>
+      <article class="card mt-1"><span class="card-tag">v1.1.0 · 2026-12-07</span><h3>Credits &amp; MIAE 2.1 transparency, local GDPR fonts, Telegram preview &amp; glossary</h3><ul><li>New &quot;Credits &amp; transparency&quot; page (credits.html) with a component-level MIAE 2.1 disclosure (Level 4 for architecture/code and Level 5 for translations), APA citation, licenses, and zero-tracking privacy policy, keeping the footer clean.</li><li>Explicit credit and links to the Telegram teaching communities ChatGPT-IA-edu (t.me/ChatGPTedu) and Vibe Coding Educativo (t.me/vceduca).</li><li>Local self-hosting of Plus Jakarta Sans and JetBrains Mono (WOFF2) fonts and the CC BY-SA badge: zero requests to Google Fonts or external CDNs.</li><li>Localized Open Graph cards (1200×630 PNG) in all 5 languages for clean Telegram link previews, flash-free dark mode startup, ARIA keyboard navigation on tabs, and a multilingual 404 page.</li><li>Non-technical entry path (Level 1), collapsible 8-term glossary, and consistency fixes across figures and terminology (350/400/2,000w, +50 projects, scoped -89% metric, and responsive dashboard).</li></ul></article><article class="card mt-1"><span class="card-tag">v1.0.0 · 2026-12-07</span><h3>Initial Multilingual Release &amp; Replicable Kit</h3><ul><li>Full release in 5 languages (Catalan, Spanish, Galician, Basque, and English) with parallel Markdown versions for agents (LLMS.md and per-page .md).</li><li>Specification of 3-layer bounded memory (350 / 400 / 2,000 words) + lossless cold archive HISTORIC_SESSIONS.md.</li><li>Release of sanitized scan_projects.py (0 dependencies) with Git status indicators, 14-day activity, 2,000-word ceiling audit, extra-projects.json, and 1-click CLI prompt button.</li><li>Live interactive Coordinator Demo with 10 synthetic projects and 7-question Self-Assessment Quiz with tailored prompt generator.</li><li>Multi-hardware documentation for the 24/7 node (Synology/QNAP/TrueNAS NAS, Linux Mini-PC, Raspberry Pi, or serverless mode) and transparent MIAE 2.1 disclosure.</li></ul></article>
     </section>
     
   </main>
 
   <footer class="app-footer">
     <div class="footer-content">
-      <div class="footer-badge">
-        <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" title="Creative Commons BY-SA 4.0">
-          <img src="https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-sa.svg" alt="CC BY-SA 4.0" width="88" height="31" />
+      <div class="footer-row">
+        <a class="footer-badge" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" title="Creative Commons BY-SA 4.0">
+          <img src="../assets/cc-by-sa.svg" alt="CC BY-SA 4.0" width="88" height="31" />
         </a>
+        <p class="footer-line1">© David Cordones · 2026 · <span class="footer-lic">Code license: AGPL v3 · Content: CC BY-SA 4.0</span></p>
       </div>
-      <p class="footer-line1">© David Cordones · 2026</p>
-      <p class="footer-line2">
-        Code license: AGPL v3 · Content: CC BY-SA 4.0 ·
-        <a href="https://jjdeharo.github.io/miae/en/" target="_blank" rel="noopener noreferrer">Built with AI · MIAE 2.1 Level 4 (Co-creation)</a>
-      </p>
-      <p>Inspired by Juan José de Haro&#x27;s Expanded Memory ecosystem and MIAE framework, and refined with the teaching community.</p>
-      <div class="footer-links">
+      <p class="footer-ai"><a href="credits.html#ia">Built with AI · MIAE 2.1 Level 4 (see component breakdown)</a></p>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="credits.html">Credits &amp; transparency</a>
+        <a href="credits.html#privacitat">Privacy</a>
         <a href="novetats.md">This page in Markdown</a>
         <a href="../LLMS.md">Agent index (LLMS.md)</a>
-        <a href="../kit/arquitectura-workspace-ia-kit.zip">Download Kit (.zip)</a>
-        <a href="../VERSION.json">VERSION.json (v1.0.0)</a>
-      </div>
+        <a href="../VERSION.json">VERSION.json (v1.1.0)</a>
+      </nav>
     </div>
   </footer>
 

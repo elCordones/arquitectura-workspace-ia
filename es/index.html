@@ -4,18 +4,30 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Arquitectura de Workspace IA — Memoria, Coordinador y Backup 3-2-1</title>
-  <meta name="description" content="Guía técnica y kit replicable para gobernar decenas de proyectos con agentes de IA de escritorio: memoria acotada, coordinador determinista y sincronización híbrida RGPD." />
   <link rel="canonical" href="https://elcordones.github.io/arquitectura-workspace-ia/es/index.html" />
   <link rel="alternate" hreflang="ca" href="https://elcordones.github.io/arquitectura-workspace-ia/ca/index.html" />
   <link rel="alternate" hreflang="es" href="https://elcordones.github.io/arquitectura-workspace-ia/es/index.html" />
   <link rel="alternate" hreflang="gl" href="https://elcordones.github.io/arquitectura-workspace-ia/gl/index.html" />
   <link rel="alternate" hreflang="eu" href="https://elcordones.github.io/arquitectura-workspace-ia/eu/index.html" />
   <link rel="alternate" hreflang="en" href="https://elcordones.github.io/arquitectura-workspace-ia/en/index.html" />
+  <meta name="description" content="Guía técnica y kit replicable para gobernar decenas de proyectos con agentes de IA de escritorio: memoria acotada, coordinador determinista y sincronización híbrida RGPD." />
+  <meta name="color-scheme" content="light dark" />
+  <script>(function(){try{var t=localStorage.getItem("aw_theme")||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/fonts.css" />
   <link rel="stylesheet" href="../assets/style.css" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Arquitectura de Workspace IA" />
+  <meta property="og:title" content="Arquitectura de Workspace IA — Memoria, Coordinador y Backup 3-2-1" />
+  <meta property="og:description" content="Guía técnica y kit replicable para gobernar decenas de proyectos con agentes de IA de escritorio: memoria acotada, coordinador determinista y sincronización híbrida RGPD." />
+  <meta property="og:url" content="https://elcordones.github.io/arquitectura-workspace-ia/es/index.html" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:image" content="https://elcordones.github.io/arquitectura-workspace-ia/assets/og/og-es.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Arquitectura de Workspace IA — Memoria acotada, coordinador determinista y backup 3-2-1 RGPD para agentes de escritorio" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://elcordones.github.io/arquitectura-workspace-ia/assets/og/og-es.png" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Ir al contenido principal</a>
@@ -30,7 +42,7 @@
   <circle cx="32" cy="32" r="3.6" fill="var(--terra)"/>
 </svg>
         <span>Arquitectura de Workspace IA</span>
-        <span class="brand-ver">v1.0.0</span>
+        <span class="brand-ver">v1.1.0</span>
       </a>
       <div class="header-tools">
         <nav class="lang-nav" aria-label="Language"><a href="../ca/index.html" hreflang="ca">CA</a><a href="../es/index.html" hreflang="es" aria-current="page">ES</a><a href="../gl/index.html" hreflang="gl">GL</a><a href="../eu/index.html" hreflang="eu">EU</a><a href="../en/index.html" hreflang="en">EN</a></nav>
@@ -38,14 +50,14 @@
       </div>
     </div>
     <nav class="main-nav" aria-label="Primary">
-      <div class="main-nav-inner"><a href="index.html" aria-current="page">Visión general</a><a href="memoria.html">Memoria acotada</a><a href="coordinador.html">Coordinador</a><a href="sincronitzacio.html">Backup 3-2-1 y RGPD</a><a href="diagnostic.html">Autodiagnóstico y Prompts</a><a href="maduresa.html">Madurez y MIAE</a><a href="novetats.html">Novedades v1.0</a></div>
+      <div class="main-nav-inner"><a href="index.html" aria-current="page">Visión general</a><a href="memoria.html">Memoria acotada</a><a href="coordinador.html">Coordinador</a><a href="sincronitzacio.html">Backup 3-2-1 y RGPD</a><a href="diagnostic.html">Autodiagnóstico y Prompts</a><a href="maduresa.html">Evolución y madurez</a><a href="novetats.html">Novedades</a><a href="credits.html">Créditos</a></div>
     </nav>
   </header>
 
   <main id="main-content" class="page-main">
     
     <section class="hero">
-      <span class="eyebrow">INGENIERÍA DE WORKSPACE · v1.0.0 · MIAE 2.1 NIVEL 4</span>
+      <span class="eyebrow">INGENIERÍA DE WORKSPACE · v1.1.0</span>
       <h1>Arquitectura de Workspace para Agentes de IA</h1>
       <p class="lead">Cómo pasar de conversaciones aisladas a gobernar más de 50 proyectos entre sobremesa, portátil y nodo doméstico 24/7: memoria compartida con techo de palabras, panel coordinador sin dependencias y copia 3-2-1 blindada para datos sensibles (RGPD).</p>
       <div class="cta-row">
@@ -53,7 +65,7 @@
         <a class="btn btn-secondary" href="demo.html">Probar demo del Coordinador</a>
         <a class="btn btn-secondary" href="../kit/arquitectura-workspace-ia-kit.zip">Descargar Kit (.zip)</a>
       </div>
-      <div class="grid-4 mt-2"><div class="metric-card"><div class="metric-val ">51</div><div class="metric-lbl">Proyectos gobernados en producción</div></div><div class="metric-card"><div class="metric-val terra">&lt;= 2.000w</div><div class="metric-lbl">Techo estricto por PROJECT_STATUS.md</div></div><div class="metric-card"><div class="metric-val green">-89%</div><div class="metric-lbl">Ahorro de contexto en compactación real</div></div><div class="metric-card"><div class="metric-val ">0 deps</div><div class="metric-lbl">Python 3 puro · 100% auditable</div></div></div>
+      <div class="grid-4 mt-2"><div class="metric-card"><div class="metric-val ">+50</div><div class="metric-lbl">Proyectos gobernados en producción</div></div><div class="metric-card"><div class="metric-val terra">&lt;= 2.000w</div><div class="metric-lbl">Techo estricto por PROJECT_STATUS.md</div></div><div class="metric-card"><div class="metric-val green">-89%</div><div class="metric-lbl">En el proyecto más inflado (16k → 1,7k)</div></div><div class="metric-card"><div class="metric-val ">0 deps</div><div class="metric-lbl">Python 3 puro · 100% auditable</div></div></div>
     </section>
 
     <figure class="diagram-figure">
@@ -164,7 +176,11 @@
 
     <section>
       <h2>Por qué esta arquitectura y cómo complementa «Memoria expandida»</h2>
-      <p>El ecosistema de <strong>Memoria expandida</strong> de Juan José de Haro resolvió un problema fundamental: evitar la amnesia de los agentes dentro de un ordenador compartiendo perfil, notas y wiki entre herramientas como Antigravity, Claude Code o Codex.</p><p>Cuando el volumen crece hasta decenas de proyectos reales —en mi caso, <strong>51 proyectos activos</strong> entre aplicaciones educativas, juegos de aula, automatización doméstica y utilidades personales trabajando con <strong>Antigravity (AGY CLI)</strong>—, aparecen tres nuevos retos: archivos de estado que se inflan hasta miles de palabras, pérdida de visibilidad global sobre cientos de tareas pendientes y el riesgo crítico de sincronizar equipos sin exponer jamás datos escolares (RGPD) ni claves privadas en GitHub.</p><p>Esta guía documenta una arquitectura modular, probada en producción y <strong>agnóstica de herramienta</strong>: puedes aplicarla con <strong>AGY CLI, Claude Code, Codex o Gemini CLI</strong> y adoptar únicamente el nivel que realmente necesites.</p>
+      <p>El ecosistema de <strong>Memoria expandida</strong> de Juan José de Haro resolvió un problema fundamental: evitar la amnesia de los agentes dentro de un ordenador compartiendo perfil, notas y wiki entre herramientas como Antigravity, Claude Code o Codex.</p><p>Cuando el volumen crece hasta decenas de proyectos reales —en mi caso, <strong>+50 proyectos activos</strong> entre aplicaciones educativas, juegos de aula, automatización doméstica y utilidades personales trabajando con <strong>Antigravity (AGY CLI)</strong>—, aparecen tres nuevos retos: archivos de estado que se inflan hasta miles de palabras, pérdida de visibilidad global sobre cientos de tareas pendientes y el riesgo crítico de sincronizar equipos sin exponer jamás datos escolares (RGPD) ni claves privadas en GitHub.</p><p>Esta guía documenta una arquitectura modular, probada en producción, contrastada con las comunidades docentes de Telegram <a href="https://t.me/ChatGPTedu" target="_blank" rel="noopener noreferrer">ChatGPT-IA-edu</a> y <a href="https://t.me/vceduca" target="_blank" rel="noopener noreferrer">Vibe Coding Educativo</a>, y <strong>agnóstica de herramienta</strong>: puedes aplicarla con <strong>AGY CLI, Claude Code, Codex o Gemini CLI</strong> y adoptar únicamente el nivel que realmente necesites.</p>
+      <div class="callout green">
+        <strong>Si no tienes perfil técnico, empieza por el Nivel 1 (sin scripts ni servidor)</strong>
+        <p>No hace falta montar ningún NAS, ni instalar <code>rclone</code>, ni tocar scripts para sacarle partido. Si solo quieres que tu agente no pierda el hilo de un curso o de unas cuantas aplicaciones de aula, empieza por el <strong>Nivel 1</strong> (solo 3 archivos de texto Markdown). Puedes comprobar qué nivel te conviene en 1 minuto con el <a href="diagnostic.html">test de autodiagnóstico de 7 preguntas</a>.</p>
+      </div>
     </section>
 
     <section>
@@ -183,7 +199,7 @@ Audita mi workspace actual EN MODO SOLO LECTURA (sin crear ni modificar ningún 
 3) Valora de forma honesta cuál de los 4 niveles modulares me conviene adoptar (Nivel 1, 2, 3 o 4) y qué partes NO necesito.</pre>
 </div></div><div class="tab-panel" role="tabpanel" id="panel-tab-install" aria-labelledby="btn-tab-install" hidden><div class="prompt-box">
   <div class="prompt-head">
-    <span class="prompt-title">Prompt de implantación modular guiada (v1.0.0)</span>
+    <span class="prompt-title">Prompt de implantación modular guiada (v1.1.0)</span>
     <button type="button" class="copy-btn" data-copy-target="pr-tab-install" data-copied="¡Copiado!">Copiar</button>
   </div>
   <pre class="prompt-body" id="pr-tab-install" tabindex="0">Quiero implantar la Arquitectura de Workspace IA adaptada a mi caso.
@@ -203,28 +219,34 @@ Si hay una versión nueva, lee novetats.md y ACTUALITZACIO_IA.md, resúmeme los 
       <h2>Explora cada pieza de la arquitectura</h2>
       <div class="grid-2"><article class="card"><span class="card-tag ">01 · MEMORIA</span><h3><a href="memoria.html">Memoria acotada y notas compartidas</a></h3><p>Regla 350 / 400 / 2.000 palabras, rotación lossless a HISTORIC_SESSIONS.md y por qué tener 50 proyectos no multiplica el consumo de contexto.</p></article><article class="card"><span class="card-tag ">02 · GOBERNANZA</span><h3><a href="coordinador.html">Coordinador del Workspace (+ Demo)</a></h3><p>Un solo script Python sin dependencias genera JSON, Markdown y Dashboard HTML con semáforo Git, auditoría y prompt CLI en 1 clic.</p></article><article class="card"><span class="card-tag terra">03 · SEGURIDAD</span><h3><a href="sincronitzacio.html">Sincronización 3-2-1 y blindaje RGPD</a></h3><p>Doble canal GitHub Privado + rclone, .gitignore_global, opciones de nodo 24/7 (NAS Synology/QNAP, Mini-PC, Raspberry Pi) y snapshots Btrfs/ZFS.</p></article><article class="card"><span class="card-tag green">04 · DECISIÓN</span><h3><a href="diagnostic.html">Autodiagnóstico interactivo y Prompts</a></h3><p>Test de 7 preguntas para decidir una adopción parcial o total + generador de prompt a medida para cualquier agente de escritorio.</p></article></div>
     </section>
+
+    <section id="glossari">
+      <h2>Glosario rápido para docentes y perfiles no técnicos</h2>
+      <p>Definición sencilla de los términos técnicos que aparecen a lo largo de la guía:</p>
+      <details class="accordion">
+        <summary>Desplegar el glosario básico (8 conceptos clave)</summary>
+        <dl class="glossary"><div class="gloss-item"><dt>Agente de escritorio / CLI</dt><dd>Un asistente de IA (como AGY CLI, Claude Code, Codex o Gemini CLI) que trabaja directamente dentro de las carpetas de tu ordenador, no solo en un chat web.</dd></div><div class="gloss-item"><dt>Git y repositorio</dt><dd>Sistema que guarda el historial de cambios del código y de los archivos de texto, permitiendo sincronizarlos entre ordenadores y volver atrás si hace falta.</dd></div><div class="gloss-item"><dt>.gitignore_global</dt><dd>Archivo de reglas globales que impide automáticamente que Git suba jamás archivos sensibles (.env, hojas de cálculo de alumnado, claves) a GitHub.</dd></div><div class="gloss-item"><dt>rclone</dt><dd>Herramienta libre de línea de comandos para copiar selectivamente archivos privados hacia tu nube (Google Drive, Nextcloud, S3) separados del código.</dd></div><div class="gloss-item"><dt>Slug y projects-map.json</dt><dd>Nombre simplificado sin tildes ni espacios que usa GitHub para una URL; el archivo projects-map.json traduce ese nombre hacia tu carpeta real.</dd></div><div class="gloss-item"><dt>Nodo 24/7 / NAS</dt><dd>Un pequeño servidor doméstico encendido todo el día (NAS Synology/QNAP, Mini-PC o Raspberry Pi) que mantiene una copia sincronizada automáticamente.</dd></div><div class="gloss-item"><dt>Snapshots (Btrfs / ZFS)</dt><dd>Instantáneas inmutables del disco que permiten recuperar archivos de horas o días atrás en segundos ante un borrado accidental o ransomware.</dd></div><div class="gloss-item"><dt>Client ID OAuth</dt><dd>Identificador propio y gratuito que se crea en Google Cloud para que rclone conecte con tu Google Drive sin depender de una clave compartida.</dd></div></dl>
+      </details>
+    </section>
     
   </main>
 
   <footer class="app-footer">
     <div class="footer-content">
-      <div class="footer-badge">
-        <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" title="Creative Commons BY-SA 4.0">
-          <img src="https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-sa.svg" alt="CC BY-SA 4.0" width="88" height="31" />
+      <div class="footer-row">
+        <a class="footer-badge" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" title="Creative Commons BY-SA 4.0">
+          <img src="../assets/cc-by-sa.svg" alt="CC BY-SA 4.0" width="88" height="31" />
         </a>
+        <p class="footer-line1">© David Cordones · 2026 · <span class="footer-lic">Código: AGPL v3 · Textos: CC BY-SA 4.0</span></p>
       </div>
-      <p class="footer-line1">© David Cordones · 2026</p>
-      <p class="footer-line2">
-        Licencia del código: AGPL v3 · Contenido: CC BY-SA 4.0 ·
-        <a href="https://jjdeharo.github.io/miae/es/" target="_blank" rel="noopener noreferrer">Elaborado con IA · Nivel 4 del MIAE 2.1 (Cocreación)</a>
-      </p>
-      <p>Inspirado en el ecosistema de Memoria expandida y el marco MIAE de Juan José de Haro, y contrastado con la comunidad docente.</p>
-      <div class="footer-links">
+      <p class="footer-ai"><a href="credits.html#ia">Elaborado con IA · Nivel 4 del MIAE 2.1 (ver desglose por componentes)</a></p>
+      <nav class="footer-links" aria-label="Enlaces del pie de página">
+        <a href="credits.html">Créditos y transparencia</a>
+        <a href="credits.html#privacitat">Privacidad</a>
         <a href="index.md">Esta página en Markdown</a>
         <a href="../LLMS.md">Índice para agentes (LLMS.md)</a>
-        <a href="../kit/arquitectura-workspace-ia-kit.zip">Descargar Kit (.zip)</a>
-        <a href="../VERSION.json">VERSION.json (v1.0.0)</a>
-      </div>
+        <a href="../VERSION.json">VERSION.json (v1.1.0)</a>
+      </nav>
     </div>
   </footer>
 

@@ -12,7 +12,7 @@ Això garanteix ordre alfabètic natural a l'Explorador de fitxers, rutes curtes
 
 - **WORKSPACE_INDEX.json (Base de dades estructurada)**: Conté tots els projectes, comptadors de paraules, estat Git, commits dels darrers 14 dies, tasques pendents i avisos de salut per a qualsevol automatització o agent.
 - **WORKSPACE_DASHBOARD.md (Mapa global de < 2.000 paraules per a la IA)**: Permet que l'agent respongui preguntes transversals («quina tasca prioritària tinc a EDU?») llegint un únic fitxer curt en lloc d'obrir 50 carpetes.
-- **WORKSPACE_DASHBOARD.html (Panell interactiu autocontingut (PWA))**: 4 pestanyes (Projectes, Tasques pendents amb detecció PRIORITARI, Activitat 14d i Auditoria), barra de progrés, filtre de canvis Git i mode mòbil llest per consultar via VPN.
+- **WORKSPACE_DASHBOARD.html (Panell interactiu autocontingut i adaptat a mòbil)**: 4 pestanyes (Projectes, Tasques pendents amb detecció PRIORITARI, Activitat 14d i Auditoria), barra de progrés, filtre de canvis Git i disseny responsiu llest per consultar des del mòbil via VPN.
 - **extra-projects.json (Projectes locals fora de Git)**: Permet indexar carpetes sensibles o locals (ex. domòtica) dins el mateix tauler amb l'etiqueta LOCAL, sense forçar-les a pujar a GitHub ni generar falsos avisos d'auditoria.
 
 ## Dissenyat per a fluxos CLI (sense dependre de cap IDE)

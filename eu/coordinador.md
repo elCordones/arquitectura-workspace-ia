@@ -12,7 +12,7 @@ Horrek fitxategi-arakatzailean ordena alfabetiko naturala, CLI terminalerako bid
 
 - **WORKSPACE_INDEX.json (Datu-base egituratua)**: Proiektu guztiak, hitz-kontagailuak, Git egoera, azken 14 egunetako commitak, egiteke dauden atazak eta osasun-abisuak biltzen ditu edozein automatizazio edo agenterentzat.
 - **WORKSPACE_DASHBOARD.md (AArako 2.000 hitzetik beherako mapa globala)**: Agenteak zeharkako galderak erantzuteko aukera ematen du («zein lehentasunezko ataza dut EDUn?»), 50 karpeta ireki beharrean fitxategi labur bakar bat irakurriz.
-- **WORKSPACE_DASHBOARD.html (Panel interaktibo autonomoa (PWA))**: 4 fitxa (Proiektuak, Egiteke dauden atazak PRIORITARI detekzioarekin, 14 eguneko jarduera eta Auditoria), aurrerapen-barra, Git aldaketen iragazkia eta VPN bidez kontsultatzeko prest dagoen mugikorreko modua.
+- **WORKSPACE_DASHBOARD.html (Panel interaktibo autonomoa eta mugikorrera egokitua)**: 4 fitxa (Proiektuak, Egiteke dauden atazak PRIORITARI detekzioarekin, 14 eguneko jarduera eta Auditoria), aurrerapen-barra, Git aldaketen iragazkia eta VPN bidez mugikorretik kontsultatzeko prest dagoen diseinu erantzunkorra.
 - **extra-projects.json (Gitetik kanpoko proiektu lokalak)**: Karpeta sentikorrak edo lokalak (adib. domotika) taula berean indexatzeko aukera ematen du LOCAL etiketarekin, GitHubera igotzera behartu edo auditoriako abisu faltsurik sortu gabe.
 
 ## CLI lan-fluxuetarako diseinatua (inolako IDEren mendekotasunik gabe)

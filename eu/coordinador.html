@@ -4,18 +4,30 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lan-eremuaren Koordinatzailea · AA Lan-eremuaren Arkitektura</title>
-  <meta name="description" content="Aurrizki bidezko taxonomia laua, mendekotasunik gabeko Python scripta eta HTML/MD/JSON aginte-taula Git semaforoarekin, osasun-auditoriarekin eta demo interaktiboarekin." />
   <link rel="canonical" href="https://elcordones.github.io/arquitectura-workspace-ia/eu/coordinador.html" />
   <link rel="alternate" hreflang="ca" href="https://elcordones.github.io/arquitectura-workspace-ia/ca/coordinador.html" />
   <link rel="alternate" hreflang="es" href="https://elcordones.github.io/arquitectura-workspace-ia/es/coordinador.html" />
   <link rel="alternate" hreflang="gl" href="https://elcordones.github.io/arquitectura-workspace-ia/gl/coordinador.html" />
   <link rel="alternate" hreflang="eu" href="https://elcordones.github.io/arquitectura-workspace-ia/eu/coordinador.html" />
   <link rel="alternate" hreflang="en" href="https://elcordones.github.io/arquitectura-workspace-ia/en/coordinador.html" />
+  <meta name="description" content="Aurrizki bidezko taxonomia laua, mendekotasunik gabeko Python scripta eta HTML/MD/JSON aginte-taula Git semaforoarekin, osasun-auditoriarekin eta demo interaktiboarekin." />
+  <meta name="color-scheme" content="light dark" />
+  <script>(function(){try{var t=localStorage.getItem("aw_theme")||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/fonts.css" />
   <link rel="stylesheet" href="../assets/style.css" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="AA Lan-eremuaren Arkitektura" />
+  <meta property="og:title" content="Lan-eremuaren Koordinatzailea · AA Lan-eremuaren Arkitektura" />
+  <meta property="og:description" content="Aurrizki bidezko taxonomia laua, mendekotasunik gabeko Python scripta eta HTML/MD/JSON aginte-taula Git semaforoarekin, osasun-auditoriarekin eta demo interaktiboarekin." />
+  <meta property="og:url" content="https://elcordones.github.io/arquitectura-workspace-ia/eu/coordinador.html" />
+  <meta property="og:locale" content="eu_ES" />
+  <meta property="og:image" content="https://elcordones.github.io/arquitectura-workspace-ia/assets/og/og-eu.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="AA Lan-eremuaren Arkitektura — Memoria mugatua, koordinatzaile determinista eta 3-2-1 DBEO babeskopia mahaigaineko agenteentzat" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://elcordones.github.io/arquitectura-workspace-ia/assets/og/og-eu.png" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Joan eduki nagusira</a>
@@ -30,7 +42,7 @@
   <circle cx="32" cy="32" r="3.6" fill="var(--terra)"/>
 </svg>
         <span>AA Lan-eremuaren Arkitektura</span>
-        <span class="brand-ver">v1.0.0</span>
+        <span class="brand-ver">v1.1.0</span>
       </a>
       <div class="header-tools">
         <nav class="lang-nav" aria-label="Language"><a href="../ca/coordinador.html" hreflang="ca">CA</a><a href="../es/coordinador.html" hreflang="es">ES</a><a href="../gl/coordinador.html" hreflang="gl">GL</a><a href="../eu/coordinador.html" hreflang="eu" aria-current="page">EU</a><a href="../en/coordinador.html" hreflang="en">EN</a></nav>
@@ -38,7 +50,7 @@
       </div>
     </div>
     <nav class="main-nav" aria-label="Primary">
-      <div class="main-nav-inner"><a href="index.html">Ikuspegi orokorra</a><a href="memoria.html">Memoria mugatua</a><a href="coordinador.html" aria-current="page">Koordinatzailea</a><a href="sincronitzacio.html">3-2-1 Babeskopia eta DBEO</a><a href="diagnostic.html">Autodiagnosia eta Promptak</a><a href="maduresa.html">Heldutasuna eta MIAE</a><a href="novetats.html">Berritasunak v1.0</a></div>
+      <div class="main-nav-inner"><a href="index.html">Ikuspegi orokorra</a><a href="memoria.html">Memoria mugatua</a><a href="coordinador.html" aria-current="page">Koordinatzailea</a><a href="sincronitzacio.html">3-2-1 Babeskopia eta DBEO</a><a href="diagnostic.html">Autodiagnosia eta Promptak</a><a href="maduresa.html">Bilakaera eta heldutasuna</a><a href="novetats.html">Berritasunak</a><a href="credits.html">Kredituak</a></div>
     </nav>
   </header>
 
@@ -135,7 +147,7 @@
 
     <section>
       <h2>Zer eskaintzen duen sortutako irteera bakoitzak</h2>
-      <div class="grid-2"><article class="card"><span class="card-tag ">WORKSPACE_INDEX.json</span><h3>Datu-base egituratua</h3><p>Proiektu guztiak, hitz-kontagailuak, Git egoera, azken 14 egunetako commitak, egiteke dauden atazak eta osasun-abisuak biltzen ditu edozein automatizazio edo agenterentzat.</p></article><article class="card"><span class="card-tag green">WORKSPACE_DASHBOARD.md</span><h3>AArako 2.000 hitzetik beherako mapa globala</h3><p>Agenteak zeharkako galderak erantzuteko aukera ematen du («zein lehentasunezko ataza dut EDUn?»), 50 karpeta ireki beharrean fitxategi labur bakar bat irakurriz.</p></article><article class="card"><span class="card-tag ">WORKSPACE_DASHBOARD.html</span><h3>Panel interaktibo autonomoa (PWA)</h3><p>4 fitxa (Proiektuak, Egiteke dauden atazak PRIORITARI detekzioarekin, 14 eguneko jarduera eta Auditoria), aurrerapen-barra, Git aldaketen iragazkia eta VPN bidez kontsultatzeko prest dagoen mugikorreko modua.</p></article><article class="card"><span class="card-tag terra">extra-projects.json</span><h3>Gitetik kanpoko proiektu lokalak</h3><p>Karpeta sentikorrak edo lokalak (adib. domotika) taula berean indexatzeko aukera ematen du LOCAL etiketarekin, GitHubera igotzera behartu edo auditoriako abisu faltsurik sortu gabe.</p></article></div>
+      <div class="grid-2"><article class="card"><span class="card-tag ">WORKSPACE_INDEX.json</span><h3>Datu-base egituratua</h3><p>Proiektu guztiak, hitz-kontagailuak, Git egoera, azken 14 egunetako commitak, egiteke dauden atazak eta osasun-abisuak biltzen ditu edozein automatizazio edo agenterentzat.</p></article><article class="card"><span class="card-tag green">WORKSPACE_DASHBOARD.md</span><h3>AArako 2.000 hitzetik beherako mapa globala</h3><p>Agenteak zeharkako galderak erantzuteko aukera ematen du («zein lehentasunezko ataza dut EDUn?»), 50 karpeta ireki beharrean fitxategi labur bakar bat irakurriz.</p></article><article class="card"><span class="card-tag ">WORKSPACE_DASHBOARD.html</span><h3>Panel interaktibo autonomoa eta mugikorrera egokitua</h3><p>4 fitxa (Proiektuak, Egiteke dauden atazak PRIORITARI detekzioarekin, 14 eguneko jarduera eta Auditoria), aurrerapen-barra, Git aldaketen iragazkia eta VPN bidez mugikorretik kontsultatzeko prest dagoen diseinu erantzunkorra.</p></article><article class="card"><span class="card-tag terra">extra-projects.json</span><h3>Gitetik kanpoko proiektu lokalak</h3><p>Karpeta sentikorrak edo lokalak (adib. domotika) taula berean indexatzeko aukera ematen du LOCAL etiketarekin, GitHubera igotzera behartu edo auditoriako abisu faltsurik sortu gabe.</p></article></div>
     </section>
 
     <section>
@@ -147,23 +159,20 @@
 
   <footer class="app-footer">
     <div class="footer-content">
-      <div class="footer-badge">
-        <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" title="Creative Commons BY-SA 4.0">
-          <img src="https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by-sa.svg" alt="CC BY-SA 4.0" width="88" height="31" />
+      <div class="footer-row">
+        <a class="footer-badge" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" title="Creative Commons BY-SA 4.0">
+          <img src="../assets/cc-by-sa.svg" alt="CC BY-SA 4.0" width="88" height="31" />
         </a>
+        <p class="footer-line1">© David Cordones · 2026 · <span class="footer-lic">Kodearen lizentzia: AGPL v3 · Edukia: CC BY-SA 4.0</span></p>
       </div>
-      <p class="footer-line1">© David Cordones · 2026</p>
-      <p class="footer-line2">
-        Kodearen lizentzia: AGPL v3 · Edukia: CC BY-SA 4.0 ·
-        <a href="https://jjdeharo.github.io/miae/eu/" target="_blank" rel="noopener noreferrer">AArekin landua · MIAE 2.1eko 4. maila (Kosorkuntza)</a>
-      </p>
-      <p>Juan José de Haroren «Memoria hedatua» ekosisteman eta MIAE esparruan inspiratua, eta irakasle-komunitatearekin kontrastatua.</p>
-      <div class="footer-links">
+      <p class="footer-ai"><a href="credits.html#ia">AArekin landua · MIAE 2.1eko 4. maila (ikusi osagaikako banaketa)</a></p>
+      <nav class="footer-links" aria-label="Orri-oineko estekak">
+        <a href="credits.html">Kredituak eta gardentasuna</a>
+        <a href="credits.html#privacitat">Pribatutasuna</a>
         <a href="coordinador.md">Orri hau Markdown formatuan</a>
         <a href="../LLMS.md">Agenteentzako aurkibidea (LLMS.md)</a>
-        <a href="../kit/arquitectura-workspace-ia-kit.zip">Deskargatu Kita (.zip)</a>
-        <a href="../VERSION.json">VERSION.json (v1.0.0)</a>
-      </div>
+        <a href="../VERSION.json">VERSION.json (v1.1.0)</a>
+      </nav>
     </div>
   </footer>
 
