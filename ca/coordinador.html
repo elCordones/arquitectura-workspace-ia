@@ -42,24 +42,78 @@
   <circle cx="32" cy="32" r="3.6" fill="var(--terra)"/>
 </svg>
         <span>Arquitectura de Workspace IA</span>
-        <span class="brand-ver">v1.1.0</span>
+        <span class="brand-ver">v1.2.0</span>
       </a>
       <div class="header-tools">
-        <nav class="lang-nav" aria-label="Language"><a href="../ca/coordinador.html" hreflang="ca" aria-current="page">CA</a><a href="../es/coordinador.html" hreflang="es">ES</a><a href="../gl/coordinador.html" hreflang="gl">GL</a><a href="../eu/coordinador.html" hreflang="eu">EU</a><a href="../en/coordinador.html" hreflang="en">EN</a></nav>
+        <details class="nav-dropdown lang-dropdown" name="top-nav">
+          <summary class="lang-trigger" aria-label="Idioma">
+            <span class="lang-globe" aria-hidden="true">🌐</span>
+            <span>CA</span>
+            <span class="nav-caret" aria-hidden="true">▾</span>
+          </summary>
+          <div class="nav-menu-panel lang-menu-panel" role="group" aria-label="Idioma">
+            <a class="lang-option" href="../ca/coordinador.html" hreflang="ca" aria-current="page"><span class="lang-code">CA</span><span class="lang-name">Català</span></a><a class="lang-option" href="../es/coordinador.html" hreflang="es"><span class="lang-code">ES</span><span class="lang-name">Castellano</span></a><a class="lang-option" href="../gl/coordinador.html" hreflang="gl"><span class="lang-code">GL</span><span class="lang-name">Galego</span></a><a class="lang-option" href="../eu/coordinador.html" hreflang="eu"><span class="lang-code">EU</span><span class="lang-name">Euskara</span></a><a class="lang-option" href="../en/coordinador.html" hreflang="en"><span class="lang-code">EN</span><span class="lang-name">English</span></a>
+          </div>
+        </details>
         <button id="theme-toggle" class="theme-btn" type="button" data-label-dark="Fosc" data-label-light="Clar">☾</button>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-controls="mobile-nav-dialog" aria-expanded="false">
+          <span aria-hidden="true">☰</span>
+          <span>Menú</span>
+        </button>
       </div>
     </div>
     <nav class="main-nav" aria-label="Primary">
-      <div class="main-nav-inner"><a href="index.html">Visió general</a><a href="memoria.html">Memòria acotada</a><a href="coordinador.html" aria-current="page">Coordinador</a><a href="sincronitzacio.html">Backup 3-2-1 i RGPD</a><a href="diagnostic.html">Autodiagnosi i Prompts</a><a href="maduresa.html">Evolució i maduresa</a><a href="novetats.html">Novetats</a><a href="credits.html">Crèdits</a></div>
+      <div class="main-nav-inner">
+      <a class="nav-top-link" href="index.html">Visió general</a>
+      <details class="nav-dropdown" name="top-nav" data-active="true">
+        <summary>Arquitectura <span class="nav-caret" aria-hidden="true">▾</span></summary>
+        <div class="nav-menu-panel"><a class="nav-drop-item" href="memoria.html"><span class="nav-drop-head"><span class="nav-drop-tag">01</span><strong>Memòria acotada</strong></span><span class="nav-drop-desc">3 capes actives (350/400/2.000w) i arxiu fred</span></a><a class="nav-drop-item" href="coordinador.html" aria-current="page"><span class="nav-drop-head"><span class="nav-drop-tag">02</span><strong>Coordinador</strong></span><span class="nav-drop-desc">Tauler HTML/MD/JSON amb scan_projects.py</span></a><a class="nav-drop-item" href="sincronitzacio.html"><span class="nav-drop-head"><span class="nav-drop-tag">03</span><strong>Backup 3-2-1 i RGPD</strong></span><span class="nav-drop-desc">Doble canal Git + rclone i node 24/7</span></a></div>
+      </details>
+      <details class="nav-dropdown" name="top-nav">
+        <summary>Eines i Demo <span class="nav-caret" aria-hidden="true">▾</span></summary>
+        <div class="nav-menu-panel"><a class="nav-drop-item" href="diagnostic.html"><span class="nav-drop-head"><span class="nav-drop-tag">TEST</span><strong>Autodiagnosi i Prompts</strong></span><span class="nav-drop-desc">Test de 7 preguntes i prompts copiables</span></a><a class="nav-drop-item" href="demo.html"><span class="nav-drop-head"><span class="nav-drop-tag">DEMO</span><strong>Demo del Coordinador</strong></span><span class="nav-drop-desc">Panell interactiu en viu amb 10 projectes</span></a><a class="nav-drop-item" href="../kit/arquitectura-workspace-ia-kit.zip"><span class="nav-drop-head"><span class="nav-drop-tag">KIT</span><strong>Descarregar Kit (.zip)</strong></span><span class="nav-drop-desc">Plantilles i scripts llestos per implantar</span></a></div>
+      </details>
+      <a class="nav-top-link" href="glossari.html">Glossari</a>
+      <details class="nav-dropdown nav-dropdown-end" name="top-nav">
+        <summary>Projecte <span class="nav-caret" aria-hidden="true">▾</span></summary>
+        <div class="nav-menu-panel"><a class="nav-drop-item" href="maduresa.html"><span class="nav-drop-head"><strong>Evolució i maduresa</strong></span><span class="nav-drop-desc">Fases reals i matriu d&#x27;estat per component</span></a><a class="nav-drop-item" href="novetats.html"><span class="nav-drop-head"><strong>Novetats</strong></span><span class="nav-drop-desc">Historial SemVer i VERSION.json</span></a><a class="nav-drop-item" href="credits.html"><span class="nav-drop-head"><strong>Crèdits</strong></span><span class="nav-drop-desc">Autoria, declaració MIAE 2.1 i privacitat</span></a></div>
+      </details></div>
     </nav>
   </header>
+  
+  <dialog id="mobile-nav-dialog" class="mobile-nav-dialog" closedby="any" aria-label="Menú">
+    <div class="mobile-nav-head">
+      <span class="mobile-nav-brand">Arquitectura de Workspace IA</span>
+      <form method="dialog">
+        <button type="submit" class="gloss-pop-close" aria-label="Tancar el menú">×</button>
+      </form>
+    </div>
+    <nav class="mobile-nav-body" aria-label="Menú">
+      <div class="mobile-nav-direct">
+        <a class="nav-drop-item" href="index.html"><strong>Visió general</strong></a>
+        <a class="nav-drop-item" href="glossari.html"><strong>Glossari</strong></a>
+      </div>
+      <div class="mobile-nav-group">
+        <span class="mobile-nav-group-title">Arquitectura</span>
+        <a class="nav-drop-item" href="memoria.html"><span class="nav-drop-head"><span class="nav-drop-tag">01</span><strong>Memòria acotada</strong></span><span class="nav-drop-desc">3 capes actives (350/400/2.000w) i arxiu fred</span></a><a class="nav-drop-item" href="coordinador.html" aria-current="page"><span class="nav-drop-head"><span class="nav-drop-tag">02</span><strong>Coordinador</strong></span><span class="nav-drop-desc">Tauler HTML/MD/JSON amb scan_projects.py</span></a><a class="nav-drop-item" href="sincronitzacio.html"><span class="nav-drop-head"><span class="nav-drop-tag">03</span><strong>Backup 3-2-1 i RGPD</strong></span><span class="nav-drop-desc">Doble canal Git + rclone i node 24/7</span></a>
+      </div>
+      <div class="mobile-nav-group">
+        <span class="mobile-nav-group-title">Eines i Demo</span>
+        <a class="nav-drop-item" href="diagnostic.html"><span class="nav-drop-head"><span class="nav-drop-tag">TEST</span><strong>Autodiagnosi i Prompts</strong></span><span class="nav-drop-desc">Test de 7 preguntes i prompts copiables</span></a><a class="nav-drop-item" href="demo.html"><span class="nav-drop-head"><span class="nav-drop-tag">DEMO</span><strong>Demo del Coordinador</strong></span><span class="nav-drop-desc">Panell interactiu en viu amb 10 projectes</span></a><a class="nav-drop-item" href="../kit/arquitectura-workspace-ia-kit.zip"><span class="nav-drop-head"><span class="nav-drop-tag">KIT</span><strong>Descarregar Kit (.zip)</strong></span><span class="nav-drop-desc">Plantilles i scripts llestos per implantar</span></a>
+      </div>
+      <div class="mobile-nav-group">
+        <span class="mobile-nav-group-title">Projecte</span>
+        <a class="nav-drop-item" href="maduresa.html"><span class="nav-drop-head"><strong>Evolució i maduresa</strong></span><span class="nav-drop-desc">Fases reals i matriu d&#x27;estat per component</span></a><a class="nav-drop-item" href="novetats.html"><span class="nav-drop-head"><strong>Novetats</strong></span><span class="nav-drop-desc">Historial SemVer i VERSION.json</span></a><a class="nav-drop-item" href="credits.html"><span class="nav-drop-head"><strong>Crèdits</strong></span><span class="nav-drop-desc">Autoria, declaració MIAE 2.1 i privacitat</span></a>
+      </div>
+    </nav>
+  </dialog>
 
   <main id="main-content" class="page-main">
     
     <section class="hero">
       <span class="eyebrow">PILAR 02 · GOVERNANÇA VISUAL I PER A AGENTS</span>
       <h1>El Coordinador del Workspace (scan_projects.py)</h1>
-      <p class="lead">Quan gestiones desenes de carpetes, el problema ja no és programar, sinó saber què hi ha a mitges, què té canvis sense pujar a Git i quin projecte necessita manteniment documental.</p>
+      <p class="lead">Quan gestiones desenes de carpetes, el problema ja no és programar, sinó saber què hi ha a mitges, què té canvis sense pujar a <a class="gloss-term" href="glossari.html#git-repo" data-gloss="git-repo">Git</a> i quin projecte necessita manteniment documental.</p>
       <div class="callout green">
         <strong>Prova el Coordinador ara mateix (sense instal·lar res)</strong>
         <p>Hem preparat una demo interactiva completa amb 10 projectes ficticis (inclòs un projecte que supera les 2.000 paraules, un amb canvis Git locals i un de domòtica només-local).</p>
@@ -147,14 +201,18 @@
 
     <section>
       <h2>Què aporta cada sortida generada</h2>
-      <div class="grid-2"><article class="card"><span class="card-tag ">WORKSPACE_INDEX.json</span><h3>Base de dades estructurada</h3><p>Conté tots els projectes, comptadors de paraules, estat Git, commits dels darrers 14 dies, tasques pendents i avisos de salut per a qualsevol automatització o agent.</p></article><article class="card"><span class="card-tag green">WORKSPACE_DASHBOARD.md</span><h3>Mapa global de &lt; 2.000 paraules per a la IA</h3><p>Permet que l&#x27;agent respongui preguntes transversals («quina tasca prioritària tinc a EDU?») llegint un únic fitxer curt en lloc d&#x27;obrir 50 carpetes.</p></article><article class="card"><span class="card-tag ">WORKSPACE_DASHBOARD.html</span><h3>Panell interactiu autocontingut i adaptat a mòbil</h3><p>4 pestanyes (Projectes, Tasques pendents amb detecció PRIORITARI, Activitat 14d i Auditoria), barra de progrés, filtre de canvis Git i disseny responsiu llest per consultar des del mòbil via VPN.</p></article><article class="card"><span class="card-tag terra">extra-projects.json</span><h3>Projectes locals fora de Git</h3><p>Permet indexar carpetes sensibles o locals (ex. domòtica) dins el mateix tauler amb l&#x27;etiqueta LOCAL, sense forçar-les a pujar a GitHub ni generar falsos avisos d&#x27;auditoria.</p></article></div>
+      <div class="grid-2"><article class="card"><span class="card-tag ">WORKSPACE_INDEX.json</span><h3>Base de dades estructurada</h3><p>Conté tots els projectes, comptadors de paraules, estat Git, <a class="gloss-term" href="glossari.html#commit" data-gloss="commit">commits</a> dels darrers 14 dies, tasques pendents i avisos de salut per a qualsevol automatització o agent.</p></article><article class="card"><span class="card-tag green">WORKSPACE_DASHBOARD.md</span><h3>Mapa global de &lt; 2.000 paraules per a la IA</h3><p>Permet que l&#x27;agent respongui preguntes transversals («quina tasca prioritària tinc a EDU?») llegint un únic fitxer curt en lloc d&#x27;obrir 50 carpetes.</p></article><article class="card"><span class="card-tag ">WORKSPACE_DASHBOARD.html</span><h3>Panell interactiu autocontingut i adaptat a mòbil</h3><p>4 pestanyes (Projectes, Tasques pendents amb detecció PRIORITARI, Activitat 14d i Auditoria), barra de progrés, filtre de canvis Git i disseny responsiu llest per consultar des del mòbil via <a class="gloss-term" href="glossari.html#vpn-tailscale" data-gloss="vpn-tailscale">VPN</a>.</p></article><article class="card"><span class="card-tag terra">extra-projects.json</span><h3>Projectes locals fora de Git</h3><p>Permet indexar carpetes sensibles o locals (ex. domòtica) dins el mateix tauler amb l&#x27;etiqueta LOCAL, sense forçar-les a pujar a GitHub ni generar falsos avisos d&#x27;auditoria.</p></article></div>
     </section>
 
     <section>
       <h2>Dissenyat per a fluxos CLI (sense dependre de cap IDE)</h2>
-      <p>Cada modal de projecte inclou tres accions pràctiques per a usuaris de terminal (AGY CLI, Claude Code, Codex, Gemini CLI): <strong>Copiar comanda cd</strong>, <strong>Copiar ruta</strong> i <strong>Copiar prompt CLI</strong>.</p><p>El botó de prompt genera automàticament un encàrrec contextual amb el nom del projecte, el Checkpoint vigent, la primera tasca pendent, els avisos d'auditoria i —si supera les 2.000 paraules— la instrucció exacta per compactar l'històric cap a <code>HISTORIC_SESSIONS.md</code>.</p>
+      <p>Cada modal de projecte inclou tres accions pràctiques per a usuaris de terminal (<a class="gloss-term" href="glossari.html#cli-agent" data-gloss="cli-agent">AGY CLI</a>, Claude Code, Codex, Gemini CLI): <strong>Copiar comanda cd</strong>, <strong>Copiar ruta</strong> i <strong>Copiar <a class="gloss-term" href="glossari.html#prompt" data-gloss="prompt">prompt CLI</a></strong>.</p><p>El botó de prompt genera automàticament un encàrrec contextual amb el nom del projecte, el <a class="gloss-term" href="glossari.html#checkpoint" data-gloss="checkpoint">Checkpoint</a> vigent, la primera tasca pendent, els avisos d'auditoria i —si supera les 2.000 paraules— la instrucció exacta per compactar l'històric cap a <a class="gloss-term" href="glossari.html#cold-archive" data-gloss="cold-archive"><code>HISTORIC_SESSIONS.md</code></a>.</p>
     </section>
     
+<div id="gloss-popover" class="gloss-popover" popover="manual" role="region" aria-label="Glossari" hidden></div>
+<script type="application/json" id="gloss-page-data">{"popoverLink": "Veure detall al glossari →", "popoverClose": "Tancar definició", "terms": {"checkpoint": {"term": "Checkpoint (punt de control)", "level": "basic", "levelLabel": "🟢 Bàsic", "short": "Un paràgraf breu al final de cada sessió que resumeix exactament on has deixat la feina i quin és el pas següent."}, "cli-agent": {"term": "Agent d'escriptori / CLI", "level": "basic", "levelLabel": "🟢 Bàsic", "short": "Un assistent d'IA que treballa directament dins les carpetes del teu ordinador (des del terminal o un editor), no només dins d'un xat web."}, "cold-archive": {"term": "Arxiu fred (HISTORIC_SESSIONS.md)", "level": "inter", "levelLabel": "🔵 Intermedi", "short": "Un fitxer històric on es desen les actes antigues perquè no es perdi res, però que l'agent només consulta si li ho demanes expressament."}, "commit": {"term": "Commit", "level": "basic", "levelLabel": "🟢 Bàsic", "short": "Una «foto» desada dins de Git que registra un conjunt de canvis concrets juntament amb la data i una nota explicativa."}, "git-repo": {"term": "Git i repositori", "level": "basic", "levelLabel": "🟢 Bàsic", "short": "Sistema de control de versions que desa tot l'historial de canvis del codi i dels fitxers de text per sincronitzar-los i poder tornar enrere."}, "prompt": {"term": "Prompt (indicació estructurada)", "level": "basic", "levelLabel": "🟢 Bàsic", "short": "L'encàrrec escrit que dones a l'agent d'IA per explicar-li què ha de fer, amb quins límits i quin resultat esperes."}, "vpn-tailscale": {"term": "VPN privada (Tailscale)", "level": "adv", "levelLabel": "🟠 Avançat", "short": "Un túnel xifrat privat que connecta el teu mòbil i els teus ordinadors amb el servidor de casa com si fossin a la mateixa xarxa local, sense obrir ports a Internet."}}}</script>
+
+    <nav class="chapter-pager" aria-label="Navegació entre capítols"><a class="pager-card pager-prev" href="memoria.html"><span class="pager-dir">← Anterior</span><strong class="pager-title">Memòria acotada</strong></a><a class="pager-card pager-next" href="sincronitzacio.html"><span class="pager-dir">Següent →</span><strong class="pager-title">Backup 3-2-1 i RGPD</strong></a></nav>
   </main>
 
   <footer class="app-footer">
@@ -171,7 +229,7 @@
         <a href="credits.html#privacitat">Privacitat</a>
         <a href="coordinador.md">Aquesta pàgina en Markdown</a>
         <a href="../LLMS.md">Índex per a agents (LLMS.md)</a>
-        <a href="../VERSION.json">VERSION.json (v1.1.0)</a>
+        <a href="../VERSION.json">VERSION.json (v1.2.0)</a>
       </nav>
     </div>
   </footer>

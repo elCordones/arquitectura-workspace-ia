@@ -41,7 +41,7 @@ Aquesta arquitectura i les seves necessitats reals d'aula i privacitat s'han com
 ## Com citar aquesta obra
 
 ```text
-Cordones, D. (2026). Arquitectura de Workspace IA: memòria acotada, coordinador determinista i backup 3-2-1 RGPD per a agents d'escriptori (versió 1.1.0). https://elcordones.github.io/arquitectura-workspace-ia/ca/
+Cordones, D. (2026). Arquitectura de Workspace IA: memòria acotada, coordinador determinista i backup 3-2-1 RGPD per a agents d'escriptori (versió 1.2.0). https://elcordones.github.io/arquitectura-workspace-ia/ca/
 ```
 
 ## Llicències obertes i tipografies

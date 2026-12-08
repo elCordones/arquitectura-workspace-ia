@@ -42,24 +42,78 @@
   <circle cx="32" cy="32" r="3.6" fill="var(--terra)"/>
 </svg>
         <span>AA Lan-eremuaren Arkitektura</span>
-        <span class="brand-ver">v1.1.0</span>
+        <span class="brand-ver">v1.2.0</span>
       </a>
       <div class="header-tools">
-        <nav class="lang-nav" aria-label="Language"><a href="../ca/sincronitzacio.html" hreflang="ca">CA</a><a href="../es/sincronitzacio.html" hreflang="es">ES</a><a href="../gl/sincronitzacio.html" hreflang="gl">GL</a><a href="../eu/sincronitzacio.html" hreflang="eu" aria-current="page">EU</a><a href="../en/sincronitzacio.html" hreflang="en">EN</a></nav>
+        <details class="nav-dropdown lang-dropdown" name="top-nav">
+          <summary class="lang-trigger" aria-label="Hizkuntza">
+            <span class="lang-globe" aria-hidden="true">🌐</span>
+            <span>EU</span>
+            <span class="nav-caret" aria-hidden="true">▾</span>
+          </summary>
+          <div class="nav-menu-panel lang-menu-panel" role="group" aria-label="Hizkuntza">
+            <a class="lang-option" href="../ca/sincronitzacio.html" hreflang="ca"><span class="lang-code">CA</span><span class="lang-name">Català</span></a><a class="lang-option" href="../es/sincronitzacio.html" hreflang="es"><span class="lang-code">ES</span><span class="lang-name">Castellano</span></a><a class="lang-option" href="../gl/sincronitzacio.html" hreflang="gl"><span class="lang-code">GL</span><span class="lang-name">Galego</span></a><a class="lang-option" href="../eu/sincronitzacio.html" hreflang="eu" aria-current="page"><span class="lang-code">EU</span><span class="lang-name">Euskara</span></a><a class="lang-option" href="../en/sincronitzacio.html" hreflang="en"><span class="lang-code">EN</span><span class="lang-name">English</span></a>
+          </div>
+        </details>
         <button id="theme-toggle" class="theme-btn" type="button" data-label-dark="Iluna" data-label-light="Argia">☾</button>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-controls="mobile-nav-dialog" aria-expanded="false">
+          <span aria-hidden="true">☰</span>
+          <span>Menua</span>
+        </button>
       </div>
     </div>
     <nav class="main-nav" aria-label="Primary">
-      <div class="main-nav-inner"><a href="index.html">Ikuspegi orokorra</a><a href="memoria.html">Memoria mugatua</a><a href="coordinador.html">Koordinatzailea</a><a href="sincronitzacio.html" aria-current="page">3-2-1 Babeskopia eta DBEO</a><a href="diagnostic.html">Autodiagnosia eta Promptak</a><a href="maduresa.html">Bilakaera eta heldutasuna</a><a href="novetats.html">Berritasunak</a><a href="credits.html">Kredituak</a></div>
+      <div class="main-nav-inner">
+      <a class="nav-top-link" href="index.html">Ikuspegi orokorra</a>
+      <details class="nav-dropdown" name="top-nav" data-active="true">
+        <summary>Arkitektura <span class="nav-caret" aria-hidden="true">▾</span></summary>
+        <div class="nav-menu-panel"><a class="nav-drop-item" href="memoria.html"><span class="nav-drop-head"><span class="nav-drop-tag">01</span><strong>Memoria mugatua</strong></span><span class="nav-drop-desc">3 geruza aktibo (350/400/2.000w) eta artxibo hotza</span></a><a class="nav-drop-item" href="coordinador.html"><span class="nav-drop-head"><span class="nav-drop-tag">02</span><strong>Koordinatzailea</strong></span><span class="nav-drop-desc">HTML/MD/JSON panela scan_projects.py bidez</span></a><a class="nav-drop-item" href="sincronitzacio.html" aria-current="page"><span class="nav-drop-head"><span class="nav-drop-tag">03</span><strong>3-2-1 Babeskopia eta DBEO</strong></span><span class="nav-drop-desc">Git + rclone kanal bikoitza eta 24/7 nodoa</span></a></div>
+      </details>
+      <details class="nav-dropdown" name="top-nav">
+        <summary>Tresnak eta Demoa <span class="nav-caret" aria-hidden="true">▾</span></summary>
+        <div class="nav-menu-panel"><a class="nav-drop-item" href="diagnostic.html"><span class="nav-drop-head"><span class="nav-drop-tag">TEST</span><strong>Autodiagnosia eta Promptak</strong></span><span class="nav-drop-desc">7 galderako testa eta kopiatzeko promptak</span></a><a class="nav-drop-item" href="demo.html"><span class="nav-drop-head"><span class="nav-drop-tag">DEMO</span><strong>Koordinatzailearen Demoa</strong></span><span class="nav-drop-desc">Zuzeneko panel interaktiboa 10 proiekturekin</span></a><a class="nav-drop-item" href="../kit/arquitectura-workspace-ia-kit.zip"><span class="nav-drop-head"><span class="nav-drop-tag">KIT</span><strong>Deskargatu Kita (.zip)</strong></span><span class="nav-drop-desc">Ezartzeko prest dauden txantiloiak eta scriptak</span></a></div>
+      </details>
+      <a class="nav-top-link" href="glossari.html">Glosarioa</a>
+      <details class="nav-dropdown nav-dropdown-end" name="top-nav">
+        <summary>Proiektua <span class="nav-caret" aria-hidden="true">▾</span></summary>
+        <div class="nav-menu-panel"><a class="nav-drop-item" href="maduresa.html"><span class="nav-drop-head"><strong>Bilakaera eta heldutasuna</strong></span><span class="nav-drop-desc">Benetako faseak eta osagaikako egoera-matrizea</span></a><a class="nav-drop-item" href="novetats.html"><span class="nav-drop-head"><strong>Berritasunak</strong></span><span class="nav-drop-desc">SemVer historikoa eta VERSION.json</span></a><a class="nav-drop-item" href="credits.html"><span class="nav-drop-head"><strong>Kredituak</strong></span><span class="nav-drop-desc">Egiletza, MIAE 2.1 adierazpena eta pribatutasuna</span></a></div>
+      </details></div>
     </nav>
   </header>
+  
+  <dialog id="mobile-nav-dialog" class="mobile-nav-dialog" closedby="any" aria-label="Menua">
+    <div class="mobile-nav-head">
+      <span class="mobile-nav-brand">AA Lan-eremuaren Arkitektura</span>
+      <form method="dialog">
+        <button type="submit" class="gloss-pop-close" aria-label="Itxi menua">×</button>
+      </form>
+    </div>
+    <nav class="mobile-nav-body" aria-label="Menua">
+      <div class="mobile-nav-direct">
+        <a class="nav-drop-item" href="index.html"><strong>Ikuspegi orokorra</strong></a>
+        <a class="nav-drop-item" href="glossari.html"><strong>Glosarioa</strong></a>
+      </div>
+      <div class="mobile-nav-group">
+        <span class="mobile-nav-group-title">Arkitektura</span>
+        <a class="nav-drop-item" href="memoria.html"><span class="nav-drop-head"><span class="nav-drop-tag">01</span><strong>Memoria mugatua</strong></span><span class="nav-drop-desc">3 geruza aktibo (350/400/2.000w) eta artxibo hotza</span></a><a class="nav-drop-item" href="coordinador.html"><span class="nav-drop-head"><span class="nav-drop-tag">02</span><strong>Koordinatzailea</strong></span><span class="nav-drop-desc">HTML/MD/JSON panela scan_projects.py bidez</span></a><a class="nav-drop-item" href="sincronitzacio.html" aria-current="page"><span class="nav-drop-head"><span class="nav-drop-tag">03</span><strong>3-2-1 Babeskopia eta DBEO</strong></span><span class="nav-drop-desc">Git + rclone kanal bikoitza eta 24/7 nodoa</span></a>
+      </div>
+      <div class="mobile-nav-group">
+        <span class="mobile-nav-group-title">Tresnak eta Demoa</span>
+        <a class="nav-drop-item" href="diagnostic.html"><span class="nav-drop-head"><span class="nav-drop-tag">TEST</span><strong>Autodiagnosia eta Promptak</strong></span><span class="nav-drop-desc">7 galderako testa eta kopiatzeko promptak</span></a><a class="nav-drop-item" href="demo.html"><span class="nav-drop-head"><span class="nav-drop-tag">DEMO</span><strong>Koordinatzailearen Demoa</strong></span><span class="nav-drop-desc">Zuzeneko panel interaktiboa 10 proiekturekin</span></a><a class="nav-drop-item" href="../kit/arquitectura-workspace-ia-kit.zip"><span class="nav-drop-head"><span class="nav-drop-tag">KIT</span><strong>Deskargatu Kita (.zip)</strong></span><span class="nav-drop-desc">Ezartzeko prest dauden txantiloiak eta scriptak</span></a>
+      </div>
+      <div class="mobile-nav-group">
+        <span class="mobile-nav-group-title">Proiektua</span>
+        <a class="nav-drop-item" href="maduresa.html"><span class="nav-drop-head"><strong>Bilakaera eta heldutasuna</strong></span><span class="nav-drop-desc">Benetako faseak eta osagaikako egoera-matrizea</span></a><a class="nav-drop-item" href="novetats.html"><span class="nav-drop-head"><strong>Berritasunak</strong></span><span class="nav-drop-desc">SemVer historikoa eta VERSION.json</span></a><a class="nav-drop-item" href="credits.html"><span class="nav-drop-head"><strong>Kredituak</strong></span><span class="nav-drop-desc">Egiletza, MIAE 2.1 adierazpena eta pribatutasuna</span></a>
+      </div>
+    </nav>
+  </dialog>
 
   <main id="main-content" class="page-main">
     
     <section class="hero">
       <span class="eyebrow">03. ZUTABEA · EKIPO ANITZEKO JARRAIPENA ETA PRIBATUTASUNA</span>
       <h1>Sinkronizazio Hibridoa, 3-2-1 Babeskopia eta DBEO Blindajea</h1>
-      <p class="lead">Kode-karpetak hodeiko bezero generikoekin sinkronizatzeak (Dropbox, Drive Desktop, Synology Drive) Git biltegiak hondatzen amaitzen du. Eta ikasleen orriak edo .env fitxategiak GitHubera igotzea onartezina da. Irtenbidea bi kanalak fisikoki bereiztea da.</p>
+      <p class="lead">Kode-karpetak hodeiko bezero generikoekin sinkronizatzeak (Dropbox, Drive Desktop, Synology Drive) <a class="gloss-term" href="glossari.html#git-repo" data-gloss="git-repo">Git</a> biltegiak hondatzen amaitzen du. Eta ikasleen orriak edo <a class="gloss-term" href="glossari.html#env-secrets" data-gloss="env-secrets">.env</a> fitxategiak GitHubera igotzea onartezina da. Irtenbidea bi kanalak fisikoki bereiztea da.</p>
     </section>
 
     <figure class="diagram-figure">
@@ -150,20 +204,24 @@
 
     <section>
       <h2>Nola betetzen den 3-2-1 araua</h2>
-      <div class="grid-3"><article class="card"><span class="card-tag ">3+ KOPIA</span><h3>Mahaigainekoa, Eramangarria, 24/7 Nodoa eta Hodeia</h3><p>Ekipo bakar bat ere ez da hutsegite-puntu bakarra. Galdutako edo hondatutako eramangarri bat biltegien mapa klonatuz eta kanal pribatua jaitsiz berreskuratzen da.</p></article><article class="card"><span class="card-tag green">2 EUSKARRI</span><h3>Lokala (NVMe/RAID Btrfs) + Kanpokoa</h3><p>Ordenagailuen disko lokalak eta etxeko zerbitzariaren RAIDa kanpoko biltegiratze bertsionatuarekin konbinatuta (GitHub Pribatua + rclone Hodeia).</p></article><article class="card"><span class="card-tag terra">1 ETXETIK KANPO</span><h3>Offsite kopia bertsionatua</h3><p>Gitek kodearen eta memoriaren historia osoa gordetzen du etxetik kanpo; rclone-k sekretuak eta fitxategi sentikorrak aukeratutako hodei pribatura erreplikatzen ditu.</p></article></div>
+      <div class="grid-3"><article class="card"><span class="card-tag ">3+ KOPIA</span><h3>Mahaigainekoa, Eramangarria, 24/7 Nodoa eta Hodeia</h3><p>Ekipo bakar bat ere ez da hutsegite-puntu bakarra. Galdutako edo hondatutako eramangarri bat biltegien mapa klonatuz eta kanal pribatua jaitsiz berreskuratzen da.</p></article><article class="card"><span class="card-tag green">2 EUSKARRI</span><h3>Lokala (NVMe/RAID Btrfs) + Kanpokoa</h3><p>Ordenagailuen disko lokalak eta etxeko zerbitzariaren RAIDa kanpoko biltegiratze bertsionatuarekin konbinatuta (GitHub Pribatua + <a class="gloss-term" href="glossari.html#rclone" data-gloss="rclone">rclone</a> Hodeia).</p></article><article class="card"><span class="card-tag terra">1 ETXETIK KANPO</span><h3>Offsite kopia bertsionatua</h3><p>Gitek kodearen eta memoriaren historia osoa gordetzen du etxetik kanpo; rclone-k sekretuak eta fitxategi sentikorrak aukeratutako hodei pribatura erreplikatzen ditu.</p></article></div>
     </section>
 
     <section>
       <h2>24/7 Nodorako hardware-aukerak (ez da NAS garestirik behar)</h2>
-      <p>Nire ekoizpen-ingurunean Docker eta Btrfs snapshotak dituen <strong>Synology etxeko NAS</strong> bat erabiltzen dut, baina <code>sync-nas.sh</code> scriptak Linux, Git, rclone, jq eta Python 3 soilik behar ditu. Aukera hauetako edozeinekin erreplika dezakezu:</p>
-      <div class="table-wrap"><table><thead><tr><th>Hardware-aukera</th><th>Kontsumoa / Gutxi gorabeherako kostua</th><th>Indarguneak</th><th>Noiz aukeratu</th></tr></thead><tbody><tr><td>Etxeko NASa (Synology, QNAP, UGREEN, TrueNAS)</td><td>~15–25 W · Kostu ertain-altua</td><td>RAID erredundantea, Btrfs/ZFS snapshot natiboak, Docker integratua eta kudeaketa bisuala.</td><td>Etxean jada NAS bat baduzu edo familiako biltegiratze zentralizatua nahi baduzu (egilearen kasu erreala).</td></tr><tr><td>Kontsumo baxuko Mini-PCa (Intel N100 / NUC + Linux edo Proxmox)</td><td>~6–12 W · ~150–250 €</td><td>Oso ahaltsua Docker, zerbitzu lokal eta ZFS/Btrfs-erako, isila eta handigarria.</td><td>Potentzia/prezio harreman onena etxeko zerbitzari bat hutsetik muntatzen baduzu.</td></tr><tr><td>Raspberry Pi 4 / 5 USB edo NVMe SSDarekin</td><td>~3–6 W · ~80–130 €</td><td>24/7 gutxieneko kontsumoa, nahikoa eta sobera Git + rclone + Koordinatzailerako 15 minuturo.</td><td>Aukerarik merkeena eta trinkoena zaintzarik gabeko kopia jarraitua izateko.</td></tr><tr><td>24/7 zerbitzaririk gabe (PC + Eramangarria soilik)</td><td>0 € gehigarri</td><td>Zero zerbitzari-mantentze: klik bakarreko scriptak ekipoz aldatzean sinkronizatzen du.</td><td>Ezin hobea 3. mailan, PC + Eramangarria + GitHub + Hodeiarekin nahikoa segurtasun baduzu.</td></tr></tbody></table></div>
+      <p>Nire ekoizpen-ingurunean <a class="gloss-term" href="glossari.html#docker" data-gloss="docker">Docker</a> eta <a class="gloss-term" href="glossari.html#snapshots" data-gloss="snapshots">Btrfs snapshotak</a> dituen <strong>Synology <a class="gloss-term" href="glossari.html#node-24-7" data-gloss="node-24-7">etxeko NAS</a></strong> bat erabiltzen dut, baina <code>sync-nas.sh</code> scriptak Linux, Git, rclone, jq eta Python 3 soilik behar ditu. Aukera hauetako edozeinekin erreplika dezakezu:</p>
+      <div class="table-wrap"><table><thead><tr><th>Hardware-aukera</th><th>Kontsumoa / Gutxi gorabeherako kostua</th><th>Indarguneak</th><th>Noiz aukeratu</th></tr></thead><tbody><tr><td>Etxeko NASa (Synology, QNAP, UGREEN, TrueNAS)</td><td>~15–25 W · Kostu ertain-altua</td><td><a class="gloss-term" href="glossari.html#raid" data-gloss="raid">RAID</a> erredundantea, Btrfs/ZFS snapshot natiboak, Docker integratua eta kudeaketa bisuala.</td><td>Etxean jada NAS bat baduzu edo familiako biltegiratze zentralizatua nahi baduzu (egilearen kasu erreala).</td></tr><tr><td>Kontsumo baxuko Mini-PCa (Intel N100 / NUC + Linux edo Proxmox)</td><td>~6–12 W · ~150–250 €</td><td>Oso ahaltsua Docker, zerbitzu lokal eta ZFS/Btrfs-erako, isila eta handigarria.</td><td>Potentzia/prezio harreman onena etxeko zerbitzari bat hutsetik muntatzen baduzu.</td></tr><tr><td><a class="gloss-term" href="glossari.html#sbc" data-gloss="sbc">Raspberry Pi</a> 4 / 5 USB edo NVMe SSDarekin</td><td>~3–6 W · ~80–130 €</td><td>24/7 gutxieneko kontsumoa, nahikoa eta sobera Git + rclone + Koordinatzailerako 15 minuturo.</td><td>Aukerarik merkeena eta trinkoena zaintzarik gabeko kopia jarraitua izateko.</td></tr><tr><td>24/7 zerbitzaririk gabe (PC + Eramangarria soilik)</td><td>0 € gehigarri</td><td>Zero zerbitzari-mantentze: klik bakarreko scriptak ekipoz aldatzean sinkronizatzen du.</td><td>Ezin hobea 3. mailan, PC + Eramangarria + GitHub + Hodeiarekin nahikoa segurtasun baduzu.</td></tr></tbody></table></div>
     </section>
 
     <section>
       <h2>Ekoizpenean ikasitako benetako 4 ikasgai</h2>
-      <details class="accordion"><summary>Inoiz ez karpeta-bezerorik .git gainean</summary><p>Synology Drive, OneDrive edo Google Drive Desktop bezeroek blokeo-gatazkak (.git/index.lock) sortzen dituzte eta node_modules karpetako milaka fitxategi bikoizten dituzte. Windows ordenagailuetan klik bakarreko eskuzko exekuzioak + 24/7 nodoan 15 minuturoko zikloak lanean ari zaren bitartean blokeoak saihesten dituzte.</p></details><details class="accordion"><summary>Azentudun eta zuriunedun benetako izenak gordetzea (projects-map.json)</summary><p>GitHubeko slug-ek ez dute azenturik ez zuriunerik onartzen. JSON fitxategi zentral batek biltegi-URL bakoitza ekipo guztietako benetako karpeta-izenarekin lotzen du, izen-aldaketak automatikoki bateratuz.</p></details><details class="accordion"><summary>Proiektuak ezabatzean «bumerang efektua» saihestea</summary><p>Karpeta lokal bat projects-map.json fitxategitik kendu gabe ezabatzen baduzu, hurrengo sinkronizazioak automatikoki klonatuko du berriro GitHubetik. Lehenik mapatik deskonektatu behar da.</p></details><details class="accordion"><summary>2026ko abisu kritikoa: OAuth Client ID propioa rclone-n</summary><p>rclone-ko Google Drive-ren client_id partekatua 2026an kenduko da. Google Cloud Console-n norberaren OAuth aplikazio bat sortu behar da (doakoa) Ekoizpen moduan, edo bestela Nextcloud/WebDAV/S3 pribatu bat erabili rclone-ren helmuga gisa.</p></details>
+      <details class="accordion"><summary>Inoiz ez karpeta-bezerorik .git gainean</summary><p>Synology Drive, OneDrive edo Google Drive Desktop bezeroek blokeo-gatazkak (.git/index.lock) sortzen dituzte eta node_modules karpetako milaka fitxategi bikoizten dituzte. Windows ordenagailuetan klik bakarreko eskuzko exekuzioak + 24/7 nodoan 15 minuturoko zikloak lanean ari zaren bitartean blokeoak saihesten dituzte.</p></details><details class="accordion"><summary>Azentudun eta zuriunedun benetako izenak gordetzea (projects-map.json)</summary><p>GitHubeko slug-ek ez dute azenturik ez zuriunerik onartzen. <a class="gloss-term" href="glossari.html#json-index" data-gloss="json-index">JSON</a> fitxategi zentral batek biltegi-URL bakoitza ekipo guztietako benetako karpeta-izenarekin lotzen du, izen-aldaketak automatikoki bateratuz.</p></details><details class="accordion"><summary>Proiektuak ezabatzean «bumerang efektua» saihestea</summary><p>Karpeta lokal bat <a class="gloss-term" href="glossari.html#slug-map" data-gloss="slug-map">projects-map.json</a> fitxategitik kendu gabe ezabatzen baduzu, hurrengo sinkronizazioak automatikoki klonatuko du berriro GitHubetik. Lehenik mapatik deskonektatu behar da.</p></details><details class="accordion"><summary>2026ko abisu kritikoa: OAuth Client ID propioa rclone-n</summary><p>rclone-ko Google Drive-ren client_id partekatua 2026an kenduko da. Google Cloud Console-n norberaren <a class="gloss-term" href="glossari.html#oauth-client-id" data-gloss="oauth-client-id">OAuth</a> aplikazio bat sortu behar da (doakoa) Ekoizpen moduan, edo bestela Nextcloud/WebDAV/S3 pribatu bat erabili rclone-ren helmuga gisa.</p></details>
     </section>
     
+<div id="gloss-popover" class="gloss-popover" popover="manual" role="region" aria-label="Glosarioa" hidden></div>
+<script type="application/json" id="gloss-page-data">{"popoverLink": "Ikusi xehetasuna glosarioan →", "popoverClose": "Itxi definizioa", "terms": {"docker": {"term": "Docker eta edukiontzia", "level": "adv", "levelLabel": "🟠 Aurreratua", "short": "Zerbitzu bat edozein Linux zerbitzaritan berdin funtzionatzeko behar duen guztiarekin paketatzen duen software-«kutxa isolatua»."}, "env-secrets": {"term": ".env fitxategia eta API gakoak", "level": "basic", "levelLabel": "🟢 Oinarrizkoa", "short": "Pasahitzak, tokenak eta sarbide-gako pribatuak gordetzeko ezkutuko testu-fitxategiak, iturburu-kodearen barruan idatzita gera ez daitezen."}, "git-repo": {"term": "Git eta biltegia", "level": "basic", "levelLabel": "🟢 Oinarrizkoa", "short": "Kodearen eta testu-fitxategien aldaketa-historia osoa gordetzen duen bertsio-kontrol sistema, ordenagailuen artean sinkronizatzeko eta atzera egiteko."}, "json-index": {"term": "JSON (WORKSPACE_INDEX.json)", "level": "inter", "levelLabel": "🔵 Ertaina", "short": "Gako-balio bikoteetan egituratutako datu-formatu estandarra, edozein script edo tresna informatikok erraz irakurtzen duena."}, "node-24-7": {"term": "24/7 Nodoa eta etxeko NASa", "level": "basic", "levelLabel": "🟢 Oinarrizkoa", "short": "Egun osoan piztuta dagoen etxeko zerbitzari edo biltegiratze-ekipo txikia (NAS), zuk esku hartu gabe kopia automatikoak egiten dituena."}, "oauth-client-id": {"term": "OAuth Client ID propioa", "level": "adv", "levelLabel": "🟠 Aurreratua", "short": "Zure Google Cloud kontuan sortutako doako kredentziala, rclone zure Google Drivera zuzenean konekta dadin gako partekatu baten mende egon gabe."}, "raid": {"term": "RAID (diskoen erredundantzia)", "level": "adv", "levelLabel": "🟠 Aurreratua", "short": "Zerbitzari batean bi disko gogor edo gehiago konbinatzen dituen sistema, disko bat fisikoki hondatzen bada datuak bestean osorik mantentzeko."}, "rclone": {"term": "rclone", "level": "inter", "levelLabel": "🔵 Ertaina", "short": "Komando-lerroko tresna libre eta arina, fitxategiak hautatuta zure hodei pribatura (Google Drive, Nextcloud, WebDAV edo S3) kopiatzen dituena."}, "sbc": {"term": "Mini-PC eta Raspberry Pi", "level": "inter", "levelLabel": "🔵 Ertaina", "short": "Kontsumo elektriko oso txikiko ordenagailu trinkoak, 24/7 etxeko zerbitzari gisa jardun dezaketenak NAS tradizional bat baino askoz kostu txikiagoan."}, "slug-map": {"term": "Slug eta projects-map.json", "level": "inter", "levelLabel": "🔵 Ertaina", "short": "Sluga azenturik eta zuriunerik gabeko izen sinplifikatua da web-helbideetarako; JSON mapak slug bakoitza benetako karpeta-izenera itzultzen du."}, "snapshots": {"term": "Snapshot aldaezinak (Btrfs / ZFS)", "level": "adv", "levelLabel": "🟠 Aurreratua", "short": "Diskoaren irakurketa soileko unean uneko irudiak, denboran atzera egin eta ordu edo egun batzuk lehenagoko fitxategiak segundotan berreskuratzeko."}}}</script>
+
+    <nav class="chapter-pager" aria-label="Kapituluen arteko nabigazioa"><a class="pager-card pager-prev" href="coordinador.html"><span class="pager-dir">← Aurrekoa</span><strong class="pager-title">Koordinatzailea</strong></a><a class="pager-card pager-next" href="diagnostic.html"><span class="pager-dir">Hurrengoa →</span><strong class="pager-title">Autodiagnosia eta Promptak</strong></a></nav>
   </main>
 
   <footer class="app-footer">
@@ -180,7 +238,7 @@
         <a href="credits.html#privacitat">Pribatutasuna</a>
         <a href="sincronitzacio.md">Orri hau Markdown formatuan</a>
         <a href="../LLMS.md">Agenteentzako aurkibidea (LLMS.md)</a>
-        <a href="../VERSION.json">VERSION.json (v1.1.0)</a>
+        <a href="../VERSION.json">VERSION.json (v1.2.0)</a>
       </nav>
     </div>
   </footer>

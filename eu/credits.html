@@ -42,17 +42,71 @@
   <circle cx="32" cy="32" r="3.6" fill="var(--terra)"/>
 </svg>
         <span>AA Lan-eremuaren Arkitektura</span>
-        <span class="brand-ver">v1.1.0</span>
+        <span class="brand-ver">v1.2.0</span>
       </a>
       <div class="header-tools">
-        <nav class="lang-nav" aria-label="Language"><a href="../ca/credits.html" hreflang="ca">CA</a><a href="../es/credits.html" hreflang="es">ES</a><a href="../gl/credits.html" hreflang="gl">GL</a><a href="../eu/credits.html" hreflang="eu" aria-current="page">EU</a><a href="../en/credits.html" hreflang="en">EN</a></nav>
+        <details class="nav-dropdown lang-dropdown" name="top-nav">
+          <summary class="lang-trigger" aria-label="Hizkuntza">
+            <span class="lang-globe" aria-hidden="true">🌐</span>
+            <span>EU</span>
+            <span class="nav-caret" aria-hidden="true">▾</span>
+          </summary>
+          <div class="nav-menu-panel lang-menu-panel" role="group" aria-label="Hizkuntza">
+            <a class="lang-option" href="../ca/credits.html" hreflang="ca"><span class="lang-code">CA</span><span class="lang-name">Català</span></a><a class="lang-option" href="../es/credits.html" hreflang="es"><span class="lang-code">ES</span><span class="lang-name">Castellano</span></a><a class="lang-option" href="../gl/credits.html" hreflang="gl"><span class="lang-code">GL</span><span class="lang-name">Galego</span></a><a class="lang-option" href="../eu/credits.html" hreflang="eu" aria-current="page"><span class="lang-code">EU</span><span class="lang-name">Euskara</span></a><a class="lang-option" href="../en/credits.html" hreflang="en"><span class="lang-code">EN</span><span class="lang-name">English</span></a>
+          </div>
+        </details>
         <button id="theme-toggle" class="theme-btn" type="button" data-label-dark="Iluna" data-label-light="Argia">☾</button>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-controls="mobile-nav-dialog" aria-expanded="false">
+          <span aria-hidden="true">☰</span>
+          <span>Menua</span>
+        </button>
       </div>
     </div>
     <nav class="main-nav" aria-label="Primary">
-      <div class="main-nav-inner"><a href="index.html">Ikuspegi orokorra</a><a href="memoria.html">Memoria mugatua</a><a href="coordinador.html">Koordinatzailea</a><a href="sincronitzacio.html">3-2-1 Babeskopia eta DBEO</a><a href="diagnostic.html">Autodiagnosia eta Promptak</a><a href="maduresa.html">Bilakaera eta heldutasuna</a><a href="novetats.html">Berritasunak</a><a href="credits.html" aria-current="page">Kredituak</a></div>
+      <div class="main-nav-inner">
+      <a class="nav-top-link" href="index.html">Ikuspegi orokorra</a>
+      <details class="nav-dropdown" name="top-nav">
+        <summary>Arkitektura <span class="nav-caret" aria-hidden="true">▾</span></summary>
+        <div class="nav-menu-panel"><a class="nav-drop-item" href="memoria.html"><span class="nav-drop-head"><span class="nav-drop-tag">01</span><strong>Memoria mugatua</strong></span><span class="nav-drop-desc">3 geruza aktibo (350/400/2.000w) eta artxibo hotza</span></a><a class="nav-drop-item" href="coordinador.html"><span class="nav-drop-head"><span class="nav-drop-tag">02</span><strong>Koordinatzailea</strong></span><span class="nav-drop-desc">HTML/MD/JSON panela scan_projects.py bidez</span></a><a class="nav-drop-item" href="sincronitzacio.html"><span class="nav-drop-head"><span class="nav-drop-tag">03</span><strong>3-2-1 Babeskopia eta DBEO</strong></span><span class="nav-drop-desc">Git + rclone kanal bikoitza eta 24/7 nodoa</span></a></div>
+      </details>
+      <details class="nav-dropdown" name="top-nav">
+        <summary>Tresnak eta Demoa <span class="nav-caret" aria-hidden="true">▾</span></summary>
+        <div class="nav-menu-panel"><a class="nav-drop-item" href="diagnostic.html"><span class="nav-drop-head"><span class="nav-drop-tag">TEST</span><strong>Autodiagnosia eta Promptak</strong></span><span class="nav-drop-desc">7 galderako testa eta kopiatzeko promptak</span></a><a class="nav-drop-item" href="demo.html"><span class="nav-drop-head"><span class="nav-drop-tag">DEMO</span><strong>Koordinatzailearen Demoa</strong></span><span class="nav-drop-desc">Zuzeneko panel interaktiboa 10 proiekturekin</span></a><a class="nav-drop-item" href="../kit/arquitectura-workspace-ia-kit.zip"><span class="nav-drop-head"><span class="nav-drop-tag">KIT</span><strong>Deskargatu Kita (.zip)</strong></span><span class="nav-drop-desc">Ezartzeko prest dauden txantiloiak eta scriptak</span></a></div>
+      </details>
+      <a class="nav-top-link" href="glossari.html">Glosarioa</a>
+      <details class="nav-dropdown nav-dropdown-end" name="top-nav" data-active="true">
+        <summary>Proiektua <span class="nav-caret" aria-hidden="true">▾</span></summary>
+        <div class="nav-menu-panel"><a class="nav-drop-item" href="maduresa.html"><span class="nav-drop-head"><strong>Bilakaera eta heldutasuna</strong></span><span class="nav-drop-desc">Benetako faseak eta osagaikako egoera-matrizea</span></a><a class="nav-drop-item" href="novetats.html"><span class="nav-drop-head"><strong>Berritasunak</strong></span><span class="nav-drop-desc">SemVer historikoa eta VERSION.json</span></a><a class="nav-drop-item" href="credits.html" aria-current="page"><span class="nav-drop-head"><strong>Kredituak</strong></span><span class="nav-drop-desc">Egiletza, MIAE 2.1 adierazpena eta pribatutasuna</span></a></div>
+      </details></div>
     </nav>
   </header>
+  
+  <dialog id="mobile-nav-dialog" class="mobile-nav-dialog" closedby="any" aria-label="Menua">
+    <div class="mobile-nav-head">
+      <span class="mobile-nav-brand">AA Lan-eremuaren Arkitektura</span>
+      <form method="dialog">
+        <button type="submit" class="gloss-pop-close" aria-label="Itxi menua">×</button>
+      </form>
+    </div>
+    <nav class="mobile-nav-body" aria-label="Menua">
+      <div class="mobile-nav-direct">
+        <a class="nav-drop-item" href="index.html"><strong>Ikuspegi orokorra</strong></a>
+        <a class="nav-drop-item" href="glossari.html"><strong>Glosarioa</strong></a>
+      </div>
+      <div class="mobile-nav-group">
+        <span class="mobile-nav-group-title">Arkitektura</span>
+        <a class="nav-drop-item" href="memoria.html"><span class="nav-drop-head"><span class="nav-drop-tag">01</span><strong>Memoria mugatua</strong></span><span class="nav-drop-desc">3 geruza aktibo (350/400/2.000w) eta artxibo hotza</span></a><a class="nav-drop-item" href="coordinador.html"><span class="nav-drop-head"><span class="nav-drop-tag">02</span><strong>Koordinatzailea</strong></span><span class="nav-drop-desc">HTML/MD/JSON panela scan_projects.py bidez</span></a><a class="nav-drop-item" href="sincronitzacio.html"><span class="nav-drop-head"><span class="nav-drop-tag">03</span><strong>3-2-1 Babeskopia eta DBEO</strong></span><span class="nav-drop-desc">Git + rclone kanal bikoitza eta 24/7 nodoa</span></a>
+      </div>
+      <div class="mobile-nav-group">
+        <span class="mobile-nav-group-title">Tresnak eta Demoa</span>
+        <a class="nav-drop-item" href="diagnostic.html"><span class="nav-drop-head"><span class="nav-drop-tag">TEST</span><strong>Autodiagnosia eta Promptak</strong></span><span class="nav-drop-desc">7 galderako testa eta kopiatzeko promptak</span></a><a class="nav-drop-item" href="demo.html"><span class="nav-drop-head"><span class="nav-drop-tag">DEMO</span><strong>Koordinatzailearen Demoa</strong></span><span class="nav-drop-desc">Zuzeneko panel interaktiboa 10 proiekturekin</span></a><a class="nav-drop-item" href="../kit/arquitectura-workspace-ia-kit.zip"><span class="nav-drop-head"><span class="nav-drop-tag">KIT</span><strong>Deskargatu Kita (.zip)</strong></span><span class="nav-drop-desc">Ezartzeko prest dauden txantiloiak eta scriptak</span></a>
+      </div>
+      <div class="mobile-nav-group">
+        <span class="mobile-nav-group-title">Proiektua</span>
+        <a class="nav-drop-item" href="maduresa.html"><span class="nav-drop-head"><strong>Bilakaera eta heldutasuna</strong></span><span class="nav-drop-desc">Benetako faseak eta osagaikako egoera-matrizea</span></a><a class="nav-drop-item" href="novetats.html"><span class="nav-drop-head"><strong>Berritasunak</strong></span><span class="nav-drop-desc">SemVer historikoa eta VERSION.json</span></a><a class="nav-drop-item" href="credits.html" aria-current="page"><span class="nav-drop-head"><strong>Kredituak</strong></span><span class="nav-drop-desc">Egiletza, MIAE 2.1 adierazpena eta pribatutasuna</span></a>
+      </div>
+    </nav>
+  </dialog>
 
   <main id="main-content" class="page-main">
     
@@ -69,9 +123,9 @@
 
     <section id="ia">
       <h2>Osagaikako AA erabilera-adierazpena (MIAE 2.1 Esparrua)</h2>
-      <p>Juan José de Haroren <strong>AA sortzailea integratzeko esparruari (MIAE 2.1)</strong> jarraituz, etiketa edo tarte generiko baten ordez osagai bakoitzaren maila zehatza deklaratzen dugu:</p>
-      <div class="table-wrap"><table><thead><tr><th>MIAE 2.1 maila</th><th>Osagaia</th><th>Benetako banaketa pertsona – AA</th></tr></thead><tbody><tr><td><span class="status-pill miae-4">4. maila · Kosorkuntza</span></td><td><strong>Arkitektura, memoria mugatua eta DBEO segurtasuna</strong></td><td>Egileak +50 proiektu operatzean pilatutako benetako esperientziatik sortutako diseinua, agentearekin egindako norabide biko elkarrizketa iteratiboan kontrastatua eta findua. Egileak hartzen ditu arkitektura-, muga- eta pribatutasun-erabaki guztiak.</td></tr><tr><td><span class="status-pill miae-4">4. maila · Kosorkuntza</span></td><td><strong>Sortzaile estatikoa, SVG diagramak, demoa eta autodiagnosi-testa</strong></td><td>Lankidetza iteratiboan landuak, egileak zuzendutako eta baliozkotutako eduki-, egitura-, irisgarritasun-, iturri-ostatu lokal- eta pribatutasun-auditoriaren berrikuspenarekin.</td></tr><tr><td><span class="status-pill miae-5">5. maila · Pertsonak ikuskatzen du</span></td><td><strong>Itzulpen eleaniztunak (ES, GL, EU, EN)</strong></td><td>Katalanezko jatorrizkotik abiatuta AAk sortutako itzulpenak, egitura-baliozkotze automatikoarekin eta egilearen ikuskaritza orokorrarekin, hizkuntza-berrikuspen profesionalik gabe.</td></tr></tbody></table></div>
-      <p><strong>Erabilitako tresnak eta ereduak:</strong> Antigravity (AGY CLI) Gemini eta Claude Opus familietako ereduekin, 2026ko abendua.</p>
+      <p>Juan José de Haroren <strong>AA sortzailea integratzeko esparruari (<a class="gloss-term" href="glossari.html#miae" data-gloss="miae">MIAE 2.1</a>)</strong> jarraituz, etiketa edo tarte generiko baten ordez osagai bakoitzaren maila zehatza deklaratzen dugu:</p>
+      <div class="table-wrap"><table><thead><tr><th>MIAE 2.1 maila</th><th>Osagaia</th><th>Benetako banaketa pertsona – AA</th></tr></thead><tbody><tr><td><span class="status-pill miae-4">4. maila · Kosorkuntza</span></td><td><strong>Arkitektura, <a class="gloss-term" href="glossari.html#bounded-memory" data-gloss="bounded-memory">memoria mugatua</a> eta <a class="gloss-term" href="glossari.html#rgpd-firewall" data-gloss="rgpd-firewall">DBEO</a> segurtasuna</strong></td><td>Egileak +50 proiektu operatzean pilatutako benetako esperientziatik sortutako diseinua, agentearekin egindako norabide biko elkarrizketa iteratiboan kontrastatua eta findua. Egileak hartzen ditu arkitektura-, muga- eta pribatutasun-erabaki guztiak.</td></tr><tr><td><span class="status-pill miae-4">4. maila · Kosorkuntza</span></td><td><strong>Sortzaile estatikoa, SVG diagramak, demoa eta autodiagnosi-testa</strong></td><td>Lankidetza iteratiboan landuak, egileak zuzendutako eta baliozkotutako eduki-, egitura-, irisgarritasun-, iturri-ostatu lokal- eta pribatutasun-auditoriaren berrikuspenarekin.</td></tr><tr><td><span class="status-pill miae-5">5. maila · Pertsonak ikuskatzen du</span></td><td><strong>Itzulpen eleaniztunak (ES, GL, EU, EN)</strong></td><td>Katalanezko jatorrizkotik abiatuta AAk sortutako itzulpenak, egitura-baliozkotze automatikoarekin eta egilearen ikuskaritza orokorrarekin, hizkuntza-berrikuspen profesionalik gabe.</td></tr></tbody></table></div>
+      <p><strong>Erabilitako tresnak eta ereduak:</strong> Antigravity (<a class="gloss-term" href="glossari.html#cli-agent" data-gloss="cli-agent">AGY CLI</a>) Gemini eta Claude Opus familietako ereduekin, 2026ko abendua.</p>
       <div class="callout amber"><p><strong>Hizkuntzei buruzko oharra:</strong> <strong>Katalanezko</strong> bertsioa da egileak zuzenean berrikusitako iturri kanonikoa. Gaztelaniazko, galizierazko, euskarazko eta ingelesezko bertsioak AAk lagundutako itzulpenak dira (MIAE 5. maila), zuzenketa profesionalik gabeak; GitHub bidezko edozein hobekuntza ongi etorria da.</p></div>
       <div class="cta-row">
         <a class="btn btn-secondary" href="https://jjdeharo.github.io/miae/eu/" target="_blank" rel="noopener noreferrer">Kontsultatu MIAE 2.1 esparru ofiziala →</a>
@@ -96,13 +150,13 @@
     <span class="prompt-title">Nola aipatu lan hau</span>
     <button type="button" class="copy-btn" data-copy-target="pr-cite" data-copied="Kopiatuta!">Kopiatu</button>
   </div>
-  <pre class="prompt-body" id="pr-cite" tabindex="0">Cordones, D. (2026). AA Lan-eremuaren Arkitektura: memoria mugatua, koordinatzaile determinista eta 3-2-1 DBEO babeskopia mahaigaineko agenteentzat (1.1.0 bertsioa). https://elcordones.github.io/arquitectura-workspace-ia/eu/</pre>
+  <pre class="prompt-body" id="pr-cite" tabindex="0">Cordones, D. (2026). AA Lan-eremuaren Arkitektura: memoria mugatua, koordinatzaile determinista eta 3-2-1 DBEO babeskopia mahaigaineko agenteentzat (1.2.0 bertsioa). https://elcordones.github.io/arquitectura-workspace-ia/eu/</pre>
 </div>
     </section>
 
     <section id="llicencies">
       <h2>Lizentzia irekiak eta tipografiak</h2>
-      <p>Sortzailearen iturburu-kodea eta kitaren scriptak <strong>GNU AGPL v3</strong> lizentzia librearekin argitaratzen dira. Testuak, txantiloiak eta SVG diagramak <strong>Creative Commons Aitortu-PartekatuBerdin 4.0 Nazioartekoa (CC BY-SA 4.0)</strong> lizentziapean argitaratzen dira.</p><p><strong>Plus Jakarta Sans</strong> eta <strong>JetBrains Mono</strong> tipografiek <strong>SIL Open Font License 1.1</strong> lizentzia dute eta biltegi honetan bertan lokalean ostatatuta daude.</p>
+      <p>Sortzailearen iturburu-kodea eta kitaren scriptak <strong>GNU AGPL v3</strong> lizentzia librearekin argitaratzen dira. Testuak, txantiloiak eta SVG diagramak <strong>Creative Commons Aitortu-PartekatuBerdin 4.0 Nazioartekoa (CC BY-SA 4.0)</strong> lizentziapean argitaratzen dira.</p><p><strong>Plus Jakarta Sans</strong> eta <strong>JetBrains Mono</strong> tipografiek <strong>SIL Open Font License 1.1</strong> lizentzia dute eta <a class="gloss-term" href="glossari.html#git-repo" data-gloss="git-repo">biltegi</a> honetan bertan lokalean ostatatuta daude.</p>
     </section>
 
     <section id="privacitat">
@@ -110,6 +164,10 @@
       <p>GitHub Pages-en ostatatutako webgune estatiko bat da, cookierik gabea, analitikarik gabea, jarraitzailerik gabea eta <strong>hirugarrenen zerbitzarietara eskaerarik egiten ez duena</strong>: bai WOFF2 tipografiak bai CC BY-SA bereizgarria lokalean ostatatuta daude, zure IP helbidea Google Fonts-i edo kanpoko CDN bati ez agertzeko.</p><p>Nabigatzaileko biltegiratze lokal bakarra gai argi/ilunaren hobespen bisuala da (<code>localStorage: aw_theme</code>). Bai 7 galderako autodiagnosi-galdetegia bai Koordinatzailearen demo interaktiboa % 100 zure nabigatzailean exekutatzen dira, eta ez dute inoiz erantzunik bidaltzen gailutik kanpo.</p>
     </section>
     
+<div id="gloss-popover" class="gloss-popover" popover="manual" role="region" aria-label="Glosarioa" hidden></div>
+<script type="application/json" id="gloss-page-data">{"popoverLink": "Ikusi xehetasuna glosarioan →", "popoverClose": "Itxi definizioa", "terms": {"bounded-memory": {"term": "Memoria mugatua (hitz-sabaia)", "level": "basic", "levelLabel": "🟢 Oinarrizkoa", "short": "Agenteak saioa hastean irakurtzen dituen fitxategiei gehieneko tamaina-muga jartzea, azkarra eta zehatza izaten jarrai dezan."}, "cli-agent": {"term": "Mahaigaineko / CLI agentea", "level": "basic", "levelLabel": "🟢 Oinarrizkoa", "short": "Zure ordenagailuko karpeten barruan zuzenean lan egiten duen IA laguntzailea (terminaletik edo editore batetik), ez web-txat batean bakarrik."}, "git-repo": {"term": "Git eta biltegia", "level": "basic", "levelLabel": "🟢 Oinarrizkoa", "short": "Kodearen eta testu-fitxategien aldaketa-historia osoa gordetzen duen bertsio-kontrol sistema, ordenagailuen artean sinkronizatzeko eta atzera egiteko."}, "miae": {"term": "MIAE 2.1 Esparrua", "level": "basic", "levelLabel": "🟢 Oinarrizkoa", "short": "Juan José de Harok sortutako hezkuntza-estandarra, lan batean IAk izandako parte-hartze maila gardentasunez deklaratzeko."}, "rgpd-firewall": {"term": "RGPD eta datu-suhesia", "level": "basic", "levelLabel": "🟢 Oinarrizkoa", "short": "Europako Datuak Babesteko Erregelamendu Orokorra eta ikasleen edo pertsonen datuak baimendutako inguruneetatik ateratzea eragozten duten hesi teknikoak."}}}</script>
+
+    <nav class="chapter-pager" aria-label="Kapituluen arteko nabigazioa"><a class="pager-card pager-prev" href="novetats.html"><span class="pager-dir">← Aurrekoa</span><strong class="pager-title">Berritasunak</strong></a><span class="pager-spacer" aria-hidden="true"></span></nav>
   </main>
 
   <footer class="app-footer">
@@ -126,7 +184,7 @@
         <a href="credits.html#privacitat">Pribatutasuna</a>
         <a href="credits.md">Orri hau Markdown formatuan</a>
         <a href="../LLMS.md">Agenteentzako aurkibidea (LLMS.md)</a>
-        <a href="../VERSION.json">VERSION.json (v1.1.0)</a>
+        <a href="../VERSION.json">VERSION.json (v1.2.0)</a>
       </nav>
     </div>
   </footer>

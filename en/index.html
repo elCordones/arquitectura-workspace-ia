@@ -42,24 +42,78 @@
   <circle cx="32" cy="32" r="3.6" fill="var(--terra)"/>
 </svg>
         <span>AI Workspace Architecture</span>
-        <span class="brand-ver">v1.1.0</span>
+        <span class="brand-ver">v1.2.0</span>
       </a>
       <div class="header-tools">
-        <nav class="lang-nav" aria-label="Language"><a href="../ca/index.html" hreflang="ca">CA</a><a href="../es/index.html" hreflang="es">ES</a><a href="../gl/index.html" hreflang="gl">GL</a><a href="../eu/index.html" hreflang="eu">EU</a><a href="../en/index.html" hreflang="en" aria-current="page">EN</a></nav>
+        <details class="nav-dropdown lang-dropdown" name="top-nav">
+          <summary class="lang-trigger" aria-label="Language">
+            <span class="lang-globe" aria-hidden="true">🌐</span>
+            <span>EN</span>
+            <span class="nav-caret" aria-hidden="true">▾</span>
+          </summary>
+          <div class="nav-menu-panel lang-menu-panel" role="group" aria-label="Language">
+            <a class="lang-option" href="../ca/index.html" hreflang="ca"><span class="lang-code">CA</span><span class="lang-name">Català</span></a><a class="lang-option" href="../es/index.html" hreflang="es"><span class="lang-code">ES</span><span class="lang-name">Castellano</span></a><a class="lang-option" href="../gl/index.html" hreflang="gl"><span class="lang-code">GL</span><span class="lang-name">Galego</span></a><a class="lang-option" href="../eu/index.html" hreflang="eu"><span class="lang-code">EU</span><span class="lang-name">Euskara</span></a><a class="lang-option" href="../en/index.html" hreflang="en" aria-current="page"><span class="lang-code">EN</span><span class="lang-name">English</span></a>
+          </div>
+        </details>
         <button id="theme-toggle" class="theme-btn" type="button" data-label-dark="Dark" data-label-light="Light">☾</button>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-controls="mobile-nav-dialog" aria-expanded="false">
+          <span aria-hidden="true">☰</span>
+          <span>Menu</span>
+        </button>
       </div>
     </div>
     <nav class="main-nav" aria-label="Primary">
-      <div class="main-nav-inner"><a href="index.html" aria-current="page">Overview</a><a href="memoria.html">Bounded Memory</a><a href="coordinador.html">Coordinator</a><a href="sincronitzacio.html">3-2-1 Backup &amp; GDPR</a><a href="diagnostic.html">Self-Assessment &amp; Prompts</a><a href="maduresa.html">Evolution &amp; Maturity</a><a href="novetats.html">What&#x27;s New</a><a href="credits.html">Credits</a></div>
+      <div class="main-nav-inner">
+      <a class="nav-top-link" href="index.html" aria-current="page">Overview</a>
+      <details class="nav-dropdown" name="top-nav">
+        <summary>Architecture <span class="nav-caret" aria-hidden="true">▾</span></summary>
+        <div class="nav-menu-panel"><a class="nav-drop-item" href="memoria.html"><span class="nav-drop-head"><span class="nav-drop-tag">01</span><strong>Bounded Memory</strong></span><span class="nav-drop-desc">3 active layers (350/400/2,000w) &amp; cold archive</span></a><a class="nav-drop-item" href="coordinador.html"><span class="nav-drop-head"><span class="nav-drop-tag">02</span><strong>Coordinator</strong></span><span class="nav-drop-desc">HTML/MD/JSON dashboard via scan_projects.py</span></a><a class="nav-drop-item" href="sincronitzacio.html"><span class="nav-drop-head"><span class="nav-drop-tag">03</span><strong>3-2-1 Backup &amp; GDPR</strong></span><span class="nav-drop-desc">Git + rclone dual channel &amp; 24/7 node</span></a></div>
+      </details>
+      <details class="nav-dropdown" name="top-nav">
+        <summary>Tools &amp; Demo <span class="nav-caret" aria-hidden="true">▾</span></summary>
+        <div class="nav-menu-panel"><a class="nav-drop-item" href="diagnostic.html"><span class="nav-drop-head"><span class="nav-drop-tag">TEST</span><strong>Self-Assessment &amp; Prompts</strong></span><span class="nav-drop-desc">7-question quiz &amp; copyable agent prompts</span></a><a class="nav-drop-item" href="demo.html"><span class="nav-drop-head"><span class="nav-drop-tag">DEMO</span><strong>Coordinator Demo</strong></span><span class="nav-drop-desc">Live interactive dashboard with 10 projects</span></a><a class="nav-drop-item" href="../kit/arquitectura-workspace-ia-kit.zip"><span class="nav-drop-head"><span class="nav-drop-tag">KIT</span><strong>Download Kit (.zip)</strong></span><span class="nav-drop-desc">Ready-to-deploy templates &amp; scripts</span></a></div>
+      </details>
+      <a class="nav-top-link" href="glossari.html">Glossary</a>
+      <details class="nav-dropdown nav-dropdown-end" name="top-nav">
+        <summary>Project <span class="nav-caret" aria-hidden="true">▾</span></summary>
+        <div class="nav-menu-panel"><a class="nav-drop-item" href="maduresa.html"><span class="nav-drop-head"><strong>Evolution &amp; Maturity</strong></span><span class="nav-drop-desc">Real evolution phases &amp; component maturity</span></a><a class="nav-drop-item" href="novetats.html"><span class="nav-drop-head"><strong>What&#x27;s New</strong></span><span class="nav-drop-desc">SemVer changelog &amp; VERSION.json</span></a><a class="nav-drop-item" href="credits.html"><span class="nav-drop-head"><strong>Credits</strong></span><span class="nav-drop-desc">Authorship, MIAE 2.1 disclosure &amp; privacy</span></a></div>
+      </details></div>
     </nav>
   </header>
+  
+  <dialog id="mobile-nav-dialog" class="mobile-nav-dialog" closedby="any" aria-label="Menu">
+    <div class="mobile-nav-head">
+      <span class="mobile-nav-brand">AI Workspace Architecture</span>
+      <form method="dialog">
+        <button type="submit" class="gloss-pop-close" aria-label="Close menu">×</button>
+      </form>
+    </div>
+    <nav class="mobile-nav-body" aria-label="Menu">
+      <div class="mobile-nav-direct">
+        <a class="nav-drop-item" href="index.html" aria-current="page"><strong>Overview</strong></a>
+        <a class="nav-drop-item" href="glossari.html"><strong>Glossary</strong></a>
+      </div>
+      <div class="mobile-nav-group">
+        <span class="mobile-nav-group-title">Architecture</span>
+        <a class="nav-drop-item" href="memoria.html"><span class="nav-drop-head"><span class="nav-drop-tag">01</span><strong>Bounded Memory</strong></span><span class="nav-drop-desc">3 active layers (350/400/2,000w) &amp; cold archive</span></a><a class="nav-drop-item" href="coordinador.html"><span class="nav-drop-head"><span class="nav-drop-tag">02</span><strong>Coordinator</strong></span><span class="nav-drop-desc">HTML/MD/JSON dashboard via scan_projects.py</span></a><a class="nav-drop-item" href="sincronitzacio.html"><span class="nav-drop-head"><span class="nav-drop-tag">03</span><strong>3-2-1 Backup &amp; GDPR</strong></span><span class="nav-drop-desc">Git + rclone dual channel &amp; 24/7 node</span></a>
+      </div>
+      <div class="mobile-nav-group">
+        <span class="mobile-nav-group-title">Tools &amp; Demo</span>
+        <a class="nav-drop-item" href="diagnostic.html"><span class="nav-drop-head"><span class="nav-drop-tag">TEST</span><strong>Self-Assessment &amp; Prompts</strong></span><span class="nav-drop-desc">7-question quiz &amp; copyable agent prompts</span></a><a class="nav-drop-item" href="demo.html"><span class="nav-drop-head"><span class="nav-drop-tag">DEMO</span><strong>Coordinator Demo</strong></span><span class="nav-drop-desc">Live interactive dashboard with 10 projects</span></a><a class="nav-drop-item" href="../kit/arquitectura-workspace-ia-kit.zip"><span class="nav-drop-head"><span class="nav-drop-tag">KIT</span><strong>Download Kit (.zip)</strong></span><span class="nav-drop-desc">Ready-to-deploy templates &amp; scripts</span></a>
+      </div>
+      <div class="mobile-nav-group">
+        <span class="mobile-nav-group-title">Project</span>
+        <a class="nav-drop-item" href="maduresa.html"><span class="nav-drop-head"><strong>Evolution &amp; Maturity</strong></span><span class="nav-drop-desc">Real evolution phases &amp; component maturity</span></a><a class="nav-drop-item" href="novetats.html"><span class="nav-drop-head"><strong>What&#x27;s New</strong></span><span class="nav-drop-desc">SemVer changelog &amp; VERSION.json</span></a><a class="nav-drop-item" href="credits.html"><span class="nav-drop-head"><strong>Credits</strong></span><span class="nav-drop-desc">Authorship, MIAE 2.1 disclosure &amp; privacy</span></a>
+      </div>
+    </nav>
+  </dialog>
 
   <main id="main-content" class="page-main">
     
     <section class="hero">
-      <span class="eyebrow">WORKSPACE ENGINEERING · v1.1.0</span>
+      <span class="eyebrow">WORKSPACE ENGINEERING · v1.2.0</span>
       <h1>Workspace Architecture for AI Agents</h1>
-      <p class="lead">How to move from isolated chats to governing 50+ projects across desktop, laptop, and a 24/7 home node: word-capped shared memory, a zero-dependency coordinator dashboard, and a GDPR-shielded 3-2-1 backup setup.</p>
+      <p class="lead">How to move from isolated chats to governing 50+ projects across desktop, laptop, and a <a class="gloss-term" href="glossari.html#node-24-7" data-gloss="node-24-7">24/7 home node</a>: word-capped shared memory, a zero-dependency coordinator dashboard, and a GDPR-shielded <a class="gloss-term" href="glossari.html#rule-321" data-gloss="rule-321">3-2-1</a> backup setup.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="diagnostic.html">Take the fit test (7 questions)</a>
         <a class="btn btn-secondary" href="demo.html">Try Coordinator Demo</a>
@@ -176,16 +230,16 @@
 
     <section>
       <h2>Why this architecture—and how it complements &quot;Expanded Memory&quot;</h2>
-      <p>Juan José de Haro's <strong>Expanded Memory</strong> ecosystem solved a fundamental problem: preventing agent amnesia on a computer by sharing profile, notes, and wiki across tools like Antigravity, Claude Code, or Codex.</p><p>When volume grows to dozens of real-world projects—in my case, <strong>+50 active projects</strong> spanning educational web apps, classroom games, home automation, and personal utilities built with <strong>Antigravity (AGY CLI)</strong>—three new challenges emerge: status files ballooning to thousands of words, loss of global visibility across hundreds of pending tasks, and the critical risk of syncing machines without ever exposing school data (GDPR) or private keys on GitHub.</p><p>This guide documents a modular, production-tested architecture, refined with the Telegram teaching communities <a href="https://t.me/ChatGPTedu" target="_blank" rel="noopener noreferrer">ChatGPT-IA-edu</a> and <a href="https://t.me/vceduca" target="_blank" rel="noopener noreferrer">Vibe Coding Educativo</a>, and <strong>tool-agnostic</strong>: you can apply it with <strong>AGY CLI, Claude Code, Codex, or Gemini CLI</strong> and adopt only the level you actually need.</p>
+      <p>Juan José de Haro's <strong>Expanded Memory</strong> ecosystem solved a fundamental problem: preventing agent amnesia on a computer by sharing profile, notes, and wiki across tools like Antigravity, Claude Code, or Codex.</p><p>When volume grows to dozens of real-world projects—in my case, <strong>+50 active projects</strong> spanning educational web apps, classroom games, home automation, and personal utilities built with <strong>Antigravity (<a class="gloss-term" href="glossari.html#cli-agent" data-gloss="cli-agent">AGY CLI</a>)</strong>—three new challenges emerge: status files ballooning to thousands of words, loss of global visibility across hundreds of pending tasks, and the critical risk of syncing machines without ever exposing school data (<a class="gloss-term" href="glossari.html#rgpd-firewall" data-gloss="rgpd-firewall">GDPR</a>) or private keys on GitHub.</p><p>This guide documents a modular, production-tested architecture, refined with the Telegram teaching communities <a href="https://t.me/ChatGPTedu" target="_blank" rel="noopener noreferrer">ChatGPT-IA-edu</a> and <a href="https://t.me/vceduca" target="_blank" rel="noopener noreferrer">Vibe Coding Educativo</a>, and <strong><a class="gloss-term" href="glossari.html#tool-agnostic" data-gloss="tool-agnostic">tool-agnostic</a></strong>: you can apply it with <strong>AGY CLI, Claude Code, Codex, or Gemini CLI</strong> and adopt only the level you actually need.</p>
       <div class="callout green">
         <strong>Not from a technical background? Start with Level 1 (no scripts or server)</strong>
-        <p>You don't need to set up a NAS, install <code>rclone</code>, or touch scripts to benefit from this. If you only want your agent to stop losing the thread of a course or a handful of classroom apps, start with <strong>Level 1</strong> (just 3 Markdown text files). You can check which level suits you in 1 minute with the <a href="diagnostic.html">7-question self-assessment quiz</a>.</p>
+        <p>You don't need to set up a NAS, install <a class="gloss-term" href="glossari.html#rclone" data-gloss="rclone"><code>rclone</code></a>, or touch scripts to benefit from this. If you only want your agent to stop losing the thread of a course or a handful of classroom apps, start with <strong>Level 1</strong> (just 3 <a class="gloss-term" href="glossari.html#markdown" data-gloss="markdown">Markdown</a> text files). You can check which level suits you in 1 minute with the <a href="diagnostic.html">7-question self-assessment quiz</a>.</p>
       </div>
     </section>
 
     <section>
       <h2>Get started with your agent in 1 click</h2>
-      <p>Copy any of these prompts into your desktop agent. The first one changes nothing: it only audits your setup and assesses whether it fits your needs.</p>
+      <p>Copy any of these <a class="gloss-term" href="glossari.html#prompt" data-gloss="prompt">prompts</a> into your desktop agent. The first one changes nothing: it only audits your setup and assesses whether it fits your needs.</p>
       <div class="tabs-bar" role="tablist"><button type="button" class="tab-trigger" role="tab" id="btn-tab-audit" aria-controls="panel-tab-audit" aria-selected="true">1. Audit my system</button><button type="button" class="tab-trigger" role="tab" id="btn-tab-install" aria-controls="panel-tab-install" aria-selected="false">2. Deploy the Kit</button><button type="button" class="tab-trigger" role="tab" id="btn-tab-update" aria-controls="panel-tab-update" aria-selected="false">3. Check version</button></div>
       <div class="tab-panel" role="tabpanel" id="panel-tab-audit" aria-labelledby="btn-tab-audit"><div class="prompt-box">
   <div class="prompt-head">
@@ -199,7 +253,7 @@ Audit my current workspace IN READ-ONLY MODE (do not create or modify any files)
 3) Honestly assess which of the 4 modular levels makes sense for me (Level 1, 2, 3, or 4) and which parts I do NOT need.</pre>
 </div></div><div class="tab-panel" role="tabpanel" id="panel-tab-install" aria-labelledby="btn-tab-install" hidden><div class="prompt-box">
   <div class="prompt-head">
-    <span class="prompt-title">Guided modular deployment prompt (v1.1.0)</span>
+    <span class="prompt-title">Guided modular deployment prompt (v1.2.0)</span>
     <button type="button" class="copy-btn" data-copy-target="pr-tab-install" data-copied="Copied!">Copy</button>
   </div>
   <pre class="prompt-body" id="pr-tab-install" tabindex="0">I want to deploy the AI Workspace Architecture tailored to my setup.
@@ -217,18 +271,24 @@ If a newer version exists, read novetats.md and ACTUALITZACIO_IA.md, summarize t
 
     <section>
       <h2>Explore every part of the architecture</h2>
-      <div class="grid-2"><article class="card"><span class="card-tag ">01 · MEMORY</span><h3><a href="memoria.html">Bounded memory &amp; shared notes</a></h3><p>The 350 / 400 / 2,000-word rule, lossless rotation to HISTORIC_SESSIONS.md, and why having 50 projects does not multiply context usage.</p></article><article class="card"><span class="card-tag ">02 · GOVERNANCE</span><h3><a href="coordinador.html">Workspace Coordinator (+ Demo)</a></h3><p>A single zero-dependency Python script generates JSON, Markdown, and an HTML Dashboard with Git status, audits, and a 1-click CLI prompt.</p></article><article class="card"><span class="card-tag terra">03 · SECURITY</span><h3><a href="sincronitzacio.html">3-2-1 sync &amp; GDPR shielding</a></h3><p>Private GitHub + rclone dual channel, .gitignore_global, 24/7 node options (Synology/QNAP NAS, Mini-PC, Raspberry Pi), and Btrfs/ZFS snapshots.</p></article><article class="card"><span class="card-tag green">04 · DECISION</span><h3><a href="diagnostic.html">Interactive self-assessment &amp; Prompts</a></h3><p>7-question quiz to decide between partial or full adoption + tailored prompt generator for any desktop agent.</p></article></div>
+      <div class="grid-2"><article class="card"><span class="card-tag ">01 · MEMORY</span><h3><a href="memoria.html">Bounded memory &amp; shared notes</a></h3><p>The 350 / 400 / 2,000-word rule, <a class="gloss-term" href="glossari.html#lossless-rotation" data-gloss="lossless-rotation">lossless rotation</a> to <a class="gloss-term" href="glossari.html#cold-archive" data-gloss="cold-archive">HISTORIC_SESSIONS.md</a>, and why having 50 projects does not multiply <a class="gloss-term" href="glossari.html#context-window" data-gloss="context-window">context usage</a>.</p></article><article class="card"><span class="card-tag ">02 · GOVERNANCE</span><h3><a href="coordinador.html">Workspace Coordinator (+ Demo)</a></h3><p>A single zero-dependency Python script generates <a class="gloss-term" href="glossari.html#json-index" data-gloss="json-index">JSON</a>, Markdown, and an HTML Dashboard with <a class="gloss-term" href="glossari.html#git-repo" data-gloss="git-repo">Git</a> status, audits, and a 1-click CLI prompt.</p></article><article class="card"><span class="card-tag terra">03 · SECURITY</span><h3><a href="sincronitzacio.html">3-2-1 sync &amp; GDPR shielding</a></h3><p>Private GitHub + rclone dual channel, <a class="gloss-term" href="glossari.html#gitignore-global" data-gloss="gitignore-global">.gitignore_global</a>, 24/7 node options (Synology/QNAP NAS, Mini-PC, <a class="gloss-term" href="glossari.html#sbc" data-gloss="sbc">Raspberry Pi</a>), and <a class="gloss-term" href="glossari.html#snapshots" data-gloss="snapshots">Btrfs/ZFS snapshots</a>.</p></article><article class="card"><span class="card-tag green">04 · DECISION</span><h3><a href="diagnostic.html">Interactive self-assessment &amp; Prompts</a></h3><p>7-question quiz to decide between partial or full adoption + tailored prompt generator for any desktop agent.</p></article></div>
     </section>
 
     <section id="glossari">
-      <h2>Quick glossary for teachers and non-technical users</h2>
-      <p>Plain-language definitions of the technical terms used throughout this guide:</p>
-      <details class="accordion">
-        <summary>Expand the basic glossary (8 key concepts)</summary>
-        <dl class="glossary"><div class="gloss-item"><dt>Desktop / CLI agent</dt><dd>An AI assistant (such as AGY CLI, Claude Code, Codex, or Gemini CLI) that works directly inside the folders on your computer, not just in a web chat.</dd></div><div class="gloss-item"><dt>Git and repository</dt><dd>A system that stores the change history of code and text files, allowing you to sync them across computers and roll back if needed.</dd></div><div class="gloss-item"><dt>.gitignore_global</dt><dd>A global rules file that automatically prevents Git from ever uploading sensitive files (.env, student spreadsheets, keys) to GitHub.</dd></div><div class="gloss-item"><dt>rclone</dt><dd>A free command-line tool for selectively copying private files to your cloud storage (Google Drive, Nextcloud, S3) separately from your code.</dd></div><div class="gloss-item"><dt>Slug and projects-map.json</dt><dd>A simplified name without accents or spaces that GitHub uses for a URL; projects-map.json maps that name back to your real folder name.</dd></div><div class="gloss-item"><dt>24/7 Node / NAS</dt><dd>A small home server kept running all day (Synology/QNAP NAS, Mini-PC, or Raspberry Pi) that automatically maintains a synced copy.</dd></div><div class="gloss-item"><dt>Snapshots (Btrfs / ZFS)</dt><dd>Immutable disk snapshots that let you restore files from hours or days ago in seconds in case of accidental deletion or ransomware.</dd></div><div class="gloss-item"><dt>OAuth Client ID</dt><dd>Your own free identifier created in Google Cloud so rclone connects to your Google Drive without relying on a shared key.</dd></div></dl>
-      </details>
+      <h2>Multilevel corpus glossary (33 terms)</h2>
+      <div class="card gloss-teaser">
+        <p>Throughout the guide, technical terms carry a subtle dotted underline: hover or tap any term for an instant plain-language preview without losing your place, or explore the full glossary filterable by reader level.</p>
+        <div class="gloss-badge-row"><span class="status-pill level-basic">🟢 Basic · Beginners &amp; educators</span><span class="status-pill level-inter">🔵 Intermediate · Git &amp; Agent workflow</span><span class="status-pill level-adv">🟠 Advanced · 24/7 Infrastructure</span></div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="glossari.html">Explore the full Glossary (33 terms by level) →</a>
+        </div>
+      </div>
     </section>
     
+<div id="gloss-popover" class="gloss-popover" popover="manual" role="region" aria-label="Glossary" hidden></div>
+<script type="application/json" id="gloss-page-data">{"popoverLink": "View full entry in glossary →", "popoverClose": "Close definition", "terms": {"cli-agent": {"term": "Desktop / CLI agent", "level": "basic", "levelLabel": "🟢 Basic", "short": "An AI assistant that works directly inside the folders on your computer (from a terminal or editor), not just inside a web chat."}, "cold-archive": {"term": "Cold archive (HISTORIC_SESSIONS.md)", "level": "inter", "levelLabel": "🔵 Intermediate", "short": "A historical log file where past session records are stored safely without being loaded unless you explicitly ask for them."}, "context-window": {"term": "Context window & tokens", "level": "basic", "levelLabel": "🟢 Basic", "short": "The limited «working memory» an AI model has in each conversation, measured in small text chunks called tokens."}, "git-repo": {"term": "Git & repository", "level": "basic", "levelLabel": "🟢 Basic", "short": "A version-control system that tracks the full change history of code and text files so you can sync them across computers and roll back safely."}, "gitignore-global": {"term": ".gitignore_global (core.excludesfile)", "level": "inter", "levelLabel": "🔵 Intermediate", "short": "A global list of rules that automatically prevents Git from tracking or uploading sensitive files in any project on your computer."}, "json-index": {"term": "JSON (WORKSPACE_INDEX.json)", "level": "inter", "levelLabel": "🔵 Intermediate", "short": "A standard structured data format of key-value pairs that any script or software tool can read reliably."}, "lossless-rotation": {"term": "Lossless rotation", "level": "inter", "levelLabel": "🔵 Intermediate", "short": "Moving older entries from an active status file into the historical archive without deleting or summarizing away important details."}, "markdown": {"term": "Markdown (.md)", "level": "basic", "levelLabel": "🟢 Basic", "short": "A lightweight plain-text format using simple symbols (# headings, - lists, [ ] tasks) that both humans and AI agents read effortlessly."}, "node-24-7": {"term": "24/7 Node & home NAS", "level": "basic", "levelLabel": "🟢 Basic", "short": "A small always-on home server or network-attached storage box (NAS) that keeps automatic backups running without manual effort."}, "prompt": {"term": "Prompt (structured instruction)", "level": "basic", "levelLabel": "🟢 Basic", "short": "The written request you give an AI agent explaining what to do, which boundaries to respect, and what output you expect."}, "rclone": {"term": "rclone", "level": "inter", "levelLabel": "🔵 Intermediate", "short": "A free, lightweight command-line tool that selectively copies files to your private cloud storage (Google Drive, Nextcloud, WebDAV, or S3)."}, "rgpd-firewall": {"term": "GDPR & data firewall", "level": "basic", "levelLabel": "🟢 Basic", "short": "The European General Data Protection Regulation and the technical barriers ensuring personal or student data never leave authorized environments."}, "rule-321": {"term": "3-2-1 backup rule", "level": "inter", "levelLabel": "🔵 Intermediate", "short": "A universal backup best practice: keep 3 copies of your data, on 2 different storage media, with at least 1 copy stored offsite."}, "sbc": {"term": "Mini-PC & Raspberry Pi", "level": "inter", "levelLabel": "🔵 Intermediate", "short": "Compact, low-power computers that can act as a 24/7 home server at a fraction of the cost and wattage of a traditional NAS."}, "snapshots": {"term": "Immutable snapshots (Btrfs / ZFS)", "level": "adv", "levelLabel": "🟠 Advanced", "short": "Read-only point-in-time captures of a disk that let you roll back and recover files from hours or days earlier in seconds."}, "tool-agnostic": {"term": "Tool-agnostic", "level": "inter", "levelLabel": "🔵 Intermediate", "short": "Designed to work equally well with any app or vendor without locking you into a single platform."}}}</script>
+
+    <nav class="chapter-pager" aria-label="Chapter navigation"><span class="pager-spacer" aria-hidden="true"></span><a class="pager-card pager-next" href="memoria.html"><span class="pager-dir">Next →</span><strong class="pager-title">Bounded Memory</strong></a></nav>
   </main>
 
   <footer class="app-footer">
@@ -245,7 +305,7 @@ If a newer version exists, read novetats.md and ACTUALITZACIO_IA.md, summarize t
         <a href="credits.html#privacitat">Privacy</a>
         <a href="index.md">This page in Markdown</a>
         <a href="../LLMS.md">Agent index (LLMS.md)</a>
-        <a href="../VERSION.json">VERSION.json (v1.1.0)</a>
+        <a href="../VERSION.json">VERSION.json (v1.2.0)</a>
       </nav>
     </div>
   </footer>

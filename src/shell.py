@@ -4,8 +4,8 @@ import html
 from typing import Any, Dict
 
 SITE_BASE = "https://elcordones.github.io/arquitectura-workspace-ia"
-VERSION = "1.1.0"
-RELEASE_DATE = "2026-12-07"
+VERSION = "1.2.0"
+RELEASE_DATE = "2026-12-08"
 
 # Aplica el tema abans del primer pintat (evita el parpelleig clar -> fosc).
 THEME_BOOT = (

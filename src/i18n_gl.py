@@ -1,5 +1,7 @@
 """Contidos completos en Galego (esquema canónico para build_site.py)."""
 
+from glossary_gl import GLOSSARY_PAGE
+
 DATA = {
     "lang": "gl",
     "lang_name": "Galego",
@@ -27,9 +29,32 @@ DATA = {
             "coordinador": "Coordinador",
             "sincronitzacio": "Backup 3-2-1 e RGPD",
             "diagnostic": "Autodiagnose e Prompts",
+            "glossari": "Glosario",
             "maduresa": "Evolución e madurez",
             "novetats": "Novidades",
             "credits": "Créditos",
+        },
+        "menu_btn": "Menú",
+        "menu_close": "Pechar o menú",
+        "lang_label": "Idioma",
+        "pager_label": "Navegación entre capítulos",
+        "pager_prev": "Anterior",
+        "pager_next": "Seguinte",
+        "nav_arch": "Arquitectura",
+        "nav_tools": "Ferramentas e Demo",
+        "nav_project": "Proxecto",
+        "nav_demo": "Demo do Coordinador",
+        "nav_kit": "Descargar Kit (.zip)",
+        "nav_desc": {
+            "memoria": "3 capas activas (350/400/2.000w) e arquivo frío",
+            "coordinador": "Panel HTML/MD/JSON con scan_projects.py",
+            "sincronitzacio": "Dobre canle Git + rclone e nodo 24/7",
+            "diagnostic": "Test de 7 preguntas e prompts copiables",
+            "demo": "Panel interactivo en vivo con 10 proxectos",
+            "kit": "Modelos e scripts listos para implantar",
+            "maduresa": "Fases reais e matriz de estado por compoñente",
+            "novetats": "Historial SemVer e VERSION.json",
+            "credits": "Autoría, declaración MIAE 2.1 e privacidade",
         },
         "demo_title": "Demo Interactiva do Coordinador",
         "demo_banner": "Datos 100% ficticios para probar filtros, lapelas, auditoría de 2.000 palabras e copia de prompt CLI.",
@@ -269,7 +294,7 @@ DATA = {
         "index": {
             "meta_title": "Arquitectura de Workspace IA — Memoria, Coordinador e Backup 3-2-1",
             "meta_desc": "Guía técnica e kit replicable para gobernar decenas de proxectos con axentes de IA de escritorio: memoria acoutada, coordinador determinista e sincronización híbrida RGPD.",
-            "eyebrow": "ENXEÑARÍA DE WORKSPACE · v1.1.0",
+            "eyebrow": "ENXEÑARÍA DE WORKSPACE · v1.2.0",
             "h1": "Arquitectura de Workspace para Axentes de IA",
             "lead": "Como pasar de conversas illadas a gobernar máis de 50 proxectos entre sobremesa, portátil e nodo doméstico 24/7: memoria compartida con teito de palabras, panel coordinador sen dependencias e copia 3-2-1 blindada para datos sensibles (RGPD).",
             "cta_diag": "Fai o test de encaixe (7 preguntas)",
@@ -306,7 +331,7 @@ DATA = {
                 (
                     "tab-install",
                     "2. Implantar o Kit",
-                    "Prompt de implantación modular guiada (v1.1.0)",
+                    "Prompt de implantación modular guiada (v1.2.0)",
                     "Quero implantar a Arquitectura de Workspace IA adaptada a min.\n"
                     "Descarga https://elcordones.github.io/arquitectura-workspace-ia/kit/arquitectura-workspace-ia-kit.zip, "
                     "descomprímeo nun cartafol temporal, le enteiro INSTALACIO_IA.md e revisa os scripts antes de executar nada.\n"
@@ -327,20 +352,16 @@ DATA = {
                 ("03 · SEGURIDADE", "Sincronización 3-2-1 e blindaxe RGPD", "Dobre canle GitHub Privado + rclone, .gitignore_global, opcións de nodo 24/7 (NAS Synology/QNAP, Mini-PC, Raspberry Pi) e snapshots Btrfs/ZFS.", "sincronitzacio.html", "terra"),
                 ("04 · DECISIÓN", "Autodiagnose interactiva e Prompts", "Test de 7 preguntas para decidir unha adopción parcial ou total + xerador de prompt á medida para calquera axente de escritorio.", "diagnostic.html", "green"),
             ],
-            "glossary_h2": "Glosario rápido para docentes e perfís non técnicos",
-            "glossary_intro": "Definición sinxela dos termos técnicos que aparecen ao longo da guía:",
-            "glossary_summary": "Despregar o glosario básico (8 conceptos clave)",
-            "glossary": [
-                ("Axente de escritorio / CLI", "Un asistente de IA (como AGY CLI, Claude Code, Codex ou Gemini CLI) que traballa directamente dentro dos cartafois do teu ordenador, non só nun chat web."),
-                ("Git e repositorio", "Sistema que garda o historial de cambios do código e dos ficheiros de texto, permitindo sincronizalos entre ordenadores e volver atrás se fai falta."),
-                (".gitignore_global", "Ficheiro de regras globais que impide automaticamente que Git suba nunca arquivos sensibles (.env, follas de cálculo de alumnado, chaves) a GitHub."),
-                ("rclone", "Ferramenta libre de liña de ordes para copiar selectivamente ficheiros privados cara á túa nube (Google Drive, Nextcloud, S3) separados do código."),
-                ("Slug e projects-map.json", "Nome simplificado sen acentos nin espazos que emprega GitHub para unha URL; o ficheiro projects-map.json traduce ese nome cara ao teu cartafol real."),
-                ("Nodo 24/7 / NAS", "Un pequeno servidor doméstico aceso todo o día (NAS Synology/QNAP, Mini-PC ou Raspberry Pi) que mantén unha copia sincronizada automaticamente."),
-                ("Snapshots (Btrfs / ZFS)", "Instantáneas inmutables do disco que permiten recuperar ficheiros de horas ou días atrás en segundos ante un borrado accidental ou ransomware."),
-                ("Client ID OAuth", "Identificador propio e gratuíto que se crea en Google Cloud para que rclone conecte co teu Google Drive sen depender dunha chave compartida."),
+            "glossary_h2": "Glosario multinivel do corpus (33 termos)",
+            "glossary_intro": "Ao longo de toda a guía, os termos técnicos aparecen marcados cun subliñado punteado discreto: pasa o rato ou tócaos para ler unha definición sinxela sen perder o fío, ou explora o glosario completo filtrable por nivel de lectura.",
+            "glossary_badges": [
+                ("basic", "🟢 Básico · Iniciación e docentes"),
+                ("inter", "🔵 Intermedio · Fluxo Git e Axentes"),
+                ("adv", "🟠 Avanzado · Infraestrutura 24/7"),
             ],
+            "glossary_cta": "Explorar o Glosario completo (33 termos por niveis) →",
         },
+        "glossari": GLOSSARY_PAGE,
         "memoria": {
             "meta_title": "Memoria Acoutada e Notas Compartidas · Arquitectura de Workspace IA",
             "meta_desc": "Sistema de 3 capas activas con teito de palabras (350 / 400 / 2.000) e arquivo frío baixo demanda para evitar a degradación do contexto.",
@@ -553,13 +574,25 @@ DATA = {
         },
         "novetats": {
             "meta_title": "Novidades e Rexistro de Versións · Arquitectura de Workspace IA",
-            "meta_desc": "Historial de versións (v1.1.0), control automático mediante VERSION.json e procedemento de actualización segura para axentes.",
+            "meta_desc": "Historial de versións (v1.2.0), control automático mediante VERSION.json e procedemento de actualización segura para axentes.",
             "eyebrow": "CONTROL DE VERSIÓNS · SEMVER",
             "h1": "Rexistro de Novidades e Versións",
             "lead": "Esta guía e o seu kit utilizan versionado semántico (MAJOR.MINOR.PATCH) publicado en VERSION.json para que o teu axente poida comprobar nun segundo se hai melloras dispoñibles.",
             "check_prompt_title": "Prompt rápido para comprobar se tes a última versión",
             "check_prompt_body": "Consulta https://elcordones.github.io/arquitectura-workspace-ia/VERSION.json e https://elcordones.github.io/arquitectura-workspace-ia/gl/novetats.md. Dime cal é a última versión publicada, que achega respecto da miña configuración actual e se paga a pena actualizar o meu script scan_projects.py ou os meus modelos.",
             "releases": [
+                {
+                    "ver": "v1.2.0",
+                    "date": "2026-12-08",
+                    "title": "Glosario multinivel (33 termos) e definicións contextuais in-situ",
+                    "items": [
+                        "Nova subpáxina dedicada «Glosario» (glossari.html + glossari.md) nos 5 idiomas con 33 termos do corpus explicados en dúas capas: definición sinxela nunha frase e detalle técnico/aplicación na arquitectura.",
+                        "Buscador instantáneo insensible a acentos e filtros interactivos por nivel de lector (Básico, Intermedio, Avanzado) e área temática (IA e Contexto, Memoria, Git/RGPD, Hardware 24/7).",
+                        "Enlazado automático híbrido na primeira aparición de cada termo por páxina: subliñado punteado sutil con popover de previsualización in-situ (escritorio, teclado e táctil móbil) e salto directo con resaltado a glossari.html#termo.",
+                        "Validación automática de áncoras internas (#fragmento) e paridade de IDs canónicos entre idiomas en build_site.py.",
+                        "Novo menú superior agrupado en 5 elementos con despregables descritivos, selector de idioma compacto (🌐), menú móbil en panel vertical (<dialog>) e navegación secuencial «← Anterior / Seguinte →» ao pé de cada capítulo.",
+                    ],
+                },
                 {
                     "ver": "v1.1.0",
                     "date": "2026-12-07",

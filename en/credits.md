@@ -41,7 +41,7 @@ This architecture and its real classroom and privacy requirements were actively 
 ## How to cite this work
 
 ```text
-Cordones, D. (2026). AI Workspace Architecture: bounded memory, deterministic coordinator, and GDPR 3-2-1 backup for desktop agents (version 1.1.0). https://elcordones.github.io/arquitectura-workspace-ia/en/
+Cordones, D. (2026). AI Workspace Architecture: bounded memory, deterministic coordinator, and GDPR 3-2-1 backup for desktop agents (version 1.2.0). https://elcordones.github.io/arquitectura-workspace-ia/en/
 ```
 
 ## Open licenses & typography

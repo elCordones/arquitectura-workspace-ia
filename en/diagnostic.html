@@ -42,24 +42,78 @@
   <circle cx="32" cy="32" r="3.6" fill="var(--terra)"/>
 </svg>
         <span>AI Workspace Architecture</span>
-        <span class="brand-ver">v1.1.0</span>
+        <span class="brand-ver">v1.2.0</span>
       </a>
       <div class="header-tools">
-        <nav class="lang-nav" aria-label="Language"><a href="../ca/diagnostic.html" hreflang="ca">CA</a><a href="../es/diagnostic.html" hreflang="es">ES</a><a href="../gl/diagnostic.html" hreflang="gl">GL</a><a href="../eu/diagnostic.html" hreflang="eu">EU</a><a href="../en/diagnostic.html" hreflang="en" aria-current="page">EN</a></nav>
+        <details class="nav-dropdown lang-dropdown" name="top-nav">
+          <summary class="lang-trigger" aria-label="Language">
+            <span class="lang-globe" aria-hidden="true">🌐</span>
+            <span>EN</span>
+            <span class="nav-caret" aria-hidden="true">▾</span>
+          </summary>
+          <div class="nav-menu-panel lang-menu-panel" role="group" aria-label="Language">
+            <a class="lang-option" href="../ca/diagnostic.html" hreflang="ca"><span class="lang-code">CA</span><span class="lang-name">Català</span></a><a class="lang-option" href="../es/diagnostic.html" hreflang="es"><span class="lang-code">ES</span><span class="lang-name">Castellano</span></a><a class="lang-option" href="../gl/diagnostic.html" hreflang="gl"><span class="lang-code">GL</span><span class="lang-name">Galego</span></a><a class="lang-option" href="../eu/diagnostic.html" hreflang="eu"><span class="lang-code">EU</span><span class="lang-name">Euskara</span></a><a class="lang-option" href="../en/diagnostic.html" hreflang="en" aria-current="page"><span class="lang-code">EN</span><span class="lang-name">English</span></a>
+          </div>
+        </details>
         <button id="theme-toggle" class="theme-btn" type="button" data-label-dark="Dark" data-label-light="Light">☾</button>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-controls="mobile-nav-dialog" aria-expanded="false">
+          <span aria-hidden="true">☰</span>
+          <span>Menu</span>
+        </button>
       </div>
     </div>
     <nav class="main-nav" aria-label="Primary">
-      <div class="main-nav-inner"><a href="index.html">Overview</a><a href="memoria.html">Bounded Memory</a><a href="coordinador.html">Coordinator</a><a href="sincronitzacio.html">3-2-1 Backup &amp; GDPR</a><a href="diagnostic.html" aria-current="page">Self-Assessment &amp; Prompts</a><a href="maduresa.html">Evolution &amp; Maturity</a><a href="novetats.html">What&#x27;s New</a><a href="credits.html">Credits</a></div>
+      <div class="main-nav-inner">
+      <a class="nav-top-link" href="index.html">Overview</a>
+      <details class="nav-dropdown" name="top-nav">
+        <summary>Architecture <span class="nav-caret" aria-hidden="true">▾</span></summary>
+        <div class="nav-menu-panel"><a class="nav-drop-item" href="memoria.html"><span class="nav-drop-head"><span class="nav-drop-tag">01</span><strong>Bounded Memory</strong></span><span class="nav-drop-desc">3 active layers (350/400/2,000w) &amp; cold archive</span></a><a class="nav-drop-item" href="coordinador.html"><span class="nav-drop-head"><span class="nav-drop-tag">02</span><strong>Coordinator</strong></span><span class="nav-drop-desc">HTML/MD/JSON dashboard via scan_projects.py</span></a><a class="nav-drop-item" href="sincronitzacio.html"><span class="nav-drop-head"><span class="nav-drop-tag">03</span><strong>3-2-1 Backup &amp; GDPR</strong></span><span class="nav-drop-desc">Git + rclone dual channel &amp; 24/7 node</span></a></div>
+      </details>
+      <details class="nav-dropdown" name="top-nav" data-active="true">
+        <summary>Tools &amp; Demo <span class="nav-caret" aria-hidden="true">▾</span></summary>
+        <div class="nav-menu-panel"><a class="nav-drop-item" href="diagnostic.html" aria-current="page"><span class="nav-drop-head"><span class="nav-drop-tag">TEST</span><strong>Self-Assessment &amp; Prompts</strong></span><span class="nav-drop-desc">7-question quiz &amp; copyable agent prompts</span></a><a class="nav-drop-item" href="demo.html"><span class="nav-drop-head"><span class="nav-drop-tag">DEMO</span><strong>Coordinator Demo</strong></span><span class="nav-drop-desc">Live interactive dashboard with 10 projects</span></a><a class="nav-drop-item" href="../kit/arquitectura-workspace-ia-kit.zip"><span class="nav-drop-head"><span class="nav-drop-tag">KIT</span><strong>Download Kit (.zip)</strong></span><span class="nav-drop-desc">Ready-to-deploy templates &amp; scripts</span></a></div>
+      </details>
+      <a class="nav-top-link" href="glossari.html">Glossary</a>
+      <details class="nav-dropdown nav-dropdown-end" name="top-nav">
+        <summary>Project <span class="nav-caret" aria-hidden="true">▾</span></summary>
+        <div class="nav-menu-panel"><a class="nav-drop-item" href="maduresa.html"><span class="nav-drop-head"><strong>Evolution &amp; Maturity</strong></span><span class="nav-drop-desc">Real evolution phases &amp; component maturity</span></a><a class="nav-drop-item" href="novetats.html"><span class="nav-drop-head"><strong>What&#x27;s New</strong></span><span class="nav-drop-desc">SemVer changelog &amp; VERSION.json</span></a><a class="nav-drop-item" href="credits.html"><span class="nav-drop-head"><strong>Credits</strong></span><span class="nav-drop-desc">Authorship, MIAE 2.1 disclosure &amp; privacy</span></a></div>
+      </details></div>
     </nav>
   </header>
+  
+  <dialog id="mobile-nav-dialog" class="mobile-nav-dialog" closedby="any" aria-label="Menu">
+    <div class="mobile-nav-head">
+      <span class="mobile-nav-brand">AI Workspace Architecture</span>
+      <form method="dialog">
+        <button type="submit" class="gloss-pop-close" aria-label="Close menu">×</button>
+      </form>
+    </div>
+    <nav class="mobile-nav-body" aria-label="Menu">
+      <div class="mobile-nav-direct">
+        <a class="nav-drop-item" href="index.html"><strong>Overview</strong></a>
+        <a class="nav-drop-item" href="glossari.html"><strong>Glossary</strong></a>
+      </div>
+      <div class="mobile-nav-group">
+        <span class="mobile-nav-group-title">Architecture</span>
+        <a class="nav-drop-item" href="memoria.html"><span class="nav-drop-head"><span class="nav-drop-tag">01</span><strong>Bounded Memory</strong></span><span class="nav-drop-desc">3 active layers (350/400/2,000w) &amp; cold archive</span></a><a class="nav-drop-item" href="coordinador.html"><span class="nav-drop-head"><span class="nav-drop-tag">02</span><strong>Coordinator</strong></span><span class="nav-drop-desc">HTML/MD/JSON dashboard via scan_projects.py</span></a><a class="nav-drop-item" href="sincronitzacio.html"><span class="nav-drop-head"><span class="nav-drop-tag">03</span><strong>3-2-1 Backup &amp; GDPR</strong></span><span class="nav-drop-desc">Git + rclone dual channel &amp; 24/7 node</span></a>
+      </div>
+      <div class="mobile-nav-group">
+        <span class="mobile-nav-group-title">Tools &amp; Demo</span>
+        <a class="nav-drop-item" href="diagnostic.html" aria-current="page"><span class="nav-drop-head"><span class="nav-drop-tag">TEST</span><strong>Self-Assessment &amp; Prompts</strong></span><span class="nav-drop-desc">7-question quiz &amp; copyable agent prompts</span></a><a class="nav-drop-item" href="demo.html"><span class="nav-drop-head"><span class="nav-drop-tag">DEMO</span><strong>Coordinator Demo</strong></span><span class="nav-drop-desc">Live interactive dashboard with 10 projects</span></a><a class="nav-drop-item" href="../kit/arquitectura-workspace-ia-kit.zip"><span class="nav-drop-head"><span class="nav-drop-tag">KIT</span><strong>Download Kit (.zip)</strong></span><span class="nav-drop-desc">Ready-to-deploy templates &amp; scripts</span></a>
+      </div>
+      <div class="mobile-nav-group">
+        <span class="mobile-nav-group-title">Project</span>
+        <a class="nav-drop-item" href="maduresa.html"><span class="nav-drop-head"><strong>Evolution &amp; Maturity</strong></span><span class="nav-drop-desc">Real evolution phases &amp; component maturity</span></a><a class="nav-drop-item" href="novetats.html"><span class="nav-drop-head"><strong>What&#x27;s New</strong></span><span class="nav-drop-desc">SemVer changelog &amp; VERSION.json</span></a><a class="nav-drop-item" href="credits.html"><span class="nav-drop-head"><strong>Credits</strong></span><span class="nav-drop-desc">Authorship, MIAE 2.1 disclosure &amp; privacy</span></a>
+      </div>
+    </nav>
+  </dialog>
 
   <main id="main-content" class="page-main">
     
     <section class="hero">
       <span class="eyebrow">MODULAR EVALUATION · COPY-READY PROMPTS</span>
       <h1>Interactive Self-Assessment &amp; Prompt Catalog</h1>
-      <p class="lead">Not everyone needs a NAS or 50 repositories. Answer 7 quick questions for an honest assessment of what fits—and what you can skip—or grab the audit prompts directly for your agent.</p>
+      <p class="lead">Not everyone needs a <a class="gloss-term" href="glossari.html#node-24-7" data-gloss="node-24-7">NAS</a> or 50 repositories. Answer 7 quick questions for an honest assessment of what fits—and what you can skip—or grab the audit <a class="gloss-term" href="glossari.html#prompt" data-gloss="prompt">prompts</a> directly for your agent.</p>
     </section>
 
     <section>
@@ -99,7 +153,7 @@
 
     <section>
       <h2>Catalog of 4 standard prompts for your desktop agent</h2>
-      <p>All prompts are written to work seamlessly with <strong>AGY CLI, Claude Code, Codex, Gemini CLI</strong>, or agent-enabled editors.</p>
+      <p>All prompts are written to work seamlessly with <strong><a class="gloss-term" href="glossari.html#cli-agent" data-gloss="cli-agent">AGY CLI</a>, Claude Code, Codex, Gemini CLI</strong>, or agent-enabled editors.</p>
       <div class="prompt-box">
   <div class="prompt-head">
     <span class="prompt-title">Prompt 1 · Diagnostic audit of your setup (Read-only)</span>
@@ -141,6 +195,10 @@ When done, summarize the warnings detected in the Audit tab.</pre>
 </div>
     </section>
     
+<div id="gloss-popover" class="gloss-popover" popover="manual" role="region" aria-label="Glossary" hidden></div>
+<script type="application/json" id="gloss-page-data">{"popoverLink": "View full entry in glossary →", "popoverClose": "Close definition", "terms": {"cli-agent": {"term": "Desktop / CLI agent", "level": "basic", "levelLabel": "🟢 Basic", "short": "An AI assistant that works directly inside the folders on your computer (from a terminal or editor), not just inside a web chat."}, "node-24-7": {"term": "24/7 Node & home NAS", "level": "basic", "levelLabel": "🟢 Basic", "short": "A small always-on home server or network-attached storage box (NAS) that keeps automatic backups running without manual effort."}, "prompt": {"term": "Prompt (structured instruction)", "level": "basic", "levelLabel": "🟢 Basic", "short": "The written request you give an AI agent explaining what to do, which boundaries to respect, and what output you expect."}}}</script>
+
+    <nav class="chapter-pager" aria-label="Chapter navigation"><a class="pager-card pager-prev" href="sincronitzacio.html"><span class="pager-dir">← Previous</span><strong class="pager-title">3-2-1 Backup &amp; GDPR</strong></a><a class="pager-card pager-next" href="glossari.html"><span class="pager-dir">Next →</span><strong class="pager-title">Glossary</strong></a></nav>
   </main>
 
   <footer class="app-footer">
@@ -157,7 +215,7 @@ When done, summarize the warnings detected in the Audit tab.</pre>
         <a href="credits.html#privacitat">Privacy</a>
         <a href="diagnostic.md">This page in Markdown</a>
         <a href="../LLMS.md">Agent index (LLMS.md)</a>
-        <a href="../VERSION.json">VERSION.json (v1.1.0)</a>
+        <a href="../VERSION.json">VERSION.json (v1.2.0)</a>
       </nav>
     </div>
   </footer>

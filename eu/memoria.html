@@ -42,17 +42,71 @@
   <circle cx="32" cy="32" r="3.6" fill="var(--terra)"/>
 </svg>
         <span>AA Lan-eremuaren Arkitektura</span>
-        <span class="brand-ver">v1.1.0</span>
+        <span class="brand-ver">v1.2.0</span>
       </a>
       <div class="header-tools">
-        <nav class="lang-nav" aria-label="Language"><a href="../ca/memoria.html" hreflang="ca">CA</a><a href="../es/memoria.html" hreflang="es">ES</a><a href="../gl/memoria.html" hreflang="gl">GL</a><a href="../eu/memoria.html" hreflang="eu" aria-current="page">EU</a><a href="../en/memoria.html" hreflang="en">EN</a></nav>
+        <details class="nav-dropdown lang-dropdown" name="top-nav">
+          <summary class="lang-trigger" aria-label="Hizkuntza">
+            <span class="lang-globe" aria-hidden="true">🌐</span>
+            <span>EU</span>
+            <span class="nav-caret" aria-hidden="true">▾</span>
+          </summary>
+          <div class="nav-menu-panel lang-menu-panel" role="group" aria-label="Hizkuntza">
+            <a class="lang-option" href="../ca/memoria.html" hreflang="ca"><span class="lang-code">CA</span><span class="lang-name">Català</span></a><a class="lang-option" href="../es/memoria.html" hreflang="es"><span class="lang-code">ES</span><span class="lang-name">Castellano</span></a><a class="lang-option" href="../gl/memoria.html" hreflang="gl"><span class="lang-code">GL</span><span class="lang-name">Galego</span></a><a class="lang-option" href="../eu/memoria.html" hreflang="eu" aria-current="page"><span class="lang-code">EU</span><span class="lang-name">Euskara</span></a><a class="lang-option" href="../en/memoria.html" hreflang="en"><span class="lang-code">EN</span><span class="lang-name">English</span></a>
+          </div>
+        </details>
         <button id="theme-toggle" class="theme-btn" type="button" data-label-dark="Iluna" data-label-light="Argia">☾</button>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-controls="mobile-nav-dialog" aria-expanded="false">
+          <span aria-hidden="true">☰</span>
+          <span>Menua</span>
+        </button>
       </div>
     </div>
     <nav class="main-nav" aria-label="Primary">
-      <div class="main-nav-inner"><a href="index.html">Ikuspegi orokorra</a><a href="memoria.html" aria-current="page">Memoria mugatua</a><a href="coordinador.html">Koordinatzailea</a><a href="sincronitzacio.html">3-2-1 Babeskopia eta DBEO</a><a href="diagnostic.html">Autodiagnosia eta Promptak</a><a href="maduresa.html">Bilakaera eta heldutasuna</a><a href="novetats.html">Berritasunak</a><a href="credits.html">Kredituak</a></div>
+      <div class="main-nav-inner">
+      <a class="nav-top-link" href="index.html">Ikuspegi orokorra</a>
+      <details class="nav-dropdown" name="top-nav" data-active="true">
+        <summary>Arkitektura <span class="nav-caret" aria-hidden="true">▾</span></summary>
+        <div class="nav-menu-panel"><a class="nav-drop-item" href="memoria.html" aria-current="page"><span class="nav-drop-head"><span class="nav-drop-tag">01</span><strong>Memoria mugatua</strong></span><span class="nav-drop-desc">3 geruza aktibo (350/400/2.000w) eta artxibo hotza</span></a><a class="nav-drop-item" href="coordinador.html"><span class="nav-drop-head"><span class="nav-drop-tag">02</span><strong>Koordinatzailea</strong></span><span class="nav-drop-desc">HTML/MD/JSON panela scan_projects.py bidez</span></a><a class="nav-drop-item" href="sincronitzacio.html"><span class="nav-drop-head"><span class="nav-drop-tag">03</span><strong>3-2-1 Babeskopia eta DBEO</strong></span><span class="nav-drop-desc">Git + rclone kanal bikoitza eta 24/7 nodoa</span></a></div>
+      </details>
+      <details class="nav-dropdown" name="top-nav">
+        <summary>Tresnak eta Demoa <span class="nav-caret" aria-hidden="true">▾</span></summary>
+        <div class="nav-menu-panel"><a class="nav-drop-item" href="diagnostic.html"><span class="nav-drop-head"><span class="nav-drop-tag">TEST</span><strong>Autodiagnosia eta Promptak</strong></span><span class="nav-drop-desc">7 galderako testa eta kopiatzeko promptak</span></a><a class="nav-drop-item" href="demo.html"><span class="nav-drop-head"><span class="nav-drop-tag">DEMO</span><strong>Koordinatzailearen Demoa</strong></span><span class="nav-drop-desc">Zuzeneko panel interaktiboa 10 proiekturekin</span></a><a class="nav-drop-item" href="../kit/arquitectura-workspace-ia-kit.zip"><span class="nav-drop-head"><span class="nav-drop-tag">KIT</span><strong>Deskargatu Kita (.zip)</strong></span><span class="nav-drop-desc">Ezartzeko prest dauden txantiloiak eta scriptak</span></a></div>
+      </details>
+      <a class="nav-top-link" href="glossari.html">Glosarioa</a>
+      <details class="nav-dropdown nav-dropdown-end" name="top-nav">
+        <summary>Proiektua <span class="nav-caret" aria-hidden="true">▾</span></summary>
+        <div class="nav-menu-panel"><a class="nav-drop-item" href="maduresa.html"><span class="nav-drop-head"><strong>Bilakaera eta heldutasuna</strong></span><span class="nav-drop-desc">Benetako faseak eta osagaikako egoera-matrizea</span></a><a class="nav-drop-item" href="novetats.html"><span class="nav-drop-head"><strong>Berritasunak</strong></span><span class="nav-drop-desc">SemVer historikoa eta VERSION.json</span></a><a class="nav-drop-item" href="credits.html"><span class="nav-drop-head"><strong>Kredituak</strong></span><span class="nav-drop-desc">Egiletza, MIAE 2.1 adierazpena eta pribatutasuna</span></a></div>
+      </details></div>
     </nav>
   </header>
+  
+  <dialog id="mobile-nav-dialog" class="mobile-nav-dialog" closedby="any" aria-label="Menua">
+    <div class="mobile-nav-head">
+      <span class="mobile-nav-brand">AA Lan-eremuaren Arkitektura</span>
+      <form method="dialog">
+        <button type="submit" class="gloss-pop-close" aria-label="Itxi menua">×</button>
+      </form>
+    </div>
+    <nav class="mobile-nav-body" aria-label="Menua">
+      <div class="mobile-nav-direct">
+        <a class="nav-drop-item" href="index.html"><strong>Ikuspegi orokorra</strong></a>
+        <a class="nav-drop-item" href="glossari.html"><strong>Glosarioa</strong></a>
+      </div>
+      <div class="mobile-nav-group">
+        <span class="mobile-nav-group-title">Arkitektura</span>
+        <a class="nav-drop-item" href="memoria.html" aria-current="page"><span class="nav-drop-head"><span class="nav-drop-tag">01</span><strong>Memoria mugatua</strong></span><span class="nav-drop-desc">3 geruza aktibo (350/400/2.000w) eta artxibo hotza</span></a><a class="nav-drop-item" href="coordinador.html"><span class="nav-drop-head"><span class="nav-drop-tag">02</span><strong>Koordinatzailea</strong></span><span class="nav-drop-desc">HTML/MD/JSON panela scan_projects.py bidez</span></a><a class="nav-drop-item" href="sincronitzacio.html"><span class="nav-drop-head"><span class="nav-drop-tag">03</span><strong>3-2-1 Babeskopia eta DBEO</strong></span><span class="nav-drop-desc">Git + rclone kanal bikoitza eta 24/7 nodoa</span></a>
+      </div>
+      <div class="mobile-nav-group">
+        <span class="mobile-nav-group-title">Tresnak eta Demoa</span>
+        <a class="nav-drop-item" href="diagnostic.html"><span class="nav-drop-head"><span class="nav-drop-tag">TEST</span><strong>Autodiagnosia eta Promptak</strong></span><span class="nav-drop-desc">7 galderako testa eta kopiatzeko promptak</span></a><a class="nav-drop-item" href="demo.html"><span class="nav-drop-head"><span class="nav-drop-tag">DEMO</span><strong>Koordinatzailearen Demoa</strong></span><span class="nav-drop-desc">Zuzeneko panel interaktiboa 10 proiekturekin</span></a><a class="nav-drop-item" href="../kit/arquitectura-workspace-ia-kit.zip"><span class="nav-drop-head"><span class="nav-drop-tag">KIT</span><strong>Deskargatu Kita (.zip)</strong></span><span class="nav-drop-desc">Ezartzeko prest dauden txantiloiak eta scriptak</span></a>
+      </div>
+      <div class="mobile-nav-group">
+        <span class="mobile-nav-group-title">Proiektua</span>
+        <a class="nav-drop-item" href="maduresa.html"><span class="nav-drop-head"><strong>Bilakaera eta heldutasuna</strong></span><span class="nav-drop-desc">Benetako faseak eta osagaikako egoera-matrizea</span></a><a class="nav-drop-item" href="novetats.html"><span class="nav-drop-head"><strong>Berritasunak</strong></span><span class="nav-drop-desc">SemVer historikoa eta VERSION.json</span></a><a class="nav-drop-item" href="credits.html"><span class="nav-drop-head"><strong>Kredituak</strong></span><span class="nav-drop-desc">Egiletza, MIAE 2.1 adierazpena eta pribatutasuna</span></a>
+      </div>
+    </nav>
+  </dialog>
 
   <main id="main-content" class="page-main">
     
@@ -126,15 +180,15 @@
 
     <section>
       <h2>3 geruza aktiboen + artxibo hotzaren anatomia</h2>
-      <div class="table-wrap"><table><thead><tr><th>Geruza</th><th>Fitxategiak</th><th>Muga</th><th>Noiz irakurtzen den</th><th>Funtzio nagusia</th></tr></thead><tbody><tr><td>1. geruza · Arau finkoak</td><td>GEMINI.md / CLAUDE.md / AGENTS.md</td><td>~350 hitz</td><td>Beti (abiaraztean)</td><td>Jarraipen-protokoloa, DBEO arauak eta hitz-mugaren araua.</td></tr><tr><td>2. geruza · Esperientzia partekatua</td><td>PROFILE.md + notes/INDEX.md</td><td>&lt;= 400 hitz</td><td>Beti / zeharkakoa</td><td>Ingurune operatiboa, gogoko tresnak eta proiektu guztietarako baliozko erabakiak.</td></tr><tr><td>3. geruza · Proiektuaren egoera bizia</td><td>PROJECT_STATUS.md</td><td>&lt;= 2.000 hitz</td><td>Proiektuan sartzean soilik</td><td>Indarrean dauden zehaztapenak, azken saioa, kontrol-puntu zehatza eta [ ] atazak.</td></tr><tr><td>Artxibo hotza (galerarik gabe)</td><td>HISTORIC_SESSIONS.md</td><td>Mugarik gabe</td><td>Eskaeraren arabera soilik</td><td>Akta historikoak eta [x] zerrenda zaharrak. 0 token saioaren hasieran.</td></tr></tbody></table></div>
+      <div class="table-wrap"><table><thead><tr><th>Geruza</th><th>Fitxategiak</th><th>Muga</th><th>Noiz irakurtzen den</th><th>Funtzio nagusia</th></tr></thead><tbody><tr><td>1. geruza · Arau finkoak</td><td>GEMINI.md / CLAUDE.md / AGENTS.md</td><td>~350 hitz</td><td>Beti (abiaraztean)</td><td>Jarraipen-protokoloa, <a class="gloss-term" href="glossari.html#rgpd-firewall" data-gloss="rgpd-firewall">DBEO</a> arauak eta hitz-mugaren araua.</td></tr><tr><td>2. geruza · Esperientzia partekatua</td><td>PROFILE.md + notes/INDEX.md</td><td>&lt;= 400 hitz</td><td>Beti / zeharkakoa</td><td>Ingurune operatiboa, gogoko tresnak eta proiektu guztietarako baliozko erabakiak.</td></tr><tr><td>3. geruza · Proiektuaren egoera bizia</td><td>PROJECT_STATUS.md</td><td>&lt;= 2.000 hitz</td><td>Proiektuan sartzean soilik</td><td>Indarrean dauden zehaztapenak, azken saioa, kontrol-puntu zehatza eta [ ] atazak.</td></tr><tr><td><a class="gloss-term" href="glossari.html#cold-archive" data-gloss="cold-archive">Artxibo hotza</a> (galerarik gabe)</td><td>HISTORIC_SESSIONS.md</td><td>Mugarik gabe</td><td>Eskaeraren arabera soilik</td><td>Akta historikoak eta [x] zerrenda zaharrak. 0 <a class="gloss-term" href="glossari.html#context-window" data-gloss="context-window">token</a> saioaren hasieran.</td></tr></tbody></table></div>
     </section>
 
     <section>
       <h2>Proiektuen artean partekatutako oharrak, bikoizketarik gabe</h2>
-      <p>Proiektu batean lanean egindako zuzenketa batek (adibidez: «ez proposatu VS Codeko botoirik, CLIn lan egiten baitut», edo «rclone-rako OAuth propiora migratu behar da») gainerako proiektu guztietarako balio behar du. Hori konfigurazio-biltegi zentralean (<code>workspace-config/</code>) bizi da, bi fitxategi oso laburretan: <code>PROFILE.md</code> (~160 hitz) eta <code>notes/INDEX.md</code> (~170 hitz).</p><p>Zeharkako ohar bat 5–8 lerrotik gora hazten denean, <code>notes/&lt;gaia&gt;.md</code> barruko fitxategi espezifiko batera ateratzen da, eta <code>INDEX.md</code> fitxategian esteka-lerro bakar bat geratzen da. Horrela, zeharkako multzoa beti <strong>300–400 hitz</strong> inguruan mantentzen da.</p>
+      <p>Proiektu batean lanean egindako zuzenketa batek (adibidez: «ez proposatu VS Codeko botoirik, CLIn lan egiten baitut», edo «rclone-rako <a class="gloss-term" href="glossari.html#oauth-client-id" data-gloss="oauth-client-id">OAuth</a> propiora migratu behar da») gainerako proiektu guztietarako balio behar du. Hori konfigurazio-biltegi zentralean (<code>workspace-config/</code>) bizi da, bi fitxategi oso laburretan: <code>PROFILE.md</code> (~160 hitz) eta <code>notes/INDEX.md</code> (~170 hitz).</p><p>Zeharkako ohar bat 5–8 lerrotik gora hazten denean, <code>notes/&lt;gaia&gt;.md</code> barruko fitxategi espezifiko batera ateratzen da, eta <code>INDEX.md</code> fitxategian esteka-lerro bakar bat geratzen da. Horrela, zeharkako multzoa beti <strong>300–400 hitz</strong> inguruan mantentzen da.</p>
       <div class="callout terra">
         <strong>16.000 hitzeko kasu erreala (zergatik behar den muga bat)</strong>
-        <p>Muga ezarri aurretik gure lan-eremua auditatzean, 50 proiektuen batez bestekoa osasuntsua zen (1.042 hitz), baina pilatutako 33 saio zituen proiektu oso aktibo bat <strong>16.000 hitzetara (871 lerro)</strong> iritsi zen, eta hitzez hitz bikoiztutako atazak ere bazituen. <code>HISTORIC_SESSIONS.md</code> fitxategira galera gabeko errotazioa aplikatzean, fitxategi bizia <strong>1.705 hitzera</strong> jaitsi zen, kontsultatzeko moduko historikoaren % 100 gordez.</p>
+        <p>Muga ezarri aurretik gure <a class="gloss-term" href="glossari.html#workspace" data-gloss="workspace">lan-eremua</a> auditatzean, 50 proiektuen batez bestekoa osasuntsua zen (1.042 hitz), baina pilatutako 33 saio zituen proiektu oso aktibo bat <strong>16.000 hitzetara (871 lerro)</strong> iritsi zen, eta hitzez hitz bikoiztutako atazak ere bazituen. <code>HISTORIC_SESSIONS.md</code> fitxategira <a class="gloss-term" href="glossari.html#lossless-rotation" data-gloss="lossless-rotation">galera gabeko errotazioa</a> aplikatzean, fitxategi bizia <strong>1.705 hitzera</strong> jaitsi zen, kontsultatzeko moduko historikoaren % 100 gordez.</p>
       </div>
     </section>
 
@@ -143,6 +197,10 @@
       <p><em>Memoria hedatua</em> ereduak eguneroko berrikuspen bat proposatzen du AArekin, elkarrizketak berrirakurri eta geruzak finkatzeko. Ideia bikaina da elkarrizketa informal ugari uztartzen direnean.</p><p>Gure arkitekturan mantentze-lanak modu <strong>deterministan eta zero tokeneko kostuan</strong> bideratzen ditugu: agenteak saioaren itxieran eguneratzen du <code>PROJECT_STATUS.md</code>, eta <code>scan_projects.py</code> scriptak automatikoki zaintzen du ea proiekturen batek 2.000 hitz gainditzen dituen, <code>Auditoria</code> fitxan nabarmenduz eta trinkotzeko jarraibidea CLI promptaren botoian gehituz. Dena giza ikuskaritza zuzenaren pean geratzen da.</p>
     </section>
     
+<div id="gloss-popover" class="gloss-popover" popover="manual" role="region" aria-label="Glosarioa" hidden></div>
+<script type="application/json" id="gloss-page-data">{"popoverLink": "Ikusi xehetasuna glosarioan →", "popoverClose": "Itxi definizioa", "terms": {"cold-archive": {"term": "Artxibo hotza (HISTORIC_SESSIONS.md)", "level": "inter", "levelLabel": "🔵 Ertaina", "short": "Saio zaharren aktak gordetzen diren fitxategi historikoa, ezer ez galtzeko baina agenteak eskatzen diozunean bakarrik kontsultatzeko."}, "context-window": {"term": "Testuinguru-leihoa eta tokenak", "level": "basic", "levelLabel": "🟢 Oinarrizkoa", "short": "IA eredu batek elkarrizketa bakoitzean duen «lan-memoria» mugatua, token izeneko testu-zatietan neurtua."}, "lossless-rotation": {"term": "Lossless errotazioa (galerarik gabekoa)", "level": "inter", "levelLabel": "🔵 Ertaina", "short": "Fitxategi aktibo bateko informazio zaharra artxibo historikora eramatea, datu garrantzitsurik ezabatu edo laburtu gabe."}, "oauth-client-id": {"term": "OAuth Client ID propioa", "level": "adv", "levelLabel": "🟠 Aurreratua", "short": "Zure Google Cloud kontuan sortutako doako kredentziala, rclone zure Google Drivera zuzenean konekta dadin gako partekatu baten mende egon gabe."}, "rgpd-firewall": {"term": "RGPD eta datu-suhesia", "level": "basic", "levelLabel": "🟢 Oinarrizkoa", "short": "Europako Datuak Babesteko Erregelamendu Orokorra eta ikasleen edo pertsonen datuak baimendutako inguruneetatik ateratzea eragozten duten hesi teknikoak."}, "workspace": {"term": "Workspace (lan-eremua)", "level": "basic", "levelLabel": "🟢 Oinarrizkoa", "short": "Zure ordenagailuko karpeta nagusia, non proiektu, ohar eta script guztiak modu ordenatuan bizi diren."}}}</script>
+
+    <nav class="chapter-pager" aria-label="Kapituluen arteko nabigazioa"><a class="pager-card pager-prev" href="index.html"><span class="pager-dir">← Aurrekoa</span><strong class="pager-title">Ikuspegi orokorra</strong></a><a class="pager-card pager-next" href="coordinador.html"><span class="pager-dir">Hurrengoa →</span><strong class="pager-title">Koordinatzailea</strong></a></nav>
   </main>
 
   <footer class="app-footer">
@@ -159,7 +217,7 @@
         <a href="credits.html#privacitat">Pribatutasuna</a>
         <a href="memoria.md">Orri hau Markdown formatuan</a>
         <a href="../LLMS.md">Agenteentzako aurkibidea (LLMS.md)</a>
-        <a href="../VERSION.json">VERSION.json (v1.1.0)</a>
+        <a href="../VERSION.json">VERSION.json (v1.2.0)</a>
       </nav>
     </div>
   </footer>

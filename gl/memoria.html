@@ -42,17 +42,71 @@
   <circle cx="32" cy="32" r="3.6" fill="var(--terra)"/>
 </svg>
         <span>Arquitectura de Workspace IA</span>
-        <span class="brand-ver">v1.1.0</span>
+        <span class="brand-ver">v1.2.0</span>
       </a>
       <div class="header-tools">
-        <nav class="lang-nav" aria-label="Language"><a href="../ca/memoria.html" hreflang="ca">CA</a><a href="../es/memoria.html" hreflang="es">ES</a><a href="../gl/memoria.html" hreflang="gl" aria-current="page">GL</a><a href="../eu/memoria.html" hreflang="eu">EU</a><a href="../en/memoria.html" hreflang="en">EN</a></nav>
+        <details class="nav-dropdown lang-dropdown" name="top-nav">
+          <summary class="lang-trigger" aria-label="Idioma">
+            <span class="lang-globe" aria-hidden="true">🌐</span>
+            <span>GL</span>
+            <span class="nav-caret" aria-hidden="true">▾</span>
+          </summary>
+          <div class="nav-menu-panel lang-menu-panel" role="group" aria-label="Idioma">
+            <a class="lang-option" href="../ca/memoria.html" hreflang="ca"><span class="lang-code">CA</span><span class="lang-name">Català</span></a><a class="lang-option" href="../es/memoria.html" hreflang="es"><span class="lang-code">ES</span><span class="lang-name">Castellano</span></a><a class="lang-option" href="../gl/memoria.html" hreflang="gl" aria-current="page"><span class="lang-code">GL</span><span class="lang-name">Galego</span></a><a class="lang-option" href="../eu/memoria.html" hreflang="eu"><span class="lang-code">EU</span><span class="lang-name">Euskara</span></a><a class="lang-option" href="../en/memoria.html" hreflang="en"><span class="lang-code">EN</span><span class="lang-name">English</span></a>
+          </div>
+        </details>
         <button id="theme-toggle" class="theme-btn" type="button" data-label-dark="Escuro" data-label-light="Claro">☾</button>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-controls="mobile-nav-dialog" aria-expanded="false">
+          <span aria-hidden="true">☰</span>
+          <span>Menú</span>
+        </button>
       </div>
     </div>
     <nav class="main-nav" aria-label="Primary">
-      <div class="main-nav-inner"><a href="index.html">Visión xeral</a><a href="memoria.html" aria-current="page">Memoria acoutada</a><a href="coordinador.html">Coordinador</a><a href="sincronitzacio.html">Backup 3-2-1 e RGPD</a><a href="diagnostic.html">Autodiagnose e Prompts</a><a href="maduresa.html">Evolución e madurez</a><a href="novetats.html">Novidades</a><a href="credits.html">Créditos</a></div>
+      <div class="main-nav-inner">
+      <a class="nav-top-link" href="index.html">Visión xeral</a>
+      <details class="nav-dropdown" name="top-nav" data-active="true">
+        <summary>Arquitectura <span class="nav-caret" aria-hidden="true">▾</span></summary>
+        <div class="nav-menu-panel"><a class="nav-drop-item" href="memoria.html" aria-current="page"><span class="nav-drop-head"><span class="nav-drop-tag">01</span><strong>Memoria acoutada</strong></span><span class="nav-drop-desc">3 capas activas (350/400/2.000w) e arquivo frío</span></a><a class="nav-drop-item" href="coordinador.html"><span class="nav-drop-head"><span class="nav-drop-tag">02</span><strong>Coordinador</strong></span><span class="nav-drop-desc">Panel HTML/MD/JSON con scan_projects.py</span></a><a class="nav-drop-item" href="sincronitzacio.html"><span class="nav-drop-head"><span class="nav-drop-tag">03</span><strong>Backup 3-2-1 e RGPD</strong></span><span class="nav-drop-desc">Dobre canle Git + rclone e nodo 24/7</span></a></div>
+      </details>
+      <details class="nav-dropdown" name="top-nav">
+        <summary>Ferramentas e Demo <span class="nav-caret" aria-hidden="true">▾</span></summary>
+        <div class="nav-menu-panel"><a class="nav-drop-item" href="diagnostic.html"><span class="nav-drop-head"><span class="nav-drop-tag">TEST</span><strong>Autodiagnose e Prompts</strong></span><span class="nav-drop-desc">Test de 7 preguntas e prompts copiables</span></a><a class="nav-drop-item" href="demo.html"><span class="nav-drop-head"><span class="nav-drop-tag">DEMO</span><strong>Demo do Coordinador</strong></span><span class="nav-drop-desc">Panel interactivo en vivo con 10 proxectos</span></a><a class="nav-drop-item" href="../kit/arquitectura-workspace-ia-kit.zip"><span class="nav-drop-head"><span class="nav-drop-tag">KIT</span><strong>Descargar Kit (.zip)</strong></span><span class="nav-drop-desc">Modelos e scripts listos para implantar</span></a></div>
+      </details>
+      <a class="nav-top-link" href="glossari.html">Glosario</a>
+      <details class="nav-dropdown nav-dropdown-end" name="top-nav">
+        <summary>Proxecto <span class="nav-caret" aria-hidden="true">▾</span></summary>
+        <div class="nav-menu-panel"><a class="nav-drop-item" href="maduresa.html"><span class="nav-drop-head"><strong>Evolución e madurez</strong></span><span class="nav-drop-desc">Fases reais e matriz de estado por compoñente</span></a><a class="nav-drop-item" href="novetats.html"><span class="nav-drop-head"><strong>Novidades</strong></span><span class="nav-drop-desc">Historial SemVer e VERSION.json</span></a><a class="nav-drop-item" href="credits.html"><span class="nav-drop-head"><strong>Créditos</strong></span><span class="nav-drop-desc">Autoría, declaración MIAE 2.1 e privacidade</span></a></div>
+      </details></div>
     </nav>
   </header>
+  
+  <dialog id="mobile-nav-dialog" class="mobile-nav-dialog" closedby="any" aria-label="Menú">
+    <div class="mobile-nav-head">
+      <span class="mobile-nav-brand">Arquitectura de Workspace IA</span>
+      <form method="dialog">
+        <button type="submit" class="gloss-pop-close" aria-label="Pechar o menú">×</button>
+      </form>
+    </div>
+    <nav class="mobile-nav-body" aria-label="Menú">
+      <div class="mobile-nav-direct">
+        <a class="nav-drop-item" href="index.html"><strong>Visión xeral</strong></a>
+        <a class="nav-drop-item" href="glossari.html"><strong>Glosario</strong></a>
+      </div>
+      <div class="mobile-nav-group">
+        <span class="mobile-nav-group-title">Arquitectura</span>
+        <a class="nav-drop-item" href="memoria.html" aria-current="page"><span class="nav-drop-head"><span class="nav-drop-tag">01</span><strong>Memoria acoutada</strong></span><span class="nav-drop-desc">3 capas activas (350/400/2.000w) e arquivo frío</span></a><a class="nav-drop-item" href="coordinador.html"><span class="nav-drop-head"><span class="nav-drop-tag">02</span><strong>Coordinador</strong></span><span class="nav-drop-desc">Panel HTML/MD/JSON con scan_projects.py</span></a><a class="nav-drop-item" href="sincronitzacio.html"><span class="nav-drop-head"><span class="nav-drop-tag">03</span><strong>Backup 3-2-1 e RGPD</strong></span><span class="nav-drop-desc">Dobre canle Git + rclone e nodo 24/7</span></a>
+      </div>
+      <div class="mobile-nav-group">
+        <span class="mobile-nav-group-title">Ferramentas e Demo</span>
+        <a class="nav-drop-item" href="diagnostic.html"><span class="nav-drop-head"><span class="nav-drop-tag">TEST</span><strong>Autodiagnose e Prompts</strong></span><span class="nav-drop-desc">Test de 7 preguntas e prompts copiables</span></a><a class="nav-drop-item" href="demo.html"><span class="nav-drop-head"><span class="nav-drop-tag">DEMO</span><strong>Demo do Coordinador</strong></span><span class="nav-drop-desc">Panel interactivo en vivo con 10 proxectos</span></a><a class="nav-drop-item" href="../kit/arquitectura-workspace-ia-kit.zip"><span class="nav-drop-head"><span class="nav-drop-tag">KIT</span><strong>Descargar Kit (.zip)</strong></span><span class="nav-drop-desc">Modelos e scripts listos para implantar</span></a>
+      </div>
+      <div class="mobile-nav-group">
+        <span class="mobile-nav-group-title">Proxecto</span>
+        <a class="nav-drop-item" href="maduresa.html"><span class="nav-drop-head"><strong>Evolución e madurez</strong></span><span class="nav-drop-desc">Fases reais e matriz de estado por compoñente</span></a><a class="nav-drop-item" href="novetats.html"><span class="nav-drop-head"><strong>Novidades</strong></span><span class="nav-drop-desc">Historial SemVer e VERSION.json</span></a><a class="nav-drop-item" href="credits.html"><span class="nav-drop-head"><strong>Créditos</strong></span><span class="nav-drop-desc">Autoría, declaración MIAE 2.1 e privacidade</span></a>
+      </div>
+    </nav>
+  </dialog>
 
   <main id="main-content" class="page-main">
     
@@ -126,23 +180,27 @@
 
     <section>
       <h2>Anatomía das 3 capas activas + arquivo frío</h2>
-      <div class="table-wrap"><table><thead><tr><th>Capa</th><th>Ficheiros</th><th>Teito</th><th>Cando se le</th><th>Función principal</th></tr></thead><tbody><tr><td>Capa 1 · Regras fixas</td><td>GEMINI.md / CLAUDE.md / AGENTS.md</td><td>~350 palabras</td><td>Sempre (arrinque)</td><td>Protocolo de continuidade, normas RGPD e regra do teito.</td></tr><tr><td>Capa 2 · Experiencia compartida</td><td>PROFILE.md + notes/INDEX.md</td><td>&lt;= 400 palabras</td><td>Sempre / transversal</td><td>Contorna operativa, ferramentas preferidas e decisións válidas para todos os proxectos.</td></tr><tr><td>Capa 3 · Estado vivo de proxecto</td><td>PROJECT_STATUS.md</td><td>&lt;= 2.000 palabras</td><td>Só ao entrar no proxecto</td><td>Especificacións vixentes, última sesión, Checkpoint exacto e tarefas [ ].</td></tr><tr><td>Arquivo frío (sen perda)</td><td>HISTORIC_SESSIONS.md</td><td>Sen límite</td><td>Só baixo demanda</td><td>Actas históricas e listas [x] antigas. 0 tokens ao inicio de sesión.</td></tr></tbody></table></div>
+      <div class="table-wrap"><table><thead><tr><th>Capa</th><th>Ficheiros</th><th>Teito</th><th>Cando se le</th><th>Función principal</th></tr></thead><tbody><tr><td>Capa 1 · Regras fixas</td><td>GEMINI.md / CLAUDE.md / AGENTS.md</td><td>~350 palabras</td><td>Sempre (arrinque)</td><td>Protocolo de continuidade, normas <a class="gloss-term" href="glossari.html#rgpd-firewall" data-gloss="rgpd-firewall">RGPD</a> e regra do teito.</td></tr><tr><td>Capa 2 · Experiencia compartida</td><td>PROFILE.md + notes/INDEX.md</td><td>&lt;= 400 palabras</td><td>Sempre / transversal</td><td>Contorna operativa, ferramentas preferidas e decisións válidas para todos os proxectos.</td></tr><tr><td>Capa 3 · Estado vivo de proxecto</td><td>PROJECT_STATUS.md</td><td>&lt;= 2.000 palabras</td><td>Só ao entrar no proxecto</td><td>Especificacións vixentes, última sesión, <a class="gloss-term" href="glossari.html#checkpoint" data-gloss="checkpoint">Checkpoint</a> exacto e tarefas [ ].</td></tr><tr><td><a class="gloss-term" href="glossari.html#cold-archive" data-gloss="cold-archive">Arquivo frío</a> (sen perda)</td><td>HISTORIC_SESSIONS.md</td><td>Sen límite</td><td>Só baixo demanda</td><td>Actas históricas e listas [x] antigas. 0 <a class="gloss-term" href="glossari.html#context-window" data-gloss="context-window">tokens</a> ao inicio de sesión.</td></tr></tbody></table></div>
     </section>
 
     <section>
       <h2>Notas compartidas entre proxectos sen duplicacións</h2>
-      <p>Unha corrección feita traballando nun proxecto (por exemplo: «non propoñas botóns de VS Code porque traballo en CLI», ou «cómpre migrar a OAuth propio para rclone») debe servir para todos os demais proxectos. Iso vive dentro do repositorio central de configuración (<code>workspace-config/</code>) en dous ficheiros ultracurtos: <code>PROFILE.md</code> (~160 palabras) e <code>notes/INDEX.md</code> (~170 palabras).</p><p>Cando un apuntamento transversal medra máis alá de 5–8 liñas, extráese a un ficheiro específico dentro de <code>notes/&lt;tema&gt;.md</code> e en <code>INDEX.md</code> só queda unha liña de ligazón. Así o conxunto transversal mantense sempre arredor das <strong>300–400 palabras</strong>.</p>
+      <p>Unha corrección feita traballando nun proxecto (por exemplo: «non propoñas botóns de VS Code porque traballo en CLI», ou «cómpre migrar a <a class="gloss-term" href="glossari.html#oauth-client-id" data-gloss="oauth-client-id">OAuth propio</a> para <a class="gloss-term" href="glossari.html#rclone" data-gloss="rclone">rclone</a>») debe servir para todos os demais proxectos. Iso vive dentro do <a class="gloss-term" href="glossari.html#git-repo" data-gloss="git-repo">repositorio</a> central de configuración (<code>workspace-config/</code>) en dous ficheiros ultracurtos: <code>PROFILE.md</code> (~160 palabras) e <code>notes/INDEX.md</code> (~170 palabras).</p><p>Cando un apuntamento transversal medra máis alá de 5–8 liñas, extráese a un ficheiro específico dentro de <code>notes/&lt;tema&gt;.md</code> e en <code>INDEX.md</code> só queda unha liña de ligazón. Así o conxunto transversal mantense sempre arredor das <strong>300–400 palabras</strong>.</p>
       <div class="callout terra">
         <strong>O caso real das 16.000 palabras (por que fai falta un teito)</strong>
-        <p>Ao auditar o noso propio workspace antes de implantar o teito, a media dos 50 proxectos era saudable (1.042 palabras), pero un proxecto moi activo con 33 sesións acumuladas chegara ás <strong>16.000 palabras (871 liñas)</strong> e mesmo contiña tarefas duplicadas literalmente. Ao aplicar a rotación lossless cara a <code>HISTORIC_SESSIONS.md</code>, o ficheiro vivo baixou a <strong>1.705 palabras</strong> conservando o 100% do histórico consultable.</p>
+        <p>Ao auditar o noso propio <a class="gloss-term" href="glossari.html#workspace" data-gloss="workspace">workspace</a> antes de implantar o teito, a media dos 50 proxectos era saudable (1.042 palabras), pero un proxecto moi activo con 33 sesións acumuladas chegara ás <strong>16.000 palabras (871 liñas)</strong> e mesmo contiña tarefas duplicadas literalmente. Ao aplicar a <a class="gloss-term" href="glossari.html#lossless-rotation" data-gloss="lossless-rotation">rotación lossless</a> cara a <code>HISTORIC_SESSIONS.md</code>, o ficheiro vivo baixou a <strong>1.705 palabras</strong> conservando o 100% do histórico consultable.</p>
       </div>
     </section>
 
     <section>
       <h2>Rotación determinista vs «Axente do sono» (dreaming nocturno)</h2>
-      <p>O modelo de <em>Memoria expandida</em> propón un repaso diario con IA que rele conversas e consolida as capas. É unha idea excelente cando se combinan moitas conversas informais.</p><p>Na nosa arquitectura orientamos o mantemento de xeito <strong>determinista e a custo cero de tokens</strong>: o axente actualiza <code>PROJECT_STATUS.md</code> ao peche de sesión e <code>scan_projects.py</code> vixía automaticamente se algún proxecto supera as 2.000 palabras, destacándoo na lapela <code>Auditoría</code> e engadindo a instrución de compactación ao botón de prompt CLI. Todo queda baixo supervisión humana directa.</p>
+      <p>O modelo de <em>Memoria expandida</em> propón un repaso diario con IA que rele conversas e consolida as capas. É unha idea excelente cando se combinan moitas conversas informais.</p><p>Na nosa arquitectura orientamos o mantemento de xeito <strong><a class="gloss-term" href="glossari.html#deterministic" data-gloss="deterministic">determinista</a> e a custo cero de tokens</strong>: o axente actualiza <code>PROJECT_STATUS.md</code> ao peche de sesión e <code>scan_projects.py</code> vixía automaticamente se algún proxecto supera as 2.000 palabras, destacándoo na lapela <code>Auditoría</code> e engadindo a instrución de compactación ao botón de <a class="gloss-term" href="glossari.html#prompt" data-gloss="prompt">prompt CLI</a>. Todo queda baixo supervisión humana directa.</p>
     </section>
     
+<div id="gloss-popover" class="gloss-popover" popover="manual" role="region" aria-label="Glosario" hidden></div>
+<script type="application/json" id="gloss-page-data">{"popoverLink": "Ver detalle no glosario →", "popoverClose": "Pechar definición", "terms": {"checkpoint": {"term": "Checkpoint (punto de control)", "level": "basic", "levelLabel": "🟢 Básico", "short": "Un parágrafo breve ao final de cada sesión que resume exactamente onde deixaches o traballo e cal é o paso seguinte."}, "cold-archive": {"term": "Arquivo frío (HISTORIC_SESSIONS.md)", "level": "inter", "levelLabel": "🔵 Intermedio", "short": "Un ficheiro histórico onde se gardan as actas antigas para non perder nada, pero que o axente só consulta se llo pides expresamente."}, "context-window": {"term": "Xanela de contexto e tokens", "level": "basic", "levelLabel": "🟢 Básico", "short": "A «memoria de traballo» limitada que ten un modelo de IA en cada conversa, medida en fragmentos de texto chamados tokens."}, "deterministic": {"term": "Mantemento determinista", "level": "inter", "levelLabel": "🔵 Intermedio", "short": "Un proceso baseado en regras fixas e código previsible que sempre produce o mesmo resultado, sen depender da improvisación dunha IA nin gastar tokens."}, "git-repo": {"term": "Git e repositorio", "level": "basic", "levelLabel": "🟢 Básico", "short": "Sistema de control de versións que garda todo o historial de cambios do código e dos ficheiros de texto para sincronizalos e volver atrás se cómpre."}, "lossless-rotation": {"term": "Rotación lossless (sen perda)", "level": "inter", "levelLabel": "🔵 Intermedio", "short": "Mover información antiga dun ficheiro activo ao arquivo histórico sen borrar nin resumir datos importantes."}, "oauth-client-id": {"term": "Client ID OAuth propio", "level": "adv", "levelLabel": "🟠 Avanzado", "short": "Unha credencial gratuíta creada na túa conta de Google Cloud para que rclone conecte directamente co teu Google Drive sen depender dunha clave compartida."}, "prompt": {"term": "Prompt (indicación estruturada)", "level": "basic", "levelLabel": "🟢 Básico", "short": "A instrución escrita que lle das ao axente de IA para explicarlle que debe facer, con que límites e que resultado esperas."}, "rclone": {"term": "rclone", "level": "inter", "levelLabel": "🔵 Intermedio", "short": "Ferramenta libre e lixeira de liña de ordes que copia selectivamente ficheiros cara á túa nube privada (Google Drive, Nextcloud, WebDAV ou S3)."}, "rgpd-firewall": {"term": "RGPD e devasa de datos", "level": "basic", "levelLabel": "🟢 Básico", "short": "O Regulamento Xeral de Protección de Datos europeo e as barreiras técnicas que garanten que ningún dato persoal ou de alumnado saia de contornas autorizadas."}, "workspace": {"term": "Workspace (espazo de traballo)", "level": "basic", "levelLabel": "🟢 Básico", "short": "O cartafol principal do teu ordenador onde conviven ordenadamente todos os teus proxectos, notas e scripts."}}}</script>
+
+    <nav class="chapter-pager" aria-label="Navegación entre capítulos"><a class="pager-card pager-prev" href="index.html"><span class="pager-dir">← Anterior</span><strong class="pager-title">Visión xeral</strong></a><a class="pager-card pager-next" href="coordinador.html"><span class="pager-dir">Seguinte →</span><strong class="pager-title">Coordinador</strong></a></nav>
   </main>
 
   <footer class="app-footer">
@@ -159,7 +217,7 @@
         <a href="credits.html#privacitat">Privacidade</a>
         <a href="memoria.md">Esta páxina en Markdown</a>
         <a href="../LLMS.md">Índice para axentes (LLMS.md)</a>
-        <a href="../VERSION.json">VERSION.json (v1.1.0)</a>
+        <a href="../VERSION.json">VERSION.json (v1.2.0)</a>
       </nav>
     </div>
   </footer>

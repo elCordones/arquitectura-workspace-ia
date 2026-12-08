@@ -24,7 +24,7 @@ Audit my current workspace IN READ-ONLY MODE (do not create or modify any files)
 3) Honestly assess which of the 4 modular levels makes sense for me (Level 1, 2, 3, or 4) and which parts I do NOT need.
 ```
 
-### 2. Deploy the Kit — Guided modular deployment prompt (v1.1.0)
+### 2. Deploy the Kit — Guided modular deployment prompt (v1.2.0)
 
 ```text
 I want to deploy the AI Workspace Architecture tailored to my setup.
@@ -46,15 +46,8 @@ If a newer version exists, read novetats.md and ACTUALITZACIO_IA.md, summarize t
 - **03 · SECURITY · [3-2-1 sync & GDPR shielding](sincronitzacio.md)**: Private GitHub + rclone dual channel, .gitignore_global, 24/7 node options (Synology/QNAP NAS, Mini-PC, Raspberry Pi), and Btrfs/ZFS snapshots.
 - **04 · DECISION · [Interactive self-assessment & Prompts](diagnostic.md)**: 7-question quiz to decide between partial or full adoption + tailored prompt generator for any desktop agent.
 
-## Quick glossary for teachers and non-technical users
+## Multilevel corpus glossary (33 terms)
 
-Plain-language definitions of the technical terms used throughout this guide:
+Throughout the guide, technical terms carry a subtle dotted underline: hover or tap any term for an instant plain-language preview without losing your place, or explore the full glossary filterable by reader level.
 
-- **Desktop / CLI agent**: An AI assistant (such as AGY CLI, Claude Code, Codex, or Gemini CLI) that works directly inside the folders on your computer, not just in a web chat.
-- **Git and repository**: A system that stores the change history of code and text files, allowing you to sync them across computers and roll back if needed.
-- **.gitignore_global**: A global rules file that automatically prevents Git from ever uploading sensitive files (.env, student spreadsheets, keys) to GitHub.
-- **rclone**: A free command-line tool for selectively copying private files to your cloud storage (Google Drive, Nextcloud, S3) separately from your code.
-- **Slug and projects-map.json**: A simplified name without accents or spaces that GitHub uses for a URL; projects-map.json maps that name back to your real folder name.
-- **24/7 Node / NAS**: A small home server kept running all day (Synology/QNAP NAS, Mini-PC, or Raspberry Pi) that automatically maintains a synced copy.
-- **Snapshots (Btrfs / ZFS)**: Immutable disk snapshots that let you restore files from hours or days ago in seconds in case of accidental deletion or ransomware.
-- **OAuth Client ID**: Your own free identifier created in Google Cloud so rclone connects to your Google Drive without relying on a shared key.
+- [Explore the full Glossary (33 terms by level) →](glossari.md)

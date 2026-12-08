@@ -8,6 +8,14 @@
 Check https://elcordones.github.io/arquitectura-workspace-ia/VERSION.json and https://elcordones.github.io/arquitectura-workspace-ia/en/novetats.md. Tell me what the latest published version is, what it adds compared to my current setup, and whether it is worth updating my scan_projects.py script or my templates.
 ```
 
+## v1.2.0 (2026-12-08) — Multilevel glossary (33 terms) & in-situ contextual definitions
+
+- New dedicated "Glossary" subpage (glossari.html + glossari.md) in all 5 languages with 33 corpus terms explained in two layers: a 1-sentence plain definition and its technical role in this architecture.
+- Accent-insensitive instant search and interactive filters by reader level (Basic, Intermediate, Advanced) and topic area (AI & Context, Memory, Git/GDPR, 24/7 Hardware).
+- Hybrid automatic first-occurrence linking per page: subtle dotted underline with an in-situ preview popover (desktop hover, keyboard focus, and mobile touch) plus direct jump and highlight to glossari.html#term.
+- Automated internal anchor (#fragment) validation and canonical ID parity checks across all 5 languages in build_site.py.
+- Redesigned top menu grouped into 5 semantic items with descriptive dropdowns, compact language selector (🌐), vertical mobile navigation panel (<dialog>), and sequential «← Previous / Next →» chapter pagination.
+
 ## v1.1.0 (2026-12-07) — Credits & MIAE 2.1 transparency, local GDPR fonts, Telegram preview & glossary
 
 - New "Credits & transparency" page (credits.html) with a component-level MIAE 2.1 disclosure (Level 4 for architecture/code and Level 5 for translations), APA citation, licenses, and zero-tracking privacy policy, keeping the footer clean.

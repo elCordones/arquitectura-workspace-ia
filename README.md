@@ -1,7 +1,7 @@
 # Arquitectura de Workspace IA
 
 [![Web Multilingüe](https://img.shields.io/badge/GitHub%20Pages-Online-0F5C6E)](https://elcordones.github.io/arquitectura-workspace-ia/)
-[![Version](https://img.shields.io/badge/version-1.1.0-1B6B4A)](VERSION.json)
+[![Version](https://img.shields.io/badge/version-1.2.0-1B6B4A)](VERSION.json)
 [![Code License: AGPL v3](https://img.shields.io/badge/Code-AGPL%20v3-blue)](LICENSE)
 [![Content License: CC BY-SA 4.0](https://img.shields.io/badge/Content-CC%20BY--SA%204.0-B84A27)](https://creativecommons.org/licenses/by-sa/4.0/)
 
@@ -10,6 +10,7 @@ Guia tècnica didàctica, demo interactiva, test d'autodiagnosi i kit replicable
 - **Memòria acotada en 3 capes + arxiu fred** (`350 / <= 400 / <= 2.000` paraules + rotació lossless a `HISTORIC_SESSIONS.md`).
 - **Coordinador del Workspace (`kit/scan_projects.py`)** en Python 3 pur (0 dependències): JSON + Markdown + Dashboard HTML amb semàfor Git, vista global de tasques `[ ]`, activitat 14 dies, auditoria de salut i prompt CLI en 1 clic.
 - **Sincronització híbrida 3-2-1 i blindatge RGPD**: doble canal (Git privat + `rclone` protegit per `.gitignore_global`) i node 24/7 adaptable (NAS domèstic Synology/QNAP/TrueNAS, Mini-PC Linux, Raspberry Pi o operativa sense servidor).
+- **Glossari multinivell (33 termes) i definicions in-situ**: subpàgina dedicada (`/{lang}/glossari.html` + `glossari.md`) amb cercador i filtres per nivell (Bàsic / Intermedi / Avançat) i àrea temàtica, connectada amb enllaços puntejats a la 1a aparició per pàgina i popover contextual.
 - **5 idiomes** (`ca` canònic; `es`, `gl`, `eu`, `en` traduïts amb IA) amb versió Markdown paral·lela per a agents (`LLMS.md`), fonts WOFF2 allotjades localment (zero rastreig) i targetes Open Graph per a Telegram.
 
 ## Enllaços principals

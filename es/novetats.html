@@ -10,7 +10,7 @@
   <link rel="alternate" hreflang="gl" href="https://elcordones.github.io/arquitectura-workspace-ia/gl/novetats.html" />
   <link rel="alternate" hreflang="eu" href="https://elcordones.github.io/arquitectura-workspace-ia/eu/novetats.html" />
   <link rel="alternate" hreflang="en" href="https://elcordones.github.io/arquitectura-workspace-ia/en/novetats.html" />
-  <meta name="description" content="Historial de versiones (v1.1.0), control automático mediante VERSION.json y procedimiento de actualización segura para agentes." />
+  <meta name="description" content="Historial de versiones (v1.2.0), control automático mediante VERSION.json y procedimiento de actualización segura para agentes." />
   <meta name="color-scheme" content="light dark" />
   <script>(function(){try{var t=localStorage.getItem("aw_theme")||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
@@ -19,7 +19,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Arquitectura de Workspace IA" />
   <meta property="og:title" content="Novedades y Registro de Versiones · Arquitectura de Workspace IA" />
-  <meta property="og:description" content="Historial de versiones (v1.1.0), control automático mediante VERSION.json y procedimiento de actualización segura para agentes." />
+  <meta property="og:description" content="Historial de versiones (v1.2.0), control automático mediante VERSION.json y procedimiento de actualización segura para agentes." />
   <meta property="og:url" content="https://elcordones.github.io/arquitectura-workspace-ia/es/novetats.html" />
   <meta property="og:locale" content="es_ES" />
   <meta property="og:image" content="https://elcordones.github.io/arquitectura-workspace-ia/assets/og/og-es.png" />
@@ -42,24 +42,78 @@
   <circle cx="32" cy="32" r="3.6" fill="var(--terra)"/>
 </svg>
         <span>Arquitectura de Workspace IA</span>
-        <span class="brand-ver">v1.1.0</span>
+        <span class="brand-ver">v1.2.0</span>
       </a>
       <div class="header-tools">
-        <nav class="lang-nav" aria-label="Language"><a href="../ca/novetats.html" hreflang="ca">CA</a><a href="../es/novetats.html" hreflang="es" aria-current="page">ES</a><a href="../gl/novetats.html" hreflang="gl">GL</a><a href="../eu/novetats.html" hreflang="eu">EU</a><a href="../en/novetats.html" hreflang="en">EN</a></nav>
+        <details class="nav-dropdown lang-dropdown" name="top-nav">
+          <summary class="lang-trigger" aria-label="Idioma">
+            <span class="lang-globe" aria-hidden="true">🌐</span>
+            <span>ES</span>
+            <span class="nav-caret" aria-hidden="true">▾</span>
+          </summary>
+          <div class="nav-menu-panel lang-menu-panel" role="group" aria-label="Idioma">
+            <a class="lang-option" href="../ca/novetats.html" hreflang="ca"><span class="lang-code">CA</span><span class="lang-name">Català</span></a><a class="lang-option" href="../es/novetats.html" hreflang="es" aria-current="page"><span class="lang-code">ES</span><span class="lang-name">Castellano</span></a><a class="lang-option" href="../gl/novetats.html" hreflang="gl"><span class="lang-code">GL</span><span class="lang-name">Galego</span></a><a class="lang-option" href="../eu/novetats.html" hreflang="eu"><span class="lang-code">EU</span><span class="lang-name">Euskara</span></a><a class="lang-option" href="../en/novetats.html" hreflang="en"><span class="lang-code">EN</span><span class="lang-name">English</span></a>
+          </div>
+        </details>
         <button id="theme-toggle" class="theme-btn" type="button" data-label-dark="Oscuro" data-label-light="Claro">☾</button>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-controls="mobile-nav-dialog" aria-expanded="false">
+          <span aria-hidden="true">☰</span>
+          <span>Menú</span>
+        </button>
       </div>
     </div>
     <nav class="main-nav" aria-label="Primary">
-      <div class="main-nav-inner"><a href="index.html">Visión general</a><a href="memoria.html">Memoria acotada</a><a href="coordinador.html">Coordinador</a><a href="sincronitzacio.html">Backup 3-2-1 y RGPD</a><a href="diagnostic.html">Autodiagnóstico y Prompts</a><a href="maduresa.html">Evolución y madurez</a><a href="novetats.html" aria-current="page">Novedades</a><a href="credits.html">Créditos</a></div>
+      <div class="main-nav-inner">
+      <a class="nav-top-link" href="index.html">Visión general</a>
+      <details class="nav-dropdown" name="top-nav">
+        <summary>Arquitectura <span class="nav-caret" aria-hidden="true">▾</span></summary>
+        <div class="nav-menu-panel"><a class="nav-drop-item" href="memoria.html"><span class="nav-drop-head"><span class="nav-drop-tag">01</span><strong>Memoria acotada</strong></span><span class="nav-drop-desc">3 capas activas (350/400/2.000w) y archivo frío</span></a><a class="nav-drop-item" href="coordinador.html"><span class="nav-drop-head"><span class="nav-drop-tag">02</span><strong>Coordinador</strong></span><span class="nav-drop-desc">Panel HTML/MD/JSON con scan_projects.py</span></a><a class="nav-drop-item" href="sincronitzacio.html"><span class="nav-drop-head"><span class="nav-drop-tag">03</span><strong>Backup 3-2-1 y RGPD</strong></span><span class="nav-drop-desc">Doble canal Git + rclone y nodo 24/7</span></a></div>
+      </details>
+      <details class="nav-dropdown" name="top-nav">
+        <summary>Herramientas y Demo <span class="nav-caret" aria-hidden="true">▾</span></summary>
+        <div class="nav-menu-panel"><a class="nav-drop-item" href="diagnostic.html"><span class="nav-drop-head"><span class="nav-drop-tag">TEST</span><strong>Autodiagnóstico y Prompts</strong></span><span class="nav-drop-desc">Test de 7 preguntas y prompts copiables</span></a><a class="nav-drop-item" href="demo.html"><span class="nav-drop-head"><span class="nav-drop-tag">DEMO</span><strong>Demo del Coordinador</strong></span><span class="nav-drop-desc">Panel interactivo en vivo con 10 proyectos</span></a><a class="nav-drop-item" href="../kit/arquitectura-workspace-ia-kit.zip"><span class="nav-drop-head"><span class="nav-drop-tag">KIT</span><strong>Descargar Kit (.zip)</strong></span><span class="nav-drop-desc">Plantillas y scripts listos para implantar</span></a></div>
+      </details>
+      <a class="nav-top-link" href="glossari.html">Glosario</a>
+      <details class="nav-dropdown nav-dropdown-end" name="top-nav" data-active="true">
+        <summary>Proyecto <span class="nav-caret" aria-hidden="true">▾</span></summary>
+        <div class="nav-menu-panel"><a class="nav-drop-item" href="maduresa.html"><span class="nav-drop-head"><strong>Evolución y madurez</strong></span><span class="nav-drop-desc">Fases reales y matriz de estado por componente</span></a><a class="nav-drop-item" href="novetats.html" aria-current="page"><span class="nav-drop-head"><strong>Novedades</strong></span><span class="nav-drop-desc">Historial SemVer y VERSION.json</span></a><a class="nav-drop-item" href="credits.html"><span class="nav-drop-head"><strong>Créditos</strong></span><span class="nav-drop-desc">Autoría, declaración MIAE 2.1 y privacidad</span></a></div>
+      </details></div>
     </nav>
   </header>
+  
+  <dialog id="mobile-nav-dialog" class="mobile-nav-dialog" closedby="any" aria-label="Menú">
+    <div class="mobile-nav-head">
+      <span class="mobile-nav-brand">Arquitectura de Workspace IA</span>
+      <form method="dialog">
+        <button type="submit" class="gloss-pop-close" aria-label="Cerrar el menú">×</button>
+      </form>
+    </div>
+    <nav class="mobile-nav-body" aria-label="Menú">
+      <div class="mobile-nav-direct">
+        <a class="nav-drop-item" href="index.html"><strong>Visión general</strong></a>
+        <a class="nav-drop-item" href="glossari.html"><strong>Glosario</strong></a>
+      </div>
+      <div class="mobile-nav-group">
+        <span class="mobile-nav-group-title">Arquitectura</span>
+        <a class="nav-drop-item" href="memoria.html"><span class="nav-drop-head"><span class="nav-drop-tag">01</span><strong>Memoria acotada</strong></span><span class="nav-drop-desc">3 capas activas (350/400/2.000w) y archivo frío</span></a><a class="nav-drop-item" href="coordinador.html"><span class="nav-drop-head"><span class="nav-drop-tag">02</span><strong>Coordinador</strong></span><span class="nav-drop-desc">Panel HTML/MD/JSON con scan_projects.py</span></a><a class="nav-drop-item" href="sincronitzacio.html"><span class="nav-drop-head"><span class="nav-drop-tag">03</span><strong>Backup 3-2-1 y RGPD</strong></span><span class="nav-drop-desc">Doble canal Git + rclone y nodo 24/7</span></a>
+      </div>
+      <div class="mobile-nav-group">
+        <span class="mobile-nav-group-title">Herramientas y Demo</span>
+        <a class="nav-drop-item" href="diagnostic.html"><span class="nav-drop-head"><span class="nav-drop-tag">TEST</span><strong>Autodiagnóstico y Prompts</strong></span><span class="nav-drop-desc">Test de 7 preguntas y prompts copiables</span></a><a class="nav-drop-item" href="demo.html"><span class="nav-drop-head"><span class="nav-drop-tag">DEMO</span><strong>Demo del Coordinador</strong></span><span class="nav-drop-desc">Panel interactivo en vivo con 10 proyectos</span></a><a class="nav-drop-item" href="../kit/arquitectura-workspace-ia-kit.zip"><span class="nav-drop-head"><span class="nav-drop-tag">KIT</span><strong>Descargar Kit (.zip)</strong></span><span class="nav-drop-desc">Plantillas y scripts listos para implantar</span></a>
+      </div>
+      <div class="mobile-nav-group">
+        <span class="mobile-nav-group-title">Proyecto</span>
+        <a class="nav-drop-item" href="maduresa.html"><span class="nav-drop-head"><strong>Evolución y madurez</strong></span><span class="nav-drop-desc">Fases reales y matriz de estado por componente</span></a><a class="nav-drop-item" href="novetats.html" aria-current="page"><span class="nav-drop-head"><strong>Novedades</strong></span><span class="nav-drop-desc">Historial SemVer y VERSION.json</span></a><a class="nav-drop-item" href="credits.html"><span class="nav-drop-head"><strong>Créditos</strong></span><span class="nav-drop-desc">Autoría, declaración MIAE 2.1 y privacidad</span></a>
+      </div>
+    </nav>
+  </dialog>
 
   <main id="main-content" class="page-main">
     
     <section class="hero">
       <span class="eyebrow">CONTROL DE VERSIONES · SEMVER</span>
       <h1>Registro de Novedades y Versiones</h1>
-      <p class="lead">Esta guía y su kit utilizan versionado semántico (MAJOR.MINOR.PATCH) publicado en VERSION.json para que tu agente pueda comprobar en un segundo si hay mejoras disponibles.</p>
+      <p class="lead">Esta guía y su kit utilizan <a class="gloss-term" href="glossari.html#semver" data-gloss="semver">versionado semántico</a> (MAJOR.MINOR.PATCH) publicado en VERSION.json para que tu agente pueda comprobar en un segundo si hay mejoras disponibles.</p>
     </section>
 
     <section>
@@ -73,9 +127,13 @@
     </section>
 
     <section>
-      <article class="card mt-1"><span class="card-tag">v1.1.0 · 2026-12-07</span><h3>Créditos y transparencia MIAE 2.1, fuentes locales RGPD, vista previa Telegram y glosario</h3><ul><li>Nueva página «Créditos y transparencia» (credits.html) con declaración MIAE 2.1 desglosada por componentes (Nivel 4 para arquitectura/código y Nivel 5 para traducciones), citación APA, licencias y política de privacidad cero-rastreo, aligerando el pie de página.</li><li>Referencia y enlaces explícitos a las comunidades docentes de Telegram ChatGPT-IA-edu (t.me/ChatGPTedu) y Vibe Coding Educativo (t.me/vceduca).</li><li>Alojamiento local de las tipografías Plus Jakarta Sans y JetBrains Mono (WOFF2) y de la insignia CC BY-SA: cero peticiones a Google Fonts ni a CDNs externos.</li><li>Tarjetas Open Graph (1200×630 PNG) localizadas en los 5 idiomas para previsualización limpia en Telegram, arranque sin parpadeo del tema oscuro, navegación por teclado ARIA en las pestañas y página 404 multilingüe.</li><li>Itinerario de entrada para perfiles no técnicos (Nivel 1), glosario desplegable de 8 términos y corrección de coherencia en cifras y terminología (350/400/2.000w, +50 proyectos, precisión de la métrica -89% y panel responsivo).</li></ul></article><article class="card mt-1"><span class="card-tag">v1.0.0 · 2026-12-07</span><h3>Publicación inicial multilingüe y Kit Replicable</h3><ul><li>Publicación completa en 5 idiomas (Catalán, Castellano, Gallego, Euskera e Inglés) con versión Markdown paralela para agentes (LLMS.md y .md por página).</li><li>Especificación de la memoria acotada en 3 capas (350 / 400 / 2.000 palabras) + archivo frío lossless HISTORIC_SESSIONS.md.</li><li>Publicación de scan_projects.py sanitizado (0 dependencias) con semáforo Git, actividad 14 días, auditoría del límite de 2.000 palabras, extra-projects.json y botón de prompt CLI.</li><li>Demo interactiva en vivo del Coordinador con 10 proyectos ficticios y Cuestionario de Autodiagnóstico de 7 preguntas con generador de prompt a medida.</li><li>Documentación multihardware para el nodo 24/7 (NAS Synology/QNAP/TrueNAS, Mini-PC Linux, Raspberry Pi o modo sin servidor) y declaración transparente MIAE 2.1.</li></ul></article>
+      <article class="card mt-1"><span class="card-tag">v1.2.0 · 2026-12-08</span><h3>Glosario multinivel (33 términos) y definiciones contextuales in-situ</h3><ul><li>Nueva subpágina dedicada «Glosario» (glossari.html + glossari.md) en los 5 idiomas con 33 términos del corpus explicados en dos capas: definición sencilla en 1 frase y detalle técnico/aplicación en la arquitectura.</li><li>Buscador instantáneo insensible a tildes y filtros interactivos por nivel de lector (Básico, Intermedio, Avanzado) y área temática (IA y Contexto, Memoria, <a class="gloss-term" href="glossari.html#git-repo" data-gloss="git-repo">Git</a>/RGPD, Hardware 24/7).</li><li>Enlazado automático híbrido en la primera aparición de cada término por página: subrayado punteado sutil con popover de previsualización in-situ (escritorio, teclado y táctil móvil) y salto directo con resaltado a glossari.html#termino.</li><li>Validación automática de anclas internas (#fragmento) y paridad de IDs canónicos entre idiomas en build_site.py.</li><li>Nuevo menú superior agrupado en 5 elementos con desplegables descriptivos, selector de idioma compacto (🌐), menú móvil en panel vertical (&lt;dialog&gt;) y navegación secuencial «← Anterior / Siguiente →» al pie de cada capítulo.</li></ul></article><article class="card mt-1"><span class="card-tag">v1.1.0 · 2026-12-07</span><h3>Créditos y transparencia MIAE 2.1, fuentes locales RGPD, vista previa Telegram y glosario</h3><ul><li>Nueva página «Créditos y transparencia» (credits.html) con declaración <a class="gloss-term" href="glossari.html#miae" data-gloss="miae">MIAE 2.1</a> desglosada por componentes (Nivel 4 para arquitectura/código y Nivel 5 para traducciones), citación APA, licencias y política de privacidad cero-rastreo, aligerando el pie de página.</li><li>Referencia y enlaces explícitos a las comunidades docentes de Telegram ChatGPT-IA-edu (t.me/ChatGPTedu) y Vibe Coding Educativo (t.me/vceduca).</li><li>Alojamiento local de las tipografías Plus Jakarta Sans y JetBrains Mono (WOFF2) y de la insignia CC BY-SA: cero peticiones a Google Fonts ni a CDNs externos.</li><li>Tarjetas Open Graph (1200×630 PNG) localizadas en los 5 idiomas para previsualización limpia en Telegram, arranque sin parpadeo del tema oscuro, navegación por teclado ARIA en las pestañas y página 404 multilingüe.</li><li>Itinerario de entrada para perfiles no técnicos (Nivel 1), glosario desplegable de 8 términos y corrección de coherencia en cifras y terminología (350/400/2.000w, +50 proyectos, precisión de la métrica -89% y panel responsivo).</li></ul></article><article class="card mt-1"><span class="card-tag">v1.0.0 · 2026-12-07</span><h3>Publicación inicial multilingüe y Kit Replicable</h3><ul><li>Publicación completa en 5 idiomas (Catalán, Castellano, Gallego, Euskera e Inglés) con versión <a class="gloss-term" href="glossari.html#markdown" data-gloss="markdown">Markdown</a> paralela para agentes (<a class="gloss-term" href="glossari.html#llms-md" data-gloss="llms-md">LLMS.md</a> y .md por página).</li><li>Especificación de la <a class="gloss-term" href="glossari.html#bounded-memory" data-gloss="bounded-memory">memoria acotada</a> en 3 capas (350 / 400 / 2.000 palabras) + archivo frío <a class="gloss-term" href="glossari.html#lossless-rotation" data-gloss="lossless-rotation">lossless</a> <a class="gloss-term" href="glossari.html#cold-archive" data-gloss="cold-archive">HISTORIC_SESSIONS.md</a>.</li><li>Publicación de scan_projects.py sanitizado (0 dependencias) con semáforo Git, actividad 14 días, auditoría del límite de 2.000 palabras, <a class="gloss-term" href="glossari.html#json-index" data-gloss="json-index">extra-projects.json</a> y botón de <a class="gloss-term" href="glossari.html#prompt" data-gloss="prompt">prompt CLI</a>.</li><li>Demo interactiva en vivo del Coordinador con 10 proyectos ficticios y Cuestionario de Autodiagnóstico de 7 preguntas con generador de prompt a medida.</li><li>Documentación multihardware para el <a class="gloss-term" href="glossari.html#node-24-7" data-gloss="node-24-7">nodo 24/7</a> (NAS Synology/QNAP/TrueNAS, Mini-PC Linux, <a class="gloss-term" href="glossari.html#sbc" data-gloss="sbc">Raspberry Pi</a> o modo sin servidor) y declaración transparente MIAE 2.1.</li></ul></article>
     </section>
     
+<div id="gloss-popover" class="gloss-popover" popover="manual" role="region" aria-label="Glosario" hidden></div>
+<script type="application/json" id="gloss-page-data">{"popoverLink": "Ver detalle en el glosario →", "popoverClose": "Cerrar definición", "terms": {"bounded-memory": {"term": "Memoria acotada (techo de palabras)", "level": "basic", "levelLabel": "🟢 Básico", "short": "Poner un límite máximo de tamaño a los archivos que lee el agente al abrir una sesión para que siga siendo rápido y preciso."}, "cold-archive": {"term": "Archivo frío (HISTORIC_SESSIONS.md)", "level": "inter", "levelLabel": "🔵 Intermedio", "short": "Un archivo histórico donde se guardan las actas antiguas para no perder nada, pero que el agente solo consulta si se lo pides expresamente."}, "git-repo": {"term": "Git y repositorio", "level": "basic", "levelLabel": "🟢 Básico", "short": "Sistema de control de versiones que guarda todo el historial de cambios del código y los archivos de texto para sincronizarlos y volver atrás si hace falta."}, "json-index": {"term": "JSON (WORKSPACE_INDEX.json)", "level": "inter", "levelLabel": "🔵 Intermedio", "short": "Formato estándar de datos estructurados en pares clave-valor que cualquier script o herramienta informática puede leer fácilmente."}, "llms-md": {"term": "LLMS.md (índice para agentes)", "level": "inter", "levelLabel": "🔵 Intermedio", "short": "Un archivo resumen en texto plano colocado en la raíz de una web para que un agente de IA comprenda su estructura de un vistazo."}, "lossless-rotation": {"term": "Rotación lossless (sin pérdida)", "level": "inter", "levelLabel": "🔵 Intermedio", "short": "Mover información antigua de un archivo activo al archivo histórico sin borrar ni resumir datos importantes."}, "markdown": {"term": "Markdown (.md)", "level": "basic", "levelLabel": "🟢 Básico", "short": "Un formato de texto plano muy ligero que usa símbolos sencillos (# títulos, - listas, [ ] tareas) y lo leen igual de bien personas y agentes de IA."}, "miae": {"term": "Marco MIAE 2.1", "level": "basic", "levelLabel": "🟢 Básico", "short": "Estándar educativo creado por Juan José de Haro para declarar con transparencia qué grado de participación ha tenido la IA en una obra o tarea."}, "node-24-7": {"term": "Nodo 24/7 y NAS doméstico", "level": "basic", "levelLabel": "🟢 Básico", "short": "Un pequeño ordenador o servidor de almacenamiento doméstico (NAS) encendido todo el día que realiza copias automáticas sin que tengas que intervenir."}, "prompt": {"term": "Prompt (indicación estructurada)", "level": "basic", "levelLabel": "🟢 Básico", "short": "La instrucción escrita que das al agente de IA para explicarle qué debe hacer, con qué límites y qué resultado esperas."}, "sbc": {"term": "Mini-PC y Raspberry Pi", "level": "inter", "levelLabel": "🔵 Intermedio", "short": "Ordenadores muy compactos y de bajo consumo eléctrico que pueden hacer de servidor doméstico 24/7 por mucho menos coste que un NAS tradicional."}, "semver": {"term": "Versionado semántico (SemVer y VERSION.json)", "level": "inter", "levelLabel": "🔵 Intermedio", "short": "Sistema de numeración de versiones en tres cifras (MAJOR.MINOR.PATCH, como 1.2.0) que indica al instante si un cambio corrige, añade funciones o rompe compatibilidad."}}}</script>
+
+    <nav class="chapter-pager" aria-label="Navegación entre capítulos"><a class="pager-card pager-prev" href="maduresa.html"><span class="pager-dir">← Anterior</span><strong class="pager-title">Evolución y madurez</strong></a><a class="pager-card pager-next" href="credits.html"><span class="pager-dir">Siguiente →</span><strong class="pager-title">Créditos</strong></a></nav>
   </main>
 
   <footer class="app-footer">
@@ -92,7 +150,7 @@
         <a href="credits.html#privacitat">Privacidad</a>
         <a href="novetats.md">Esta página en Markdown</a>
         <a href="../LLMS.md">Índice para agentes (LLMS.md)</a>
-        <a href="../VERSION.json">VERSION.json (v1.1.0)</a>
+        <a href="../VERSION.json">VERSION.json (v1.2.0)</a>
       </nav>
     </div>
   </footer>

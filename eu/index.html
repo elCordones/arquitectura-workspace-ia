@@ -42,24 +42,78 @@
   <circle cx="32" cy="32" r="3.6" fill="var(--terra)"/>
 </svg>
         <span>AA Lan-eremuaren Arkitektura</span>
-        <span class="brand-ver">v1.1.0</span>
+        <span class="brand-ver">v1.2.0</span>
       </a>
       <div class="header-tools">
-        <nav class="lang-nav" aria-label="Language"><a href="../ca/index.html" hreflang="ca">CA</a><a href="../es/index.html" hreflang="es">ES</a><a href="../gl/index.html" hreflang="gl">GL</a><a href="../eu/index.html" hreflang="eu" aria-current="page">EU</a><a href="../en/index.html" hreflang="en">EN</a></nav>
+        <details class="nav-dropdown lang-dropdown" name="top-nav">
+          <summary class="lang-trigger" aria-label="Hizkuntza">
+            <span class="lang-globe" aria-hidden="true">🌐</span>
+            <span>EU</span>
+            <span class="nav-caret" aria-hidden="true">▾</span>
+          </summary>
+          <div class="nav-menu-panel lang-menu-panel" role="group" aria-label="Hizkuntza">
+            <a class="lang-option" href="../ca/index.html" hreflang="ca"><span class="lang-code">CA</span><span class="lang-name">Català</span></a><a class="lang-option" href="../es/index.html" hreflang="es"><span class="lang-code">ES</span><span class="lang-name">Castellano</span></a><a class="lang-option" href="../gl/index.html" hreflang="gl"><span class="lang-code">GL</span><span class="lang-name">Galego</span></a><a class="lang-option" href="../eu/index.html" hreflang="eu" aria-current="page"><span class="lang-code">EU</span><span class="lang-name">Euskara</span></a><a class="lang-option" href="../en/index.html" hreflang="en"><span class="lang-code">EN</span><span class="lang-name">English</span></a>
+          </div>
+        </details>
         <button id="theme-toggle" class="theme-btn" type="button" data-label-dark="Iluna" data-label-light="Argia">☾</button>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-controls="mobile-nav-dialog" aria-expanded="false">
+          <span aria-hidden="true">☰</span>
+          <span>Menua</span>
+        </button>
       </div>
     </div>
     <nav class="main-nav" aria-label="Primary">
-      <div class="main-nav-inner"><a href="index.html" aria-current="page">Ikuspegi orokorra</a><a href="memoria.html">Memoria mugatua</a><a href="coordinador.html">Koordinatzailea</a><a href="sincronitzacio.html">3-2-1 Babeskopia eta DBEO</a><a href="diagnostic.html">Autodiagnosia eta Promptak</a><a href="maduresa.html">Bilakaera eta heldutasuna</a><a href="novetats.html">Berritasunak</a><a href="credits.html">Kredituak</a></div>
+      <div class="main-nav-inner">
+      <a class="nav-top-link" href="index.html" aria-current="page">Ikuspegi orokorra</a>
+      <details class="nav-dropdown" name="top-nav">
+        <summary>Arkitektura <span class="nav-caret" aria-hidden="true">▾</span></summary>
+        <div class="nav-menu-panel"><a class="nav-drop-item" href="memoria.html"><span class="nav-drop-head"><span class="nav-drop-tag">01</span><strong>Memoria mugatua</strong></span><span class="nav-drop-desc">3 geruza aktibo (350/400/2.000w) eta artxibo hotza</span></a><a class="nav-drop-item" href="coordinador.html"><span class="nav-drop-head"><span class="nav-drop-tag">02</span><strong>Koordinatzailea</strong></span><span class="nav-drop-desc">HTML/MD/JSON panela scan_projects.py bidez</span></a><a class="nav-drop-item" href="sincronitzacio.html"><span class="nav-drop-head"><span class="nav-drop-tag">03</span><strong>3-2-1 Babeskopia eta DBEO</strong></span><span class="nav-drop-desc">Git + rclone kanal bikoitza eta 24/7 nodoa</span></a></div>
+      </details>
+      <details class="nav-dropdown" name="top-nav">
+        <summary>Tresnak eta Demoa <span class="nav-caret" aria-hidden="true">▾</span></summary>
+        <div class="nav-menu-panel"><a class="nav-drop-item" href="diagnostic.html"><span class="nav-drop-head"><span class="nav-drop-tag">TEST</span><strong>Autodiagnosia eta Promptak</strong></span><span class="nav-drop-desc">7 galderako testa eta kopiatzeko promptak</span></a><a class="nav-drop-item" href="demo.html"><span class="nav-drop-head"><span class="nav-drop-tag">DEMO</span><strong>Koordinatzailearen Demoa</strong></span><span class="nav-drop-desc">Zuzeneko panel interaktiboa 10 proiekturekin</span></a><a class="nav-drop-item" href="../kit/arquitectura-workspace-ia-kit.zip"><span class="nav-drop-head"><span class="nav-drop-tag">KIT</span><strong>Deskargatu Kita (.zip)</strong></span><span class="nav-drop-desc">Ezartzeko prest dauden txantiloiak eta scriptak</span></a></div>
+      </details>
+      <a class="nav-top-link" href="glossari.html">Glosarioa</a>
+      <details class="nav-dropdown nav-dropdown-end" name="top-nav">
+        <summary>Proiektua <span class="nav-caret" aria-hidden="true">▾</span></summary>
+        <div class="nav-menu-panel"><a class="nav-drop-item" href="maduresa.html"><span class="nav-drop-head"><strong>Bilakaera eta heldutasuna</strong></span><span class="nav-drop-desc">Benetako faseak eta osagaikako egoera-matrizea</span></a><a class="nav-drop-item" href="novetats.html"><span class="nav-drop-head"><strong>Berritasunak</strong></span><span class="nav-drop-desc">SemVer historikoa eta VERSION.json</span></a><a class="nav-drop-item" href="credits.html"><span class="nav-drop-head"><strong>Kredituak</strong></span><span class="nav-drop-desc">Egiletza, MIAE 2.1 adierazpena eta pribatutasuna</span></a></div>
+      </details></div>
     </nav>
   </header>
+  
+  <dialog id="mobile-nav-dialog" class="mobile-nav-dialog" closedby="any" aria-label="Menua">
+    <div class="mobile-nav-head">
+      <span class="mobile-nav-brand">AA Lan-eremuaren Arkitektura</span>
+      <form method="dialog">
+        <button type="submit" class="gloss-pop-close" aria-label="Itxi menua">×</button>
+      </form>
+    </div>
+    <nav class="mobile-nav-body" aria-label="Menua">
+      <div class="mobile-nav-direct">
+        <a class="nav-drop-item" href="index.html" aria-current="page"><strong>Ikuspegi orokorra</strong></a>
+        <a class="nav-drop-item" href="glossari.html"><strong>Glosarioa</strong></a>
+      </div>
+      <div class="mobile-nav-group">
+        <span class="mobile-nav-group-title">Arkitektura</span>
+        <a class="nav-drop-item" href="memoria.html"><span class="nav-drop-head"><span class="nav-drop-tag">01</span><strong>Memoria mugatua</strong></span><span class="nav-drop-desc">3 geruza aktibo (350/400/2.000w) eta artxibo hotza</span></a><a class="nav-drop-item" href="coordinador.html"><span class="nav-drop-head"><span class="nav-drop-tag">02</span><strong>Koordinatzailea</strong></span><span class="nav-drop-desc">HTML/MD/JSON panela scan_projects.py bidez</span></a><a class="nav-drop-item" href="sincronitzacio.html"><span class="nav-drop-head"><span class="nav-drop-tag">03</span><strong>3-2-1 Babeskopia eta DBEO</strong></span><span class="nav-drop-desc">Git + rclone kanal bikoitza eta 24/7 nodoa</span></a>
+      </div>
+      <div class="mobile-nav-group">
+        <span class="mobile-nav-group-title">Tresnak eta Demoa</span>
+        <a class="nav-drop-item" href="diagnostic.html"><span class="nav-drop-head"><span class="nav-drop-tag">TEST</span><strong>Autodiagnosia eta Promptak</strong></span><span class="nav-drop-desc">7 galderako testa eta kopiatzeko promptak</span></a><a class="nav-drop-item" href="demo.html"><span class="nav-drop-head"><span class="nav-drop-tag">DEMO</span><strong>Koordinatzailearen Demoa</strong></span><span class="nav-drop-desc">Zuzeneko panel interaktiboa 10 proiekturekin</span></a><a class="nav-drop-item" href="../kit/arquitectura-workspace-ia-kit.zip"><span class="nav-drop-head"><span class="nav-drop-tag">KIT</span><strong>Deskargatu Kita (.zip)</strong></span><span class="nav-drop-desc">Ezartzeko prest dauden txantiloiak eta scriptak</span></a>
+      </div>
+      <div class="mobile-nav-group">
+        <span class="mobile-nav-group-title">Proiektua</span>
+        <a class="nav-drop-item" href="maduresa.html"><span class="nav-drop-head"><strong>Bilakaera eta heldutasuna</strong></span><span class="nav-drop-desc">Benetako faseak eta osagaikako egoera-matrizea</span></a><a class="nav-drop-item" href="novetats.html"><span class="nav-drop-head"><strong>Berritasunak</strong></span><span class="nav-drop-desc">SemVer historikoa eta VERSION.json</span></a><a class="nav-drop-item" href="credits.html"><span class="nav-drop-head"><strong>Kredituak</strong></span><span class="nav-drop-desc">Egiletza, MIAE 2.1 adierazpena eta pribatutasuna</span></a>
+      </div>
+    </nav>
+  </dialog>
 
   <main id="main-content" class="page-main">
     
     <section class="hero">
-      <span class="eyebrow">LAN-EREMUAREN INGENIARITZA · v1.1.0</span>
+      <span class="eyebrow">LAN-EREMUAREN INGENIARITZA · v1.2.0</span>
       <h1>AA Agenteentzako Lan-eremuaren Arkitektura</h1>
-      <p class="lead">Nola igaro elkarrizketa isolatuetatik 50 proiektu baino gehiago gobernatzera mahaigainekoaren, eramangarriaren eta 24/7 etxeko nodoaren artean: hitz-mugadun memoria partekatua, mendekotasunik gabeko aginte-taula koordinatzailea eta datu sentikorrentzako (DBEO) blindatutako 3-2-1 babeskopia.</p>
+      <p class="lead">Nola igaro elkarrizketa isolatuetatik 50 proiektu baino gehiago gobernatzera mahaigainekoaren, eramangarriaren eta 24/7 etxeko nodoaren artean: hitz-mugadun memoria partekatua, mendekotasunik gabeko aginte-taula koordinatzailea eta datu sentikorrentzako (<a class="gloss-term" href="glossari.html#rgpd-firewall" data-gloss="rgpd-firewall">DBEO</a>) blindatutako <a class="gloss-term" href="glossari.html#rule-321" data-gloss="rule-321">3-2-1</a> babeskopia.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="diagnostic.html">Egin egokitzapen-testa (7 galdera)</a>
         <a class="btn btn-secondary" href="demo.html">Probatu Koordinatzailearen demoa</a>
@@ -176,10 +230,10 @@
 
     <section>
       <h2>Zergatik arkitektura hau eta nola osatzen duen «Memoria hedatua»</h2>
-      <p>Juan José de Haroren <strong>Memoria hedatua</strong> ekosistemak funtsezko arazo bat ebatzi zuen: ordenagailu baten barruan agenteen amnesia saihestea, Antigravity, Claude Code edo Codex bezalako tresnen artean profila, oharrak eta wikia partekatuz.</p><p>Bolumena dozenaka proiektu errealetara hazten denean —nire kasuan, <strong>+50 proiektu aktibo</strong> hezkuntza-aplikazioen, gelako jokoen, etxeko automatizazioaren eta tresna pertsonalen artean, <strong>Antigravity (AGY CLI)</strong> erabiliz—, hiru erronka berri agertzen dira: milaka hitzetaraino puzten diren egoera-fitxategiak, egiteke dauden ehunka atazaren ikuspegi globala galtzea eta ekipoak sinkronizatzean ikastetxeko datuak (DBEO/RGPD) edo gako pribatuak GitHubera agerian uzteko arrisku kritikoa.</p><p>Gida honek ekoizpenean probatutako, Telegrameko <a href="https://t.me/ChatGPTedu" target="_blank" rel="noopener noreferrer">ChatGPT-IA-edu</a> eta <a href="https://t.me/vceduca" target="_blank" rel="noopener noreferrer">Vibe Coding Educativo</a> irakasle-komunitateekin kontrastatutako eta <strong>tresnarekiko agnostikoa</strong> den arkitektura modular bat dokumentatzen du: <strong>AGY CLI, Claude Code, Codex edo Gemini CLI</strong> tresnekin aplika dezakezu, eta benetan behar duzun maila soilik ezarri.</p>
+      <p>Juan José de Haroren <strong>Memoria hedatua</strong> ekosistemak funtsezko arazo bat ebatzi zuen: ordenagailu baten barruan agenteen amnesia saihestea, Antigravity, Claude Code edo Codex bezalako tresnen artean profila, oharrak eta wikia partekatuz.</p><p>Bolumena dozenaka proiektu errealetara hazten denean —nire kasuan, <strong>+50 proiektu aktibo</strong> hezkuntza-aplikazioen, gelako jokoen, etxeko automatizazioaren eta tresna pertsonalen artean, <strong>Antigravity (<a class="gloss-term" href="glossari.html#cli-agent" data-gloss="cli-agent">AGY CLI</a>)</strong> erabiliz—, hiru erronka berri agertzen dira: milaka hitzetaraino puzten diren egoera-fitxategiak, egiteke dauden ehunka atazaren ikuspegi globala galtzea eta ekipoak sinkronizatzean ikastetxeko datuak (DBEO/RGPD) edo gako pribatuak GitHubera agerian uzteko arrisku kritikoa.</p><p>Gida honek ekoizpenean probatutako, Telegrameko <a href="https://t.me/ChatGPTedu" target="_blank" rel="noopener noreferrer">ChatGPT-IA-edu</a> eta <a href="https://t.me/vceduca" target="_blank" rel="noopener noreferrer">Vibe Coding Educativo</a> irakasle-komunitateekin kontrastatutako eta <strong><a class="gloss-term" href="glossari.html#tool-agnostic" data-gloss="tool-agnostic">tresnarekiko agnostikoa</a></strong> den arkitektura modular bat dokumentatzen du: <strong>AGY CLI, Claude Code, Codex edo Gemini CLI</strong> tresnekin aplika dezakezu, eta benetan behar duzun maila soilik ezarri.</p>
       <div class="callout green">
         <strong>Profil teknikorik ez baduzu, hasi 1. mailatik (scriptik eta zerbitzaririk gabe)</strong>
-        <p>Ez duzu NASik muntatu, <code>rclone</code> instalatu edo scriptik ukitu behar etekina ateratzeko. Zure agenteak ikastaro baten edo gelako aplikazio batzuen haria ez galtzea soilik nahi baduzu, hasi <strong>1. mailatik</strong> (3 Markdown testu-fitxategi besterik ez). Minutu 1ean egiazta dezakezu zein maila komeni zaizun <a href="diagnostic.html">7 galderako autodiagnosi-testarekin</a>.</p>
+        <p>Ez duzu NASik muntatu, <a class="gloss-term" href="glossari.html#rclone" data-gloss="rclone"><code>rclone</code></a> instalatu edo scriptik ukitu behar etekina ateratzeko. Zure agenteak ikastaro baten edo gelako aplikazio batzuen haria ez galtzea soilik nahi baduzu, hasi <strong>1. mailatik</strong> (3 <a class="gloss-term" href="glossari.html#markdown" data-gloss="markdown">Markdown</a> testu-fitxategi besterik ez). Minutu 1ean egiazta dezakezu zein maila komeni zaizun <a href="diagnostic.html">7 galderako autodiagnosi-testarekin</a>.</p>
       </div>
     </section>
 
@@ -199,7 +253,7 @@ Auditatu nire egungo lan-eremua IRAKURKETA HUTSEKO MODUAN (fitxategirik sortu ed
 3) Baloratu modu zintzoan 4 maila modularretatik zein komeni zaidan ezartzea (1., 2., 3. edo 4. maila) eta zein zati EZ ditudan behar.</pre>
 </div></div><div class="tab-panel" role="tabpanel" id="panel-tab-install" aria-labelledby="btn-tab-install" hidden><div class="prompt-box">
   <div class="prompt-head">
-    <span class="prompt-title">Ezarpen modular gidaturako prompta (v1.1.0)</span>
+    <span class="prompt-title">Ezarpen modular gidaturako prompta (v1.2.0)</span>
     <button type="button" class="copy-btn" data-copy-target="pr-tab-install" data-copied="Kopiatuta!">Kopiatu</button>
   </div>
   <pre class="prompt-body" id="pr-tab-install" tabindex="0">Nire beharretara egokitutako AA Lan-eremuaren Arkitektura ezarri nahi dut.
@@ -217,18 +271,24 @@ Bertsio berri bat badago, irakurri novetats.md eta ACTUALITZACIO_IA.md, laburbil
 
     <section>
       <h2>Arakatu arkitekturaren pieza bakoitza</h2>
-      <div class="grid-2"><article class="card"><span class="card-tag ">01 · MEMORIA</span><h3><a href="memoria.html">Memoria mugatua eta ohar partekatuak</a></h3><p>350 / 400 / 2.000 hitzeko araua, HISTORIC_SESSIONS.md fitxategira egindako galera gabeko errotazioa eta 50 proiektu izateak testuinguru-kontsumoa zergatik ez duen biderkatzen.</p></article><article class="card"><span class="card-tag ">02 · GOBERNANTZA</span><h3><a href="coordinador.html">Lan-eremuaren Koordinatzailea (+ Demoa)</a></h3><p>Mendekotasunik gabeko Python script bakar batek JSON, Markdown eta HTML aginte-taula sortzen ditu, Git semaforoarekin, auditoriarekin eta klik bakarreko CLI promptarekin.</p></article><article class="card"><span class="card-tag terra">03 · SEGURTASUNA</span><h3><a href="sincronitzacio.html">3-2-1 sinkronizazioa eta DBEO blindajea</a></h3><p>GitHub Pribatua + rclone kanal bikoitza, .gitignore_global, 24/7 nodorako aukerak (Synology/QNAP NASa, Mini-PCa, Raspberry Pi) eta Btrfs/ZFS snapshotak.</p></article><article class="card"><span class="card-tag green">04 · ERABAKIA</span><h3><a href="diagnostic.html">Autodiagnosi interaktiboa eta Promptak</a></h3><p>7 galderako testa ezarpen partziala edo osoa erabakitzeko + mahaigaineko edozein agenterentzako neurrira egindako prompt-sortzailea.</p></article></div>
+      <div class="grid-2"><article class="card"><span class="card-tag ">01 · MEMORIA</span><h3><a href="memoria.html">Memoria mugatua eta ohar partekatuak</a></h3><p>350 / 400 / 2.000 hitzeko araua, <a class="gloss-term" href="glossari.html#cold-archive" data-gloss="cold-archive">HISTORIC_SESSIONS.md</a> fitxategira egindako <a class="gloss-term" href="glossari.html#lossless-rotation" data-gloss="lossless-rotation">galera gabeko errotazioa</a> eta 50 proiektu izateak testuinguru-kontsumoa zergatik ez duen biderkatzen.</p></article><article class="card"><span class="card-tag ">02 · GOBERNANTZA</span><h3><a href="coordinador.html">Lan-eremuaren Koordinatzailea (+ Demoa)</a></h3><p>Mendekotasunik gabeko Python script bakar batek <a class="gloss-term" href="glossari.html#json-index" data-gloss="json-index">JSON</a>, Markdown eta HTML aginte-taula sortzen ditu, <a class="gloss-term" href="glossari.html#git-repo" data-gloss="git-repo">Git</a> semaforoarekin, auditoriarekin eta klik bakarreko CLI promptarekin.</p></article><article class="card"><span class="card-tag terra">03 · SEGURTASUNA</span><h3><a href="sincronitzacio.html">3-2-1 sinkronizazioa eta DBEO blindajea</a></h3><p>GitHub Pribatua + rclone kanal bikoitza, <a class="gloss-term" href="glossari.html#gitignore-global" data-gloss="gitignore-global">.gitignore_global</a>, 24/7 nodorako aukerak (Synology/QNAP NASa, Mini-PCa, <a class="gloss-term" href="glossari.html#sbc" data-gloss="sbc">Raspberry Pi</a>) eta <a class="gloss-term" href="glossari.html#snapshots" data-gloss="snapshots">Btrfs/ZFS snapshotak</a>.</p></article><article class="card"><span class="card-tag green">04 · ERABAKIA</span><h3><a href="diagnostic.html">Autodiagnosi interaktiboa eta Promptak</a></h3><p>7 galderako testa ezarpen partziala edo osoa erabakitzeko + mahaigaineko edozein agenterentzako neurrira egindako prompt-sortzailea.</p></article></div>
     </section>
 
     <section id="glossari">
-      <h2>Glosario azkarra irakasleentzat eta profil ez-teknikoentzat</h2>
-      <p>Gidan zehar agertzen diren termino teknikoen definizio argia:</p>
-      <details class="accordion">
-        <summary>Zabaldu oinarrizko glosarioa (8 kontzeptu gako)</summary>
-        <dl class="glossary"><div class="gloss-item"><dt>Mahaigaineko agentea / CLI</dt><dd>Zure ordenagailuko karpeten barruan zuzenean lan egiten duen AA laguntzailea (AGY CLI, Claude Code, Codex edo Gemini CLI bezalakoa), ez web txat batean soilik.</dd></div><div class="gloss-item"><dt>Git eta biltegia</dt><dd>Kodearen eta testu-fitxategien aldaketen historia gordetzen duen sistema, ordenagailuen artean sinkronizatzeko eta behar izanez gero atzera egiteko aukera ematen duena.</dd></div><div class="gloss-item"><dt>.gitignore_global</dt><dd>Gitek fitxategi sentikorrak (.env, ikasleen kalkulu-orriak, gakoak) GitHubera inoiz ez igotzea automatikoki eragozten duen arau globalen fitxategia.</dd></div><div class="gloss-item"><dt>rclone</dt><dd>Komando-lerroko tresna librea, fitxategi pribatuak kodearengandik bereizita zure hodeira (Google Drive, Nextcloud, S3) modu selektiboan kopiatzeko.</dd></div><div class="gloss-item"><dt>Slug eta projects-map.json</dt><dd>GitHubek URL baterako erabiltzen duen azenturik eta zuriunerik gabeko izen sinplifikatua; projects-map.json fitxategiak izen hori zure benetako karpetara itzultzen du.</dd></div><div class="gloss-item"><dt>24/7 nodoa / NAS</dt><dd>Egun osoan piztuta dagoen etxeko zerbitzari txiki bat (Synology/QNAP NASa, Mini-PCa edo Raspberry Pi), kopia sinkronizatu bat automatikoki mantentzen duena.</dd></div><div class="gloss-item"><dt>Snapshotak (Btrfs / ZFS)</dt><dd>Diskoaren argazki aldaezinak, ustekabeko ezabatze edo ransomware baten aurrean ordu edo egun batzuk lehenagoko fitxategiak segundotan berreskuratzeko aukera ematen dutenak.</dd></div><div class="gloss-item"><dt>OAuth Client ID</dt><dd>Google Cloud-en sortzen den identifikatzaile propio eta doakoa, rclone zure Google Drive-rekin gako partekatu baten mende egon gabe konekta dadin.</dd></div></dl>
-      </details>
+      <h2>Korpuseko maila anitzeko glosarioa (33 termino)</h2>
+      <div class="card gloss-teaser">
+        <p>Gida osoan zehar, termino teknikoak azpimarra puntuatu sotil batekin markatuta daude: pasa sagua edo ukitu definizio argi bat haria galdu gabe irakurtzeko, edo arakatu irakurle-mailaren arabera iragaz daitekeen glosario osoa.</p>
+        <div class="gloss-badge-row"><span class="status-pill level-basic">🟢 Oinarrizkoa · Hasiberriak eta irakasleak</span><span class="status-pill level-inter">🔵 Ertaina · Git eta Agente fluxua</span><span class="status-pill level-adv">🟠 Aurreratua · 24/7 Azpiegitura</span></div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="glossari.html">Arakatu Glosario osoa (33 termino mailaka) →</a>
+        </div>
+      </div>
     </section>
     
+<div id="gloss-popover" class="gloss-popover" popover="manual" role="region" aria-label="Glosarioa" hidden></div>
+<script type="application/json" id="gloss-page-data">{"popoverLink": "Ikusi xehetasuna glosarioan →", "popoverClose": "Itxi definizioa", "terms": {"cli-agent": {"term": "Mahaigaineko / CLI agentea", "level": "basic", "levelLabel": "🟢 Oinarrizkoa", "short": "Zure ordenagailuko karpeten barruan zuzenean lan egiten duen IA laguntzailea (terminaletik edo editore batetik), ez web-txat batean bakarrik."}, "cold-archive": {"term": "Artxibo hotza (HISTORIC_SESSIONS.md)", "level": "inter", "levelLabel": "🔵 Ertaina", "short": "Saio zaharren aktak gordetzen diren fitxategi historikoa, ezer ez galtzeko baina agenteak eskatzen diozunean bakarrik kontsultatzeko."}, "git-repo": {"term": "Git eta biltegia", "level": "basic", "levelLabel": "🟢 Oinarrizkoa", "short": "Kodearen eta testu-fitxategien aldaketa-historia osoa gordetzen duen bertsio-kontrol sistema, ordenagailuen artean sinkronizatzeko eta atzera egiteko."}, "gitignore-global": {"term": ".gitignore_global (core.excludesfile)", "level": "inter", "levelLabel": "🔵 Ertaina", "short": "Arau-zerrenda globala, Git-i ordenagailuko edozein proiektutan fitxategi sentikorrak jarraitzea edo igotzea automatikoki debekatzen diona."}, "json-index": {"term": "JSON (WORKSPACE_INDEX.json)", "level": "inter", "levelLabel": "🔵 Ertaina", "short": "Gako-balio bikoteetan egituratutako datu-formatu estandarra, edozein script edo tresna informatikok erraz irakurtzen duena."}, "lossless-rotation": {"term": "Lossless errotazioa (galerarik gabekoa)", "level": "inter", "levelLabel": "🔵 Ertaina", "short": "Fitxategi aktibo bateko informazio zaharra artxibo historikora eramatea, datu garrantzitsurik ezabatu edo laburtu gabe."}, "markdown": {"term": "Markdown (.md)", "level": "basic", "levelLabel": "🟢 Oinarrizkoa", "short": "Testu arrunteko formatu oso arina, sinbolo errazak (# izenburuak, - zerrendak, [ ] zereginak) erabiltzen dituena eta pertsonek zein IA agenteek erraz irakurtzen dutena."}, "rclone": {"term": "rclone", "level": "inter", "levelLabel": "🔵 Ertaina", "short": "Komando-lerroko tresna libre eta arina, fitxategiak hautatuta zure hodei pribatura (Google Drive, Nextcloud, WebDAV edo S3) kopiatzen dituena."}, "rgpd-firewall": {"term": "RGPD eta datu-suhesia", "level": "basic", "levelLabel": "🟢 Oinarrizkoa", "short": "Europako Datuak Babesteko Erregelamendu Orokorra eta ikasleen edo pertsonen datuak baimendutako inguruneetatik ateratzea eragozten duten hesi teknikoak."}, "rule-321": {"term": "3-2-1 segurtasun-kopien araua", "level": "inter", "levelLabel": "🔵 Ertaina", "short": "Segurtasun-kopietako praktika on unibertsala: datuen 3 kopia izatea, 2 euskarri desberdinetan, eta gutxienez kopia 1 etxetik kanpo."}, "sbc": {"term": "Mini-PC eta Raspberry Pi", "level": "inter", "levelLabel": "🔵 Ertaina", "short": "Kontsumo elektriko oso txikiko ordenagailu trinkoak, 24/7 etxeko zerbitzari gisa jardun dezaketenak NAS tradizional bat baino askoz kostu txikiagoan."}, "snapshots": {"term": "Snapshot aldaezinak (Btrfs / ZFS)", "level": "adv", "levelLabel": "🟠 Aurreratua", "short": "Diskoaren irakurketa soileko unean uneko irudiak, denboran atzera egin eta ordu edo egun batzuk lehenagoko fitxategiak segundotan berreskuratzeko."}, "tool-agnostic": {"term": "Tresnarekiko agnostikoa", "level": "inter", "levelLabel": "🔵 Ertaina", "short": "Edozein programa edo hornitzailerekin berdin funtzionatzeko diseinatua, plataforma bakar bati lotu gabe."}}}</script>
+
+    <nav class="chapter-pager" aria-label="Kapituluen arteko nabigazioa"><span class="pager-spacer" aria-hidden="true"></span><a class="pager-card pager-next" href="memoria.html"><span class="pager-dir">Hurrengoa →</span><strong class="pager-title">Memoria mugatua</strong></a></nav>
   </main>
 
   <footer class="app-footer">
@@ -245,7 +305,7 @@ Bertsio berri bat badago, irakurri novetats.md eta ACTUALITZACIO_IA.md, laburbil
         <a href="credits.html#privacitat">Pribatutasuna</a>
         <a href="index.md">Orri hau Markdown formatuan</a>
         <a href="../LLMS.md">Agenteentzako aurkibidea (LLMS.md)</a>
-        <a href="../VERSION.json">VERSION.json (v1.1.0)</a>
+        <a href="../VERSION.json">VERSION.json (v1.2.0)</a>
       </nav>
     </div>
   </footer>

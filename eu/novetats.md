@@ -8,6 +8,14 @@
 Kontsultatu https://elcordones.github.io/arquitectura-workspace-ia/VERSION.json eta https://elcordones.github.io/arquitectura-workspace-ia/eu/novetats.md. Esan iezadazu zein den argitaratutako azken bertsioa, zer dakarkion nire egungo konfigurazioari eta merezi duen nire scan_projects.py scripta edo nire txantiloiak eguneratzea.
 ```
 
+## v1.2.0 (2026-12-08) — Maila anitzeko glosarioa (33 termino) eta testuinguruko definizioak in-situ
+
+- «Glosarioa» azpiorri dedikatu berria (glossari.html + glossari.md) 5 hizkuntzetan, korpuseko 33 termino bi geruzatan azalduta: esaldi bakarreko definizio erraza eta arkitekturako xehetasun teknikoa.
+- Azentuekiko sentibera ez den berehalako bilatzailea eta iragazki interaktiboak irakurle-mailaren (Oinarrizkoa, Ertaina, Aurreratua) eta gaiaren arabera (IA eta Testuingurua, Memoria, Git/DBEO, 24/7 Hardwarea).
+- Estekatze automatiko hibridoa orri bakoitzeko terminoaren lehen agerpenean: azpimarra puntuatu sotila in-situ aurrebista-popoverrarekin (mahaigaina, teklatua eta mugikorra) eta jauzi zuzena glossari.html#terminora.
+- Barne-ainguren (#fragment) balidazio automatikoa eta ID kanonikoen paritatea hizkuntzen artean build_site.py-n.
+- Goiko menu berria 5 elementutan taldekatua goitibeherako deskribatzaileekin, hizkuntza-hautatzaile trinkoa (🌐), mugikorreko menu bertikala (<dialog>) eta «← Aurrekoa / Hurrengoa →» nabigazio sekuentziala kapitulu bakoitzaren amaieran.
+
 ## v1.1.0 (2026-12-07) — Kredituak eta MIAE 2.1 gardentasuna, DBEO iturri lokalak, Telegram aurrebista eta glosarioa
 
 - «Kredituak eta gardentasuna» orri berria (credits.html), osagaikako MIAE 2.1 adierazpenarekin (4. maila arkitektura/koderako eta 5. maila itzulpenetarako), APA aipamenarekin, lizentziekin eta zero jarraipeneko pribatutasun-politikarekin, orri-oina arinduz.

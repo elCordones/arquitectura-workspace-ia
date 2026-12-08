@@ -42,17 +42,71 @@
   <circle cx="32" cy="32" r="3.6" fill="var(--terra)"/>
 </svg>
         <span>Arquitectura de Workspace IA</span>
-        <span class="brand-ver">v1.1.0</span>
+        <span class="brand-ver">v1.2.0</span>
       </a>
       <div class="header-tools">
-        <nav class="lang-nav" aria-label="Language"><a href="../ca/credits.html" hreflang="ca" aria-current="page">CA</a><a href="../es/credits.html" hreflang="es">ES</a><a href="../gl/credits.html" hreflang="gl">GL</a><a href="../eu/credits.html" hreflang="eu">EU</a><a href="../en/credits.html" hreflang="en">EN</a></nav>
+        <details class="nav-dropdown lang-dropdown" name="top-nav">
+          <summary class="lang-trigger" aria-label="Idioma">
+            <span class="lang-globe" aria-hidden="true">🌐</span>
+            <span>CA</span>
+            <span class="nav-caret" aria-hidden="true">▾</span>
+          </summary>
+          <div class="nav-menu-panel lang-menu-panel" role="group" aria-label="Idioma">
+            <a class="lang-option" href="../ca/credits.html" hreflang="ca" aria-current="page"><span class="lang-code">CA</span><span class="lang-name">Català</span></a><a class="lang-option" href="../es/credits.html" hreflang="es"><span class="lang-code">ES</span><span class="lang-name">Castellano</span></a><a class="lang-option" href="../gl/credits.html" hreflang="gl"><span class="lang-code">GL</span><span class="lang-name">Galego</span></a><a class="lang-option" href="../eu/credits.html" hreflang="eu"><span class="lang-code">EU</span><span class="lang-name">Euskara</span></a><a class="lang-option" href="../en/credits.html" hreflang="en"><span class="lang-code">EN</span><span class="lang-name">English</span></a>
+          </div>
+        </details>
         <button id="theme-toggle" class="theme-btn" type="button" data-label-dark="Fosc" data-label-light="Clar">☾</button>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-controls="mobile-nav-dialog" aria-expanded="false">
+          <span aria-hidden="true">☰</span>
+          <span>Menú</span>
+        </button>
       </div>
     </div>
     <nav class="main-nav" aria-label="Primary">
-      <div class="main-nav-inner"><a href="index.html">Visió general</a><a href="memoria.html">Memòria acotada</a><a href="coordinador.html">Coordinador</a><a href="sincronitzacio.html">Backup 3-2-1 i RGPD</a><a href="diagnostic.html">Autodiagnosi i Prompts</a><a href="maduresa.html">Evolució i maduresa</a><a href="novetats.html">Novetats</a><a href="credits.html" aria-current="page">Crèdits</a></div>
+      <div class="main-nav-inner">
+      <a class="nav-top-link" href="index.html">Visió general</a>
+      <details class="nav-dropdown" name="top-nav">
+        <summary>Arquitectura <span class="nav-caret" aria-hidden="true">▾</span></summary>
+        <div class="nav-menu-panel"><a class="nav-drop-item" href="memoria.html"><span class="nav-drop-head"><span class="nav-drop-tag">01</span><strong>Memòria acotada</strong></span><span class="nav-drop-desc">3 capes actives (350/400/2.000w) i arxiu fred</span></a><a class="nav-drop-item" href="coordinador.html"><span class="nav-drop-head"><span class="nav-drop-tag">02</span><strong>Coordinador</strong></span><span class="nav-drop-desc">Tauler HTML/MD/JSON amb scan_projects.py</span></a><a class="nav-drop-item" href="sincronitzacio.html"><span class="nav-drop-head"><span class="nav-drop-tag">03</span><strong>Backup 3-2-1 i RGPD</strong></span><span class="nav-drop-desc">Doble canal Git + rclone i node 24/7</span></a></div>
+      </details>
+      <details class="nav-dropdown" name="top-nav">
+        <summary>Eines i Demo <span class="nav-caret" aria-hidden="true">▾</span></summary>
+        <div class="nav-menu-panel"><a class="nav-drop-item" href="diagnostic.html"><span class="nav-drop-head"><span class="nav-drop-tag">TEST</span><strong>Autodiagnosi i Prompts</strong></span><span class="nav-drop-desc">Test de 7 preguntes i prompts copiables</span></a><a class="nav-drop-item" href="demo.html"><span class="nav-drop-head"><span class="nav-drop-tag">DEMO</span><strong>Demo del Coordinador</strong></span><span class="nav-drop-desc">Panell interactiu en viu amb 10 projectes</span></a><a class="nav-drop-item" href="../kit/arquitectura-workspace-ia-kit.zip"><span class="nav-drop-head"><span class="nav-drop-tag">KIT</span><strong>Descarregar Kit (.zip)</strong></span><span class="nav-drop-desc">Plantilles i scripts llestos per implantar</span></a></div>
+      </details>
+      <a class="nav-top-link" href="glossari.html">Glossari</a>
+      <details class="nav-dropdown nav-dropdown-end" name="top-nav" data-active="true">
+        <summary>Projecte <span class="nav-caret" aria-hidden="true">▾</span></summary>
+        <div class="nav-menu-panel"><a class="nav-drop-item" href="maduresa.html"><span class="nav-drop-head"><strong>Evolució i maduresa</strong></span><span class="nav-drop-desc">Fases reals i matriu d&#x27;estat per component</span></a><a class="nav-drop-item" href="novetats.html"><span class="nav-drop-head"><strong>Novetats</strong></span><span class="nav-drop-desc">Historial SemVer i VERSION.json</span></a><a class="nav-drop-item" href="credits.html" aria-current="page"><span class="nav-drop-head"><strong>Crèdits</strong></span><span class="nav-drop-desc">Autoria, declaració MIAE 2.1 i privacitat</span></a></div>
+      </details></div>
     </nav>
   </header>
+  
+  <dialog id="mobile-nav-dialog" class="mobile-nav-dialog" closedby="any" aria-label="Menú">
+    <div class="mobile-nav-head">
+      <span class="mobile-nav-brand">Arquitectura de Workspace IA</span>
+      <form method="dialog">
+        <button type="submit" class="gloss-pop-close" aria-label="Tancar el menú">×</button>
+      </form>
+    </div>
+    <nav class="mobile-nav-body" aria-label="Menú">
+      <div class="mobile-nav-direct">
+        <a class="nav-drop-item" href="index.html"><strong>Visió general</strong></a>
+        <a class="nav-drop-item" href="glossari.html"><strong>Glossari</strong></a>
+      </div>
+      <div class="mobile-nav-group">
+        <span class="mobile-nav-group-title">Arquitectura</span>
+        <a class="nav-drop-item" href="memoria.html"><span class="nav-drop-head"><span class="nav-drop-tag">01</span><strong>Memòria acotada</strong></span><span class="nav-drop-desc">3 capes actives (350/400/2.000w) i arxiu fred</span></a><a class="nav-drop-item" href="coordinador.html"><span class="nav-drop-head"><span class="nav-drop-tag">02</span><strong>Coordinador</strong></span><span class="nav-drop-desc">Tauler HTML/MD/JSON amb scan_projects.py</span></a><a class="nav-drop-item" href="sincronitzacio.html"><span class="nav-drop-head"><span class="nav-drop-tag">03</span><strong>Backup 3-2-1 i RGPD</strong></span><span class="nav-drop-desc">Doble canal Git + rclone i node 24/7</span></a>
+      </div>
+      <div class="mobile-nav-group">
+        <span class="mobile-nav-group-title">Eines i Demo</span>
+        <a class="nav-drop-item" href="diagnostic.html"><span class="nav-drop-head"><span class="nav-drop-tag">TEST</span><strong>Autodiagnosi i Prompts</strong></span><span class="nav-drop-desc">Test de 7 preguntes i prompts copiables</span></a><a class="nav-drop-item" href="demo.html"><span class="nav-drop-head"><span class="nav-drop-tag">DEMO</span><strong>Demo del Coordinador</strong></span><span class="nav-drop-desc">Panell interactiu en viu amb 10 projectes</span></a><a class="nav-drop-item" href="../kit/arquitectura-workspace-ia-kit.zip"><span class="nav-drop-head"><span class="nav-drop-tag">KIT</span><strong>Descarregar Kit (.zip)</strong></span><span class="nav-drop-desc">Plantilles i scripts llestos per implantar</span></a>
+      </div>
+      <div class="mobile-nav-group">
+        <span class="mobile-nav-group-title">Projecte</span>
+        <a class="nav-drop-item" href="maduresa.html"><span class="nav-drop-head"><strong>Evolució i maduresa</strong></span><span class="nav-drop-desc">Fases reals i matriu d&#x27;estat per component</span></a><a class="nav-drop-item" href="novetats.html"><span class="nav-drop-head"><strong>Novetats</strong></span><span class="nav-drop-desc">Historial SemVer i VERSION.json</span></a><a class="nav-drop-item" href="credits.html" aria-current="page"><span class="nav-drop-head"><strong>Crèdits</strong></span><span class="nav-drop-desc">Autoria, declaració MIAE 2.1 i privacitat</span></a>
+      </div>
+    </nav>
+  </dialog>
 
   <main id="main-content" class="page-main">
     
@@ -64,14 +118,14 @@
 
     <section id="autoria">
       <h2>Autoria</h2>
-      <p><strong>Arquitectura de Workspace IA</strong> és obra de <strong>David Cordones</strong> (2026), fruit de l'experiència real operant més de 50 projectes educatius, jocs d'aula, utilitats personals i automatització domèstica amb agents d'IA d'escriptori.</p><p>Tot el codi font del generador, les plantilles i el kit replicable són públics i auditables al repositori <a href="https://github.com/elCordones/arquitectura-workspace-ia" target="_blank" rel="noopener noreferrer">github.com/elCordones/arquitectura-workspace-ia</a>.</p>
+      <p><strong>Arquitectura de <a class="gloss-term" href="glossari.html#workspace" data-gloss="workspace">Workspace</a> IA</strong> és obra de <strong>David Cordones</strong> (2026), fruit de l'experiència real operant més de 50 projectes educatius, jocs d'aula, utilitats personals i automatització domèstica amb agents d'IA d'escriptori.</p><p>Tot el codi font del generador, les plantilles i el kit replicable són públics i auditables al <a class="gloss-term" href="glossari.html#git-repo" data-gloss="git-repo">repositori</a> <a href="https://github.com/elCordones/arquitectura-workspace-ia" target="_blank" rel="noopener noreferrer">github.com/elCordones/arquitectura-workspace-ia</a>.</p>
     </section>
 
     <section id="ia">
       <h2>Declaració d&#x27;ús d&#x27;IA per components (Marc MIAE 2.1)</h2>
-      <p>Seguint el <strong>Marc per a la integració de la IA generativa (MIAE 2.1)</strong> de Juan José de Haro, declarem el nivell concret de cada component en lloc d'una etiqueta o interval genèric:</p>
-      <div class="table-wrap"><table><thead><tr><th>Nivell MIAE 2.1</th><th>Component</th><th>Repartiment real persona – IA</th></tr></thead><tbody><tr><td><span class="status-pill miae-4">Nivell 4 · Cocreació</span></td><td><strong>Arquitectura, memòria acotada i seguretat RGPD</strong></td><td>Disseny nascut de l&#x27;experiència real de l&#x27;autor operant +50 projectes, contrastat i refinat en diàleg bidireccional iteratiu amb l&#x27;agent. L&#x27;autor pren totes les decisions d&#x27;arquitectura, límits i privacitat.</td></tr><tr><td><span class="status-pill miae-4">Nivell 4 · Cocreació</span></td><td><strong>Generador estàtic, diagrames SVG, demo i test d&#x27;autodiagnosi</strong></td><td>Elaborats en col·laboració iterativa amb revisió de contingut, estructura, accessibilitat, allotjament local de fonts i auditoria de privacitat dirigits i validats per l&#x27;autor.</td></tr><tr><td><span class="status-pill miae-5">Nivell 5 · La persona supervisa</span></td><td><strong>Traduccions multilingües (ES, GL, EU, EN)</strong></td><td>Traduccions generades per IA a partir de l&#x27;original en català amb validació estructural automàtica i supervisió general de l&#x27;autor, sense revisió lingüística professional.</td></tr></tbody></table></div>
-      <p><strong>Eines i models utilitzats:</strong> Antigravity (AGY CLI) amb models de les famílies Gemini i Claude Opus, desembre de 2026.</p>
+      <p>Seguint el <strong>Marc per a la integració de la IA generativa (<a class="gloss-term" href="glossari.html#miae" data-gloss="miae">MIAE 2.1</a>)</strong> de Juan José de Haro, declarem el nivell concret de cada component en lloc d'una etiqueta o interval genèric:</p>
+      <div class="table-wrap"><table><thead><tr><th>Nivell MIAE 2.1</th><th>Component</th><th>Repartiment real persona – IA</th></tr></thead><tbody><tr><td><span class="status-pill miae-4">Nivell 4 · Cocreació</span></td><td><strong>Arquitectura, <a class="gloss-term" href="glossari.html#bounded-memory" data-gloss="bounded-memory">memòria acotada</a> i seguretat <a class="gloss-term" href="glossari.html#rgpd-firewall" data-gloss="rgpd-firewall">RGPD</a></strong></td><td>Disseny nascut de l&#x27;experiència real de l&#x27;autor operant +50 projectes, contrastat i refinat en diàleg bidireccional iteratiu amb l&#x27;agent. L&#x27;autor pren totes les decisions d&#x27;arquitectura, límits i privacitat.</td></tr><tr><td><span class="status-pill miae-4">Nivell 4 · Cocreació</span></td><td><strong>Generador estàtic, diagrames SVG, demo i test d&#x27;autodiagnosi</strong></td><td>Elaborats en col·laboració iterativa amb revisió de contingut, estructura, accessibilitat, allotjament local de fonts i auditoria de privacitat dirigits i validats per l&#x27;autor.</td></tr><tr><td><span class="status-pill miae-5">Nivell 5 · La persona supervisa</span></td><td><strong>Traduccions multilingües (ES, GL, EU, EN)</strong></td><td>Traduccions generades per IA a partir de l&#x27;original en català amb validació estructural automàtica i supervisió general de l&#x27;autor, sense revisió lingüística professional.</td></tr></tbody></table></div>
+      <p><strong>Eines i models utilitzats:</strong> Antigravity (<a class="gloss-term" href="glossari.html#cli-agent" data-gloss="cli-agent">AGY CLI</a>) amb models de les famílies Gemini i Claude Opus, desembre de 2026.</p>
       <div class="callout amber"><p><strong>Nota sobre idiomes:</strong> La versió en <strong>català</strong> és la font canònica revisada directament per l'autor. Les versions en castellà, gallec, euskera i anglès són traduccions assistides per IA (Nivell 5 MIAE) sense correcció professional; qualsevol millora via GitHub és benvinguda.</p></div>
       <div class="cta-row">
         <a class="btn btn-secondary" href="https://jjdeharo.github.io/miae/ca/" target="_blank" rel="noopener noreferrer">Consultar el marc oficial MIAE 2.1 →</a>
@@ -96,7 +150,7 @@
     <span class="prompt-title">Com citar aquesta obra</span>
     <button type="button" class="copy-btn" data-copy-target="pr-cite" data-copied="Copiat!">Copia</button>
   </div>
-  <pre class="prompt-body" id="pr-cite" tabindex="0">Cordones, D. (2026). Arquitectura de Workspace IA: memòria acotada, coordinador determinista i backup 3-2-1 RGPD per a agents d&#x27;escriptori (versió 1.1.0). https://elcordones.github.io/arquitectura-workspace-ia/ca/</pre>
+  <pre class="prompt-body" id="pr-cite" tabindex="0">Cordones, D. (2026). Arquitectura de Workspace IA: memòria acotada, coordinador determinista i backup 3-2-1 RGPD per a agents d&#x27;escriptori (versió 1.2.0). https://elcordones.github.io/arquitectura-workspace-ia/ca/</pre>
 </div>
     </section>
 
@@ -110,6 +164,10 @@
       <p>Aquest és un lloc web estàtic allotjat a GitHub Pages sense cookies, sense analítica, sense rastrejadors i <strong>sense peticions a servidors de tercers</strong>: tant les tipografies WOFF2 com la insígnia CC BY-SA s'allotgen localment per evitar exposar la teva adreça IP a Google Fonts ni a cap CDN extern.</p><p>L'únic emmagatzematge local al navegador és la preferència visual de tema clar/fosc (<code>localStorage: aw_theme</code>). Tant el qüestionari d'autodiagnosi de 7 preguntes com la demo interactiva del Coordinador s'executen 100% al teu navegador i mai no envien cap resposta fora del dispositiu.</p>
     </section>
     
+<div id="gloss-popover" class="gloss-popover" popover="manual" role="region" aria-label="Glossari" hidden></div>
+<script type="application/json" id="gloss-page-data">{"popoverLink": "Veure detall al glossari →", "popoverClose": "Tancar definició", "terms": {"bounded-memory": {"term": "Memòria acotada (sostre de paraules)", "level": "basic", "levelLabel": "🟢 Bàsic", "short": "Posar un límit màxim de mida als fitxers que llegeix l'agent en obrir una sessió perquè continuï sent ràpid i precís."}, "cli-agent": {"term": "Agent d'escriptori / CLI", "level": "basic", "levelLabel": "🟢 Bàsic", "short": "Un assistent d'IA que treballa directament dins les carpetes del teu ordinador (des del terminal o un editor), no només dins d'un xat web."}, "git-repo": {"term": "Git i repositori", "level": "basic", "levelLabel": "🟢 Bàsic", "short": "Sistema de control de versions que desa tot l'historial de canvis del codi i dels fitxers de text per sincronitzar-los i poder tornar enrere."}, "miae": {"term": "Marc MIAE 2.1", "level": "basic", "levelLabel": "🟢 Bàsic", "short": "Estàndard educatiu creat per Juan José de Haro per declarar amb transparència quin grau de participació ha tingut la IA en una obra o tasca."}, "rgpd-firewall": {"term": "RGPD i tallafocs de dades", "level": "basic", "levelLabel": "🟢 Bàsic", "short": "El Reglament General de Protecció de Dades europeu i les barreres tècniques que garanteixen que cap dada personal o d'alumnat surti d'entorns autoritzats."}, "workspace": {"term": "Workspace (espai de treball)", "level": "basic", "levelLabel": "🟢 Bàsic", "short": "La carpeta principal del teu ordinador on conviuen ordenadament tots els teus projectes, notes i scripts."}}}</script>
+
+    <nav class="chapter-pager" aria-label="Navegació entre capítols"><a class="pager-card pager-prev" href="novetats.html"><span class="pager-dir">← Anterior</span><strong class="pager-title">Novetats</strong></a><span class="pager-spacer" aria-hidden="true"></span></nav>
   </main>
 
   <footer class="app-footer">
@@ -126,7 +184,7 @@
         <a href="credits.html#privacitat">Privacitat</a>
         <a href="credits.md">Aquesta pàgina en Markdown</a>
         <a href="../LLMS.md">Índex per a agents (LLMS.md)</a>
-        <a href="../VERSION.json">VERSION.json (v1.1.0)</a>
+        <a href="../VERSION.json">VERSION.json (v1.2.0)</a>
       </nav>
     </div>
   </footer>

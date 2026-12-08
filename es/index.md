@@ -24,7 +24,7 @@ Audita mi workspace actual EN MODO SOLO LECTURA (sin crear ni modificar ningún 
 3) Valora de forma honesta cuál de los 4 niveles modulares me conviene adoptar (Nivel 1, 2, 3 o 4) y qué partes NO necesito.
 ```
 
-### 2. Implantar el Kit — Prompt de implantación modular guiada (v1.1.0)
+### 2. Implantar el Kit — Prompt de implantación modular guiada (v1.2.0)
 
 ```text
 Quiero implantar la Arquitectura de Workspace IA adaptada a mi caso.
@@ -46,15 +46,8 @@ Si hay una versión nueva, lee novetats.md y ACTUALITZACIO_IA.md, resúmeme los 
 - **03 · SEGURIDAD · [Sincronización 3-2-1 y blindaje RGPD](sincronitzacio.md)**: Doble canal GitHub Privado + rclone, .gitignore_global, opciones de nodo 24/7 (NAS Synology/QNAP, Mini-PC, Raspberry Pi) y snapshots Btrfs/ZFS.
 - **04 · DECISIÓN · [Autodiagnóstico interactivo y Prompts](diagnostic.md)**: Test de 7 preguntas para decidir una adopción parcial o total + generador de prompt a medida para cualquier agente de escritorio.
 
-## Glosario rápido para docentes y perfiles no técnicos
+## Glosario multinivel del corpus (33 términos)
 
-Definición sencilla de los términos técnicos que aparecen a lo largo de la guía:
+A lo largo de toda la guía, los términos técnicos aparecen marcados con un subrayado punteado discreto: pasa el ratón o tócalos para leer una definición sencilla sin perder el hilo, o explora el glosario completo filtrable por nivel de lectura.
 
-- **Agente de escritorio / CLI**: Un asistente de IA (como AGY CLI, Claude Code, Codex o Gemini CLI) que trabaja directamente dentro de las carpetas de tu ordenador, no solo en un chat web.
-- **Git y repositorio**: Sistema que guarda el historial de cambios del código y de los archivos de texto, permitiendo sincronizarlos entre ordenadores y volver atrás si hace falta.
-- **.gitignore_global**: Archivo de reglas globales que impide automáticamente que Git suba jamás archivos sensibles (.env, hojas de cálculo de alumnado, claves) a GitHub.
-- **rclone**: Herramienta libre de línea de comandos para copiar selectivamente archivos privados hacia tu nube (Google Drive, Nextcloud, S3) separados del código.
-- **Slug y projects-map.json**: Nombre simplificado sin tildes ni espacios que usa GitHub para una URL; el archivo projects-map.json traduce ese nombre hacia tu carpeta real.
-- **Nodo 24/7 / NAS**: Un pequeño servidor doméstico encendido todo el día (NAS Synology/QNAP, Mini-PC o Raspberry Pi) que mantiene una copia sincronizada automáticamente.
-- **Snapshots (Btrfs / ZFS)**: Instantáneas inmutables del disco que permiten recuperar archivos de horas o días atrás en segundos ante un borrado accidental o ransomware.
-- **Client ID OAuth**: Identificador propio y gratuito que se crea en Google Cloud para que rclone conecte con tu Google Drive sin depender de una clave compartida.
+- [Explorar el Glosario completo (33 términos por niveles) →](glossari.md)

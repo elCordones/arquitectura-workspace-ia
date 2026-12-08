@@ -41,7 +41,7 @@ Arkitektura hau eta gelako zein pribatutasuneko bere benetako beharrak Telegrame
 ## Nola aipatu lan hau
 
 ```text
-Cordones, D. (2026). AA Lan-eremuaren Arkitektura: memoria mugatua, koordinatzaile determinista eta 3-2-1 DBEO babeskopia mahaigaineko agenteentzat (1.1.0 bertsioa). https://elcordones.github.io/arquitectura-workspace-ia/eu/
+Cordones, D. (2026). AA Lan-eremuaren Arkitektura: memoria mugatua, koordinatzaile determinista eta 3-2-1 DBEO babeskopia mahaigaineko agenteentzat (1.2.0 bertsioa). https://elcordones.github.io/arquitectura-workspace-ia/eu/
 ```
 
 ## Lizentzia irekiak eta tipografiak

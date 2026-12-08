@@ -1,5 +1,7 @@
 """Eduki osoak euskaraz (build_site.py-rako eskema kanonikoa)."""
 
+from glossary_eu import GLOSSARY_PAGE
+
 DATA = {
     "lang": "eu",
     "lang_name": "Euskara",
@@ -27,9 +29,32 @@ DATA = {
             "coordinador": "Koordinatzailea",
             "sincronitzacio": "3-2-1 Babeskopia eta DBEO",
             "diagnostic": "Autodiagnosia eta Promptak",
+            "glossari": "Glosarioa",
             "maduresa": "Bilakaera eta heldutasuna",
             "novetats": "Berritasunak",
             "credits": "Kredituak",
+        },
+        "menu_btn": "Menua",
+        "menu_close": "Itxi menua",
+        "lang_label": "Hizkuntza",
+        "pager_label": "Kapituluen arteko nabigazioa",
+        "pager_prev": "Aurrekoa",
+        "pager_next": "Hurrengoa",
+        "nav_arch": "Arkitektura",
+        "nav_tools": "Tresnak eta Demoa",
+        "nav_project": "Proiektua",
+        "nav_demo": "Koordinatzailearen Demoa",
+        "nav_kit": "Deskargatu Kita (.zip)",
+        "nav_desc": {
+            "memoria": "3 geruza aktibo (350/400/2.000w) eta artxibo hotza",
+            "coordinador": "HTML/MD/JSON panela scan_projects.py bidez",
+            "sincronitzacio": "Git + rclone kanal bikoitza eta 24/7 nodoa",
+            "diagnostic": "7 galderako testa eta kopiatzeko promptak",
+            "demo": "Zuzeneko panel interaktiboa 10 proiekturekin",
+            "kit": "Ezartzeko prest dauden txantiloiak eta scriptak",
+            "maduresa": "Benetako faseak eta osagaikako egoera-matrizea",
+            "novetats": "SemVer historikoa eta VERSION.json",
+            "credits": "Egiletza, MIAE 2.1 adierazpena eta pribatutasuna",
         },
         "demo_title": "Koordinatzailearen Demo Interaktiboa",
         "demo_banner": "% 100 fikziozko datuak iragazkiak, fitxak, 2.000 hitzeko auditoria eta CLI promptaren kopia probatzeko.",
@@ -269,7 +294,7 @@ DATA = {
         "index": {
             "meta_title": "AA Lan-eremuaren Arkitektura — Memoria, Koordinatzailea eta 3-2-1 Babeskopia",
             "meta_desc": "Gida teknikoa eta kit erreplikagarria mahaigaineko AA agenteekin dozenaka proiektu gobernatzeko: memoria mugatua, koordinatzaile determinista eta DBEO sinkronizazio hibridoa.",
-            "eyebrow": "LAN-EREMUAREN INGENIARITZA · v1.1.0",
+            "eyebrow": "LAN-EREMUAREN INGENIARITZA · v1.2.0",
             "h1": "AA Agenteentzako Lan-eremuaren Arkitektura",
             "lead": "Nola igaro elkarrizketa isolatuetatik 50 proiektu baino gehiago gobernatzera mahaigainekoaren, eramangarriaren eta 24/7 etxeko nodoaren artean: hitz-mugadun memoria partekatua, mendekotasunik gabeko aginte-taula koordinatzailea eta datu sentikorrentzako (DBEO) blindatutako 3-2-1 babeskopia.",
             "cta_diag": "Egin egokitzapen-testa (7 galdera)",
@@ -306,7 +331,7 @@ DATA = {
                 (
                     "tab-install",
                     "2. Kita ezarri",
-                    "Ezarpen modular gidaturako prompta (v1.1.0)",
+                    "Ezarpen modular gidaturako prompta (v1.2.0)",
                     "Nire beharretara egokitutako AA Lan-eremuaren Arkitektura ezarri nahi dut.\n"
                     "Deskargatu https://elcordones.github.io/arquitectura-workspace-ia/kit/arquitectura-workspace-ia-kit.zip, "
                     "deskonprimatu aldi baterako karpeta batean, irakurri INSTALACIO_IA.md osorik eta berrikusi scriptak ezer exekutatu aurretik.\n"
@@ -327,20 +352,16 @@ DATA = {
                 ("03 · SEGURTASUNA", "3-2-1 sinkronizazioa eta DBEO blindajea", "GitHub Pribatua + rclone kanal bikoitza, .gitignore_global, 24/7 nodorako aukerak (Synology/QNAP NASa, Mini-PCa, Raspberry Pi) eta Btrfs/ZFS snapshotak.", "sincronitzacio.html", "terra"),
                 ("04 · ERABAKIA", "Autodiagnosi interaktiboa eta Promptak", "7 galderako testa ezarpen partziala edo osoa erabakitzeko + mahaigaineko edozein agenterentzako neurrira egindako prompt-sortzailea.", "diagnostic.html", "green"),
             ],
-            "glossary_h2": "Glosario azkarra irakasleentzat eta profil ez-teknikoentzat",
-            "glossary_intro": "Gidan zehar agertzen diren termino teknikoen definizio argia:",
-            "glossary_summary": "Zabaldu oinarrizko glosarioa (8 kontzeptu gako)",
-            "glossary": [
-                ("Mahaigaineko agentea / CLI", "Zure ordenagailuko karpeten barruan zuzenean lan egiten duen AA laguntzailea (AGY CLI, Claude Code, Codex edo Gemini CLI bezalakoa), ez web txat batean soilik."),
-                ("Git eta biltegia", "Kodearen eta testu-fitxategien aldaketen historia gordetzen duen sistema, ordenagailuen artean sinkronizatzeko eta behar izanez gero atzera egiteko aukera ematen duena."),
-                (".gitignore_global", "Gitek fitxategi sentikorrak (.env, ikasleen kalkulu-orriak, gakoak) GitHubera inoiz ez igotzea automatikoki eragozten duen arau globalen fitxategia."),
-                ("rclone", "Komando-lerroko tresna librea, fitxategi pribatuak kodearengandik bereizita zure hodeira (Google Drive, Nextcloud, S3) modu selektiboan kopiatzeko."),
-                ("Slug eta projects-map.json", "GitHubek URL baterako erabiltzen duen azenturik eta zuriunerik gabeko izen sinplifikatua; projects-map.json fitxategiak izen hori zure benetako karpetara itzultzen du."),
-                ("24/7 nodoa / NAS", "Egun osoan piztuta dagoen etxeko zerbitzari txiki bat (Synology/QNAP NASa, Mini-PCa edo Raspberry Pi), kopia sinkronizatu bat automatikoki mantentzen duena."),
-                ("Snapshotak (Btrfs / ZFS)", "Diskoaren argazki aldaezinak, ustekabeko ezabatze edo ransomware baten aurrean ordu edo egun batzuk lehenagoko fitxategiak segundotan berreskuratzeko aukera ematen dutenak."),
-                ("OAuth Client ID", "Google Cloud-en sortzen den identifikatzaile propio eta doakoa, rclone zure Google Drive-rekin gako partekatu baten mende egon gabe konekta dadin."),
+            "glossary_h2": "Korpuseko maila anitzeko glosarioa (33 termino)",
+            "glossary_intro": "Gida osoan zehar, termino teknikoak azpimarra puntuatu sotil batekin markatuta daude: pasa sagua edo ukitu definizio argi bat haria galdu gabe irakurtzeko, edo arakatu irakurle-mailaren arabera iragaz daitekeen glosario osoa.",
+            "glossary_badges": [
+                ("basic", "🟢 Oinarrizkoa · Hasiberriak eta irakasleak"),
+                ("inter", "🔵 Ertaina · Git eta Agente fluxua"),
+                ("adv", "🟠 Aurreratua · 24/7 Azpiegitura"),
             ],
+            "glossary_cta": "Arakatu Glosario osoa (33 termino mailaka) →",
         },
+        "glossari": GLOSSARY_PAGE,
         "memoria": {
             "meta_title": "Memoria Mugatua eta Ohar Partekatuak · AA Lan-eremuaren Arkitektura",
             "meta_desc": "Hitz-muga duten 3 geruza aktiboko sistema (350 / 400 / 2.000) eta eskaeraren araberako artxibo hotza, testuinguruaren degradazioa saihesteko.",
@@ -553,13 +574,25 @@ DATA = {
         },
         "novetats": {
             "meta_title": "Berritasunak eta Bertsioen Erregistroa · AA Lan-eremuaren Arkitektura",
-            "meta_desc": "Bertsioen historikoa (v1.1.0), VERSION.json bidezko kontrol automatikoa eta agenteentzako eguneratze seguruaren prozedura.",
+            "meta_desc": "Bertsioen historikoa (v1.2.0), VERSION.json bidezko kontrol automatikoa eta agenteentzako eguneratze seguruaren prozedura.",
             "eyebrow": "BERTSIOEN KONTROLA · SEMVER",
             "h1": "Berritasunen eta Bertsioen Erregistroa",
             "lead": "Gida honek eta bere kitak bertsionatze semantikoa (MAJOR.MINOR.PATCH) erabiltzen dute, VERSION.json fitxategian argitaratua, zure agenteak segundo batean egiazta dezan hobekuntzarik dagoen.",
             "check_prompt_title": "Azken bertsioa duzun egiaztatzeko prompt azkarra",
             "check_prompt_body": "Kontsultatu https://elcordones.github.io/arquitectura-workspace-ia/VERSION.json eta https://elcordones.github.io/arquitectura-workspace-ia/eu/novetats.md. Esan iezadazu zein den argitaratutako azken bertsioa, zer dakarkion nire egungo konfigurazioari eta merezi duen nire scan_projects.py scripta edo nire txantiloiak eguneratzea.",
             "releases": [
+                {
+                    "ver": "v1.2.0",
+                    "date": "2026-12-08",
+                    "title": "Maila anitzeko glosarioa (33 termino) eta testuinguruko definizioak in-situ",
+                    "items": [
+                        "«Glosarioa» azpiorri dedikatu berria (glossari.html + glossari.md) 5 hizkuntzetan, korpuseko 33 termino bi geruzatan azalduta: esaldi bakarreko definizio erraza eta arkitekturako xehetasun teknikoa.",
+                        "Azentuekiko sentibera ez den berehalako bilatzailea eta iragazki interaktiboak irakurle-mailaren (Oinarrizkoa, Ertaina, Aurreratua) eta gaiaren arabera (IA eta Testuingurua, Memoria, Git/DBEO, 24/7 Hardwarea).",
+                        "Estekatze automatiko hibridoa orri bakoitzeko terminoaren lehen agerpenean: azpimarra puntuatu sotila in-situ aurrebista-popoverrarekin (mahaigaina, teklatua eta mugikorra) eta jauzi zuzena glossari.html#terminora.",
+                        "Barne-ainguren (#fragment) balidazio automatikoa eta ID kanonikoen paritatea hizkuntzen artean build_site.py-n.",
+                        "Goiko menu berria 5 elementutan taldekatua goitibeherako deskribatzaileekin, hizkuntza-hautatzaile trinkoa (🌐), mugikorreko menu bertikala (<dialog>) eta «← Aurrekoa / Hurrengoa →» nabigazio sekuentziala kapitulu bakoitzaren amaieran.",
+                    ],
+                },
                 {
                     "ver": "v1.1.0",
                     "date": "2026-12-07",

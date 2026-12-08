@@ -24,7 +24,7 @@ Audita el meu workspace actual EN MODE NOMÉS LECTURA (sense crear ni modificar 
 3) Valora de manera honesta quin dels 4 nivells modulars em convé adoptar (Nivell 1, 2, 3 o 4) i quines parts NO em calen.
 ```
 
-### 2. Implantar el Kit — Prompt d'implantació modular guiada (v1.1.0)
+### 2. Implantar el Kit — Prompt d'implantació modular guiada (v1.2.0)
 
 ```text
 Vull implantar l'Arquitectura de Workspace IA adaptada a mi.
@@ -46,15 +46,8 @@ Si hi ha una versió nova, llegeix novetats.md i ACTUALITZACIO_IA.md, resumeix-m
 - **03 · SEGURETAT · [Sincronització 3-2-1 i blindatge RGPD](sincronitzacio.md)**: Doble canal GitHub Privat + rclone, .gitignore_global, opcions de node 24/7 (NAS Synology/QNAP, Mini-PC, Raspberry Pi) i snapshots Btrfs/ZFS.
 - **04 · DECISIÓ · [Autodiagnosi interactiva i Prompts](diagnostic.md)**: Test de 7 preguntes per decidir una adopció parcial o total + generador de prompt a mida per a qualsevol agent d'escriptori.
 
-## Glossari ràpid per a docents i perfils no tècnics
+## Glossari multinivell del corpus (33 termes)
 
-Definició planera dels termes tècnics que apareixen al llarg de la guia:
+Al llarg de tota la guia, els termes tècnics apareixen marcats amb un subratllat puntejat discret: passa-hi el ratolí o toca'ls per llegir-ne una definició planera sense perdre el fil, o explora el glossari complet filtrable per nivell de lectura.
 
-- **Agent d'escriptori / CLI**: Un assistent d'IA (com AGY CLI, Claude Code, Codex o Gemini CLI) que treballa directament dins les carpetes del teu ordinador, no només en un xat web.
-- **Git i repositori**: Sistema que desa l'historial de canvis del codi i dels fitxers de text, permetent sincronitzar-los entre ordinadors i tornar enrere si cal.
-- **.gitignore_global**: Fitxer de regles globals que impedeix automàticament que Git pugi mai arxius sensibles (.env, fulls de càlcul d'alumnat, claus) a GitHub.
-- **rclone**: Eina lliure de línia d'ordres per copiar selectivament fitxers privats cap al teu núvol (Google Drive, Nextcloud, S3) separats del codi.
-- **Slug i projects-map.json**: Nom simplificat sense accents ni espais que fa servir GitHub per a una URL; el fitxer projects-map.json tradueix aquest nom cap a la teva carpeta real.
-- **Node 24/7 / NAS**: Un petit servidor domèstic encès tot el dia (NAS Synology/QNAP, Mini-PC o Raspberry Pi) que manté una còpia sincronitzada automàticament.
-- **Snapshots (Btrfs / ZFS)**: Instantànies immutables del disc que permeten recuperar fitxers d'hores o dies enrere en segons davant d'un esborrat accidental o ransomware.
-- **Client ID OAuth**: Identificador propi i gratuït que es crea a Google Cloud perquè rclone connecti amb el teu Google Drive sense dependre d'una clau compartida.
+- [Explorar el Glossari complet (33 termes per nivells) →](glossari.md)

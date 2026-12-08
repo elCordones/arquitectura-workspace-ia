@@ -8,6 +8,14 @@
 Consulta https://elcordones.github.io/arquitectura-workspace-ia/VERSION.json i https://elcordones.github.io/arquitectura-workspace-ia/ca/novetats.md. Digues-me quina és l'última versió publicada, què aporta respecte a la meva configuració actual i si val la pena actualitzar el meu script scan_projects.py o les meves plantilles.
 ```
 
+## v1.2.0 (2026-12-08) — Glossari multinivell (33 termes) i definicions contextuals in-situ
+
+- Nova subpàgina dedicada «Glossari» (glossari.html + glossari.md) en els 5 idiomes amb 33 termes del corpus explicats en dues capes: definició planera d'1 frase i detall tècnic/aplicació a l'arquitectura.
+- Cercador instantani insensible a accents i filtres interactius per nivell de lector (Bàsic, Intermedi, Avançat) i àrea temàtica (IA i Context, Memòria, Git/RGPD, Maquinari 24/7).
+- Enllaçat automàtic híbrid a la primera aparició de cada terme per pàgina: subratllat puntejat subtil amb popover de previsualització in-situ (escriptori, teclat i tàctil mòbil) i salt directe amb ressaltat a glossari.html#terme.
+- Validació automàtica d'àncores internes (#fragment) i paritat d'IDs canònics entre idiomes a build_site.py.
+- Nou menú superior agrupat en 5 ítems amb desplegables descriptius, selector d'idioma compacte (🌐), menú mòbil en panell vertical (<dialog>) i navegació seqüencial «← Anterior / Següent →» al peu de cada capítol.
+
 ## v1.1.0 (2026-12-07) — Crèdits i transparència MIAE 2.1, fonts locals RGPD, vista prèvia Telegram i glossari
 
 - Nova pàgina «Crèdits i transparència» (credits.html) amb declaració MIAE 2.1 desglossada per components (Nivell 4 per a arquitectura/codi i Nivell 5 per a traduccions), citació APA, llicències i política de privacitat zero-rastreig, alleugerint el peu de pàgina.

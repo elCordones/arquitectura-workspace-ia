@@ -8,6 +8,14 @@
 Consulta https://elcordones.github.io/arquitectura-workspace-ia/VERSION.json e https://elcordones.github.io/arquitectura-workspace-ia/gl/novetats.md. Dime cal é a última versión publicada, que achega respecto da miña configuración actual e se paga a pena actualizar o meu script scan_projects.py ou os meus modelos.
 ```
 
+## v1.2.0 (2026-12-08) — Glosario multinivel (33 termos) e definicións contextuais in-situ
+
+- Nova subpáxina dedicada «Glosario» (glossari.html + glossari.md) nos 5 idiomas con 33 termos do corpus explicados en dúas capas: definición sinxela nunha frase e detalle técnico/aplicación na arquitectura.
+- Buscador instantáneo insensible a acentos e filtros interactivos por nivel de lector (Básico, Intermedio, Avanzado) e área temática (IA e Contexto, Memoria, Git/RGPD, Hardware 24/7).
+- Enlazado automático híbrido na primeira aparición de cada termo por páxina: subliñado punteado sutil con popover de previsualización in-situ (escritorio, teclado e táctil móbil) e salto directo con resaltado a glossari.html#termo.
+- Validación automática de áncoras internas (#fragmento) e paridade de IDs canónicos entre idiomas en build_site.py.
+- Novo menú superior agrupado en 5 elementos con despregables descritivos, selector de idioma compacto (🌐), menú móbil en panel vertical (<dialog>) e navegación secuencial «← Anterior / Seguinte →» ao pé de cada capítulo.
+
 ## v1.1.0 (2026-12-07) — Créditos e transparencia MIAE 2.1, fontes locais RGPD, vista previa Telegram e glosario
 
 - Nova páxina «Créditos e transparencia» (credits.html) con declaración MIAE 2.1 desagregada por compoñentes (Nivel 4 para arquitectura/código e Nivel 5 para traducións), citación APA, licenzas e política de privacidade cero-rastrexo, alixeirando o pé de páxina.

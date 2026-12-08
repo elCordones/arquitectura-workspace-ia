@@ -42,24 +42,78 @@
   <circle cx="32" cy="32" r="3.6" fill="var(--terra)"/>
 </svg>
         <span>Arquitectura de Workspace IA</span>
-        <span class="brand-ver">v1.1.0</span>
+        <span class="brand-ver">v1.2.0</span>
       </a>
       <div class="header-tools">
-        <nav class="lang-nav" aria-label="Language"><a href="../ca/index.html" hreflang="ca" aria-current="page">CA</a><a href="../es/index.html" hreflang="es">ES</a><a href="../gl/index.html" hreflang="gl">GL</a><a href="../eu/index.html" hreflang="eu">EU</a><a href="../en/index.html" hreflang="en">EN</a></nav>
+        <details class="nav-dropdown lang-dropdown" name="top-nav">
+          <summary class="lang-trigger" aria-label="Idioma">
+            <span class="lang-globe" aria-hidden="true">🌐</span>
+            <span>CA</span>
+            <span class="nav-caret" aria-hidden="true">▾</span>
+          </summary>
+          <div class="nav-menu-panel lang-menu-panel" role="group" aria-label="Idioma">
+            <a class="lang-option" href="../ca/index.html" hreflang="ca" aria-current="page"><span class="lang-code">CA</span><span class="lang-name">Català</span></a><a class="lang-option" href="../es/index.html" hreflang="es"><span class="lang-code">ES</span><span class="lang-name">Castellano</span></a><a class="lang-option" href="../gl/index.html" hreflang="gl"><span class="lang-code">GL</span><span class="lang-name">Galego</span></a><a class="lang-option" href="../eu/index.html" hreflang="eu"><span class="lang-code">EU</span><span class="lang-name">Euskara</span></a><a class="lang-option" href="../en/index.html" hreflang="en"><span class="lang-code">EN</span><span class="lang-name">English</span></a>
+          </div>
+        </details>
         <button id="theme-toggle" class="theme-btn" type="button" data-label-dark="Fosc" data-label-light="Clar">☾</button>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-controls="mobile-nav-dialog" aria-expanded="false">
+          <span aria-hidden="true">☰</span>
+          <span>Menú</span>
+        </button>
       </div>
     </div>
     <nav class="main-nav" aria-label="Primary">
-      <div class="main-nav-inner"><a href="index.html" aria-current="page">Visió general</a><a href="memoria.html">Memòria acotada</a><a href="coordinador.html">Coordinador</a><a href="sincronitzacio.html">Backup 3-2-1 i RGPD</a><a href="diagnostic.html">Autodiagnosi i Prompts</a><a href="maduresa.html">Evolució i maduresa</a><a href="novetats.html">Novetats</a><a href="credits.html">Crèdits</a></div>
+      <div class="main-nav-inner">
+      <a class="nav-top-link" href="index.html" aria-current="page">Visió general</a>
+      <details class="nav-dropdown" name="top-nav">
+        <summary>Arquitectura <span class="nav-caret" aria-hidden="true">▾</span></summary>
+        <div class="nav-menu-panel"><a class="nav-drop-item" href="memoria.html"><span class="nav-drop-head"><span class="nav-drop-tag">01</span><strong>Memòria acotada</strong></span><span class="nav-drop-desc">3 capes actives (350/400/2.000w) i arxiu fred</span></a><a class="nav-drop-item" href="coordinador.html"><span class="nav-drop-head"><span class="nav-drop-tag">02</span><strong>Coordinador</strong></span><span class="nav-drop-desc">Tauler HTML/MD/JSON amb scan_projects.py</span></a><a class="nav-drop-item" href="sincronitzacio.html"><span class="nav-drop-head"><span class="nav-drop-tag">03</span><strong>Backup 3-2-1 i RGPD</strong></span><span class="nav-drop-desc">Doble canal Git + rclone i node 24/7</span></a></div>
+      </details>
+      <details class="nav-dropdown" name="top-nav">
+        <summary>Eines i Demo <span class="nav-caret" aria-hidden="true">▾</span></summary>
+        <div class="nav-menu-panel"><a class="nav-drop-item" href="diagnostic.html"><span class="nav-drop-head"><span class="nav-drop-tag">TEST</span><strong>Autodiagnosi i Prompts</strong></span><span class="nav-drop-desc">Test de 7 preguntes i prompts copiables</span></a><a class="nav-drop-item" href="demo.html"><span class="nav-drop-head"><span class="nav-drop-tag">DEMO</span><strong>Demo del Coordinador</strong></span><span class="nav-drop-desc">Panell interactiu en viu amb 10 projectes</span></a><a class="nav-drop-item" href="../kit/arquitectura-workspace-ia-kit.zip"><span class="nav-drop-head"><span class="nav-drop-tag">KIT</span><strong>Descarregar Kit (.zip)</strong></span><span class="nav-drop-desc">Plantilles i scripts llestos per implantar</span></a></div>
+      </details>
+      <a class="nav-top-link" href="glossari.html">Glossari</a>
+      <details class="nav-dropdown nav-dropdown-end" name="top-nav">
+        <summary>Projecte <span class="nav-caret" aria-hidden="true">▾</span></summary>
+        <div class="nav-menu-panel"><a class="nav-drop-item" href="maduresa.html"><span class="nav-drop-head"><strong>Evolució i maduresa</strong></span><span class="nav-drop-desc">Fases reals i matriu d&#x27;estat per component</span></a><a class="nav-drop-item" href="novetats.html"><span class="nav-drop-head"><strong>Novetats</strong></span><span class="nav-drop-desc">Historial SemVer i VERSION.json</span></a><a class="nav-drop-item" href="credits.html"><span class="nav-drop-head"><strong>Crèdits</strong></span><span class="nav-drop-desc">Autoria, declaració MIAE 2.1 i privacitat</span></a></div>
+      </details></div>
     </nav>
   </header>
+  
+  <dialog id="mobile-nav-dialog" class="mobile-nav-dialog" closedby="any" aria-label="Menú">
+    <div class="mobile-nav-head">
+      <span class="mobile-nav-brand">Arquitectura de Workspace IA</span>
+      <form method="dialog">
+        <button type="submit" class="gloss-pop-close" aria-label="Tancar el menú">×</button>
+      </form>
+    </div>
+    <nav class="mobile-nav-body" aria-label="Menú">
+      <div class="mobile-nav-direct">
+        <a class="nav-drop-item" href="index.html" aria-current="page"><strong>Visió general</strong></a>
+        <a class="nav-drop-item" href="glossari.html"><strong>Glossari</strong></a>
+      </div>
+      <div class="mobile-nav-group">
+        <span class="mobile-nav-group-title">Arquitectura</span>
+        <a class="nav-drop-item" href="memoria.html"><span class="nav-drop-head"><span class="nav-drop-tag">01</span><strong>Memòria acotada</strong></span><span class="nav-drop-desc">3 capes actives (350/400/2.000w) i arxiu fred</span></a><a class="nav-drop-item" href="coordinador.html"><span class="nav-drop-head"><span class="nav-drop-tag">02</span><strong>Coordinador</strong></span><span class="nav-drop-desc">Tauler HTML/MD/JSON amb scan_projects.py</span></a><a class="nav-drop-item" href="sincronitzacio.html"><span class="nav-drop-head"><span class="nav-drop-tag">03</span><strong>Backup 3-2-1 i RGPD</strong></span><span class="nav-drop-desc">Doble canal Git + rclone i node 24/7</span></a>
+      </div>
+      <div class="mobile-nav-group">
+        <span class="mobile-nav-group-title">Eines i Demo</span>
+        <a class="nav-drop-item" href="diagnostic.html"><span class="nav-drop-head"><span class="nav-drop-tag">TEST</span><strong>Autodiagnosi i Prompts</strong></span><span class="nav-drop-desc">Test de 7 preguntes i prompts copiables</span></a><a class="nav-drop-item" href="demo.html"><span class="nav-drop-head"><span class="nav-drop-tag">DEMO</span><strong>Demo del Coordinador</strong></span><span class="nav-drop-desc">Panell interactiu en viu amb 10 projectes</span></a><a class="nav-drop-item" href="../kit/arquitectura-workspace-ia-kit.zip"><span class="nav-drop-head"><span class="nav-drop-tag">KIT</span><strong>Descarregar Kit (.zip)</strong></span><span class="nav-drop-desc">Plantilles i scripts llestos per implantar</span></a>
+      </div>
+      <div class="mobile-nav-group">
+        <span class="mobile-nav-group-title">Projecte</span>
+        <a class="nav-drop-item" href="maduresa.html"><span class="nav-drop-head"><strong>Evolució i maduresa</strong></span><span class="nav-drop-desc">Fases reals i matriu d&#x27;estat per component</span></a><a class="nav-drop-item" href="novetats.html"><span class="nav-drop-head"><strong>Novetats</strong></span><span class="nav-drop-desc">Historial SemVer i VERSION.json</span></a><a class="nav-drop-item" href="credits.html"><span class="nav-drop-head"><strong>Crèdits</strong></span><span class="nav-drop-desc">Autoria, declaració MIAE 2.1 i privacitat</span></a>
+      </div>
+    </nav>
+  </dialog>
 
   <main id="main-content" class="page-main">
     
     <section class="hero">
-      <span class="eyebrow">ENGINYERIA DE WORKSPACE · v1.1.0</span>
+      <span class="eyebrow">ENGINYERIA DE WORKSPACE · v1.2.0</span>
       <h1>Arquitectura de Workspace per a Agents d&#x27;IA</h1>
-      <p class="lead">Com passar de converses aïllades a governar més de 50 projectes entre sobretaula, portàtil i node domèstic 24/7: memòria compartida amb sostre de paraules, tauler coordinador sense dependències i còpia 3-2-1 blindada per a dades sensibles (RGPD).</p>
+      <p class="lead">Com passar de converses aïllades a governar més de 50 projectes entre sobretaula, portàtil i <a class="gloss-term" href="glossari.html#node-24-7" data-gloss="node-24-7">node domèstic 24/7</a>: memòria compartida amb <a class="gloss-term" href="glossari.html#bounded-memory" data-gloss="bounded-memory">sostre de paraules</a>, tauler coordinador sense dependències i còpia <a class="gloss-term" href="glossari.html#rule-321" data-gloss="rule-321">3-2-1</a> blindada per a dades sensibles (<a class="gloss-term" href="glossari.html#rgpd-firewall" data-gloss="rgpd-firewall">RGPD</a>).</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="diagnostic.html">Fes el test d&#x27;encaix (7 preguntes)</a>
         <a class="btn btn-secondary" href="demo.html">Provar demo del Coordinador</a>
@@ -176,10 +230,10 @@
 
     <section>
       <h2>Per què aquesta arquitectura i com complementa «Memòria expandida»</h2>
-      <p>L'ecosistema de <strong>Memòria expandida</strong> de Juan José de Haro va resoldre un problema fonamental: evitar l'amnèsia dels agents dins d'un ordinador compartint perfil, notes i wiki entre eines com Antigravity, Claude Code o Codex.</p><p>Quan el volum creix fins a desenes de projectes reals —en el meu cas, <strong>+50 projectes actius</strong> entre aplicacions educatives, jocs d'aula, automatització domèstica i utilitats personals treballant amb <strong>Antigravity (AGY CLI)</strong>—, apareixen tres reptes nous: fitxers d'estat que s'inflen fins a milers de paraules, pèrdua de visibilitat global sobre centenars de tasques pendents i el risc crític de sincronitzar equips sense exposar mai dades escolars (RGPD) ni claus privades a GitHub.</p><p>Aquesta guia documenta una arquitectura modular, provada en producció, contrastada amb les comunitats docents de Telegram <a href="https://t.me/ChatGPTedu" target="_blank" rel="noopener noreferrer">ChatGPT-IA-edu</a> i <a href="https://t.me/vceduca" target="_blank" rel="noopener noreferrer">Vibe Coding Educativo</a>, i <strong>agnòstica d'eina</strong>: pots aplicar-la amb <strong>AGY CLI, Claude Code, Codex o Gemini CLI</strong> adoptant només el nivell que realment necessitis.</p>
+      <p>L'ecosistema de <strong>Memòria expandida</strong> de Juan José de Haro va resoldre un problema fonamental: evitar l'amnèsia dels agents dins d'un ordinador compartint perfil, notes i wiki entre eines com Antigravity, Claude Code o Codex.</p><p>Quan el volum creix fins a desenes de projectes reals —en el meu cas, <strong>+50 projectes actius</strong> entre aplicacions educatives, jocs d'aula, automatització domèstica i utilitats personals treballant amb <strong>Antigravity (<a class="gloss-term" href="glossari.html#cli-agent" data-gloss="cli-agent">AGY CLI</a>)</strong>—, apareixen tres reptes nous: fitxers d'estat que s'inflen fins a milers de paraules, pèrdua de visibilitat global sobre centenars de tasques pendents i el risc crític de sincronitzar equips sense exposar mai dades escolars (RGPD) ni claus privades a GitHub.</p><p>Aquesta guia documenta una arquitectura modular, provada en producció, contrastada amb les comunitats docents de Telegram <a href="https://t.me/ChatGPTedu" target="_blank" rel="noopener noreferrer">ChatGPT-IA-edu</a> i <a href="https://t.me/vceduca" target="_blank" rel="noopener noreferrer">Vibe Coding Educativo</a>, i <strong><a class="gloss-term" href="glossari.html#tool-agnostic" data-gloss="tool-agnostic">agnòstica d'eina</a></strong>: pots aplicar-la amb <strong>AGY CLI, Claude Code, Codex o Gemini CLI</strong> adoptant només el nivell que realment necessitis.</p>
       <div class="callout green">
         <strong>Si no tens perfil tècnic, comença pel Nivell 1 (sense scripts ni servidor)</strong>
-        <p>No cal muntar cap NAS, ni instal·lar <code>rclone</code>, ni tocar scripts per treure'n profit. Si només vols que el teu agent no perdi el fil d'un curs o d'unes quantes aplicacions d'aula, comença pel <strong>Nivell 1</strong> (només 3 fitxers de text Markdown). Pots comprovar quin nivell et convé en 1 minut amb el <a href="diagnostic.html">test d'autodiagnosi de 7 preguntes</a>.</p>
+        <p>No cal muntar cap NAS, ni instal·lar <a class="gloss-term" href="glossari.html#rclone" data-gloss="rclone"><code>rclone</code></a>, ni tocar scripts per treure'n profit. Si només vols que el teu agent no perdi el fil d'un curs o d'unes quantes aplicacions d'aula, comença pel <strong>Nivell 1</strong> (només 3 fitxers de text <a class="gloss-term" href="glossari.html#markdown" data-gloss="markdown">Markdown</a>). Pots comprovar quin nivell et convé en 1 minut amb el <a href="diagnostic.html">test d'autodiagnosi de 7 preguntes</a>.</p>
       </div>
     </section>
 
@@ -199,7 +253,7 @@ Audita el meu workspace actual EN MODE NOMÉS LECTURA (sense crear ni modificar 
 3) Valora de manera honesta quin dels 4 nivells modulars em convé adoptar (Nivell 1, 2, 3 o 4) i quines parts NO em calen.</pre>
 </div></div><div class="tab-panel" role="tabpanel" id="panel-tab-install" aria-labelledby="btn-tab-install" hidden><div class="prompt-box">
   <div class="prompt-head">
-    <span class="prompt-title">Prompt d&#x27;implantació modular guiada (v1.1.0)</span>
+    <span class="prompt-title">Prompt d&#x27;implantació modular guiada (v1.2.0)</span>
     <button type="button" class="copy-btn" data-copy-target="pr-tab-install" data-copied="Copiat!">Copia</button>
   </div>
   <pre class="prompt-body" id="pr-tab-install" tabindex="0">Vull implantar l&#x27;Arquitectura de Workspace IA adaptada a mi.
@@ -217,18 +271,24 @@ Si hi ha una versió nova, llegeix novetats.md i ACTUALITZACIO_IA.md, resumeix-m
 
     <section>
       <h2>Explora cada peça de l&#x27;arquitectura</h2>
-      <div class="grid-2"><article class="card"><span class="card-tag ">01 · MEMÒRIA</span><h3><a href="memoria.html">Memòria acotada i notes compartides</a></h3><p>Regla 350 / 400 / 2.000 paraules, rotació lossless a HISTORIC_SESSIONS.md i per què tenir 50 projectes no multiplica el consum de context.</p></article><article class="card"><span class="card-tag ">02 · GOVERNANÇA</span><h3><a href="coordinador.html">Coordinador del Workspace (+ Demo)</a></h3><p>Un sol script Python sense dependències genera JSON, Markdown i Dashboard HTML amb semàfor Git, auditoria i prompt CLI en 1 clic.</p></article><article class="card"><span class="card-tag terra">03 · SEGURETAT</span><h3><a href="sincronitzacio.html">Sincronització 3-2-1 i blindatge RGPD</a></h3><p>Doble canal GitHub Privat + rclone, .gitignore_global, opcions de node 24/7 (NAS Synology/QNAP, Mini-PC, Raspberry Pi) i snapshots Btrfs/ZFS.</p></article><article class="card"><span class="card-tag green">04 · DECISIÓ</span><h3><a href="diagnostic.html">Autodiagnosi interactiva i Prompts</a></h3><p>Test de 7 preguntes per decidir una adopció parcial o total + generador de prompt a mida per a qualsevol agent d&#x27;escriptori.</p></article></div>
+      <div class="grid-2"><article class="card"><span class="card-tag ">01 · MEMÒRIA</span><h3><a href="memoria.html">Memòria acotada i notes compartides</a></h3><p>Regla 350 / 400 / 2.000 paraules, <a class="gloss-term" href="glossari.html#lossless-rotation" data-gloss="lossless-rotation">rotació lossless</a> a <a class="gloss-term" href="glossari.html#cold-archive" data-gloss="cold-archive">HISTORIC_SESSIONS.md</a> i per què tenir 50 projectes no multiplica el <a class="gloss-term" href="glossari.html#context-window" data-gloss="context-window">consum de context</a>.</p></article><article class="card"><span class="card-tag ">02 · GOVERNANÇA</span><h3><a href="coordinador.html">Coordinador del Workspace (+ Demo)</a></h3><p>Un sol script Python sense dependències genera <a class="gloss-term" href="glossari.html#json-index" data-gloss="json-index">JSON</a>, Markdown i Dashboard HTML amb semàfor <a class="gloss-term" href="glossari.html#git-repo" data-gloss="git-repo">Git</a>, auditoria i <a class="gloss-term" href="glossari.html#prompt" data-gloss="prompt">prompt CLI</a> en 1 clic.</p></article><article class="card"><span class="card-tag terra">03 · SEGURETAT</span><h3><a href="sincronitzacio.html">Sincronització 3-2-1 i blindatge RGPD</a></h3><p>Doble canal GitHub Privat + rclone, <a class="gloss-term" href="glossari.html#gitignore-global" data-gloss="gitignore-global">.gitignore_global</a>, opcions de node 24/7 (NAS Synology/QNAP, Mini-PC, <a class="gloss-term" href="glossari.html#sbc" data-gloss="sbc">Raspberry Pi</a>) i <a class="gloss-term" href="glossari.html#snapshots" data-gloss="snapshots">snapshots Btrfs/ZFS</a>.</p></article><article class="card"><span class="card-tag green">04 · DECISIÓ</span><h3><a href="diagnostic.html">Autodiagnosi interactiva i Prompts</a></h3><p>Test de 7 preguntes per decidir una adopció parcial o total + generador de prompt a mida per a qualsevol agent d&#x27;escriptori.</p></article></div>
     </section>
 
     <section id="glossari">
-      <h2>Glossari ràpid per a docents i perfils no tècnics</h2>
-      <p>Definició planera dels termes tècnics que apareixen al llarg de la guia:</p>
-      <details class="accordion">
-        <summary>Desplegar el glossari bàsic (8 conceptes clau)</summary>
-        <dl class="glossary"><div class="gloss-item"><dt>Agent d&#x27;escriptori / CLI</dt><dd>Un assistent d&#x27;IA (com AGY CLI, Claude Code, Codex o Gemini CLI) que treballa directament dins les carpetes del teu ordinador, no només en un xat web.</dd></div><div class="gloss-item"><dt>Git i repositori</dt><dd>Sistema que desa l&#x27;historial de canvis del codi i dels fitxers de text, permetent sincronitzar-los entre ordinadors i tornar enrere si cal.</dd></div><div class="gloss-item"><dt>.gitignore_global</dt><dd>Fitxer de regles globals que impedeix automàticament que Git pugi mai arxius sensibles (.env, fulls de càlcul d&#x27;alumnat, claus) a GitHub.</dd></div><div class="gloss-item"><dt>rclone</dt><dd>Eina lliure de línia d&#x27;ordres per copiar selectivament fitxers privats cap al teu núvol (Google Drive, Nextcloud, S3) separats del codi.</dd></div><div class="gloss-item"><dt>Slug i projects-map.json</dt><dd>Nom simplificat sense accents ni espais que fa servir GitHub per a una URL; el fitxer projects-map.json tradueix aquest nom cap a la teva carpeta real.</dd></div><div class="gloss-item"><dt>Node 24/7 / NAS</dt><dd>Un petit servidor domèstic encès tot el dia (NAS Synology/QNAP, Mini-PC o Raspberry Pi) que manté una còpia sincronitzada automàticament.</dd></div><div class="gloss-item"><dt>Snapshots (Btrfs / ZFS)</dt><dd>Instantànies immutables del disc que permeten recuperar fitxers d&#x27;hores o dies enrere en segons davant d&#x27;un esborrat accidental o ransomware.</dd></div><div class="gloss-item"><dt>Client ID OAuth</dt><dd>Identificador propi i gratuït que es crea a Google Cloud perquè rclone connecti amb el teu Google Drive sense dependre d&#x27;una clau compartida.</dd></div></dl>
-      </details>
+      <h2>Glossari multinivell del corpus (33 termes)</h2>
+      <div class="card gloss-teaser">
+        <p>Al llarg de tota la guia, els termes tècnics apareixen marcats amb un subratllat puntejat discret: passa-hi el ratolí o toca&#x27;ls per llegir-ne una definició planera sense perdre el fil, o explora el glossari complet filtrable per nivell de lectura.</p>
+        <div class="gloss-badge-row"><span class="status-pill level-basic">🟢 Bàsic · Iniciació i docents</span><span class="status-pill level-inter">🔵 Intermedi · Flux Git i Agents</span><span class="status-pill level-adv">🟠 Avançat · Infraestructura 24/7</span></div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="glossari.html">Explorar el Glossari complet (33 termes per nivells) →</a>
+        </div>
+      </div>
     </section>
     
+<div id="gloss-popover" class="gloss-popover" popover="manual" role="region" aria-label="Glossari" hidden></div>
+<script type="application/json" id="gloss-page-data">{"popoverLink": "Veure detall al glossari →", "popoverClose": "Tancar definició", "terms": {"bounded-memory": {"term": "Memòria acotada (sostre de paraules)", "level": "basic", "levelLabel": "🟢 Bàsic", "short": "Posar un límit màxim de mida als fitxers que llegeix l'agent en obrir una sessió perquè continuï sent ràpid i precís."}, "cli-agent": {"term": "Agent d'escriptori / CLI", "level": "basic", "levelLabel": "🟢 Bàsic", "short": "Un assistent d'IA que treballa directament dins les carpetes del teu ordinador (des del terminal o un editor), no només dins d'un xat web."}, "cold-archive": {"term": "Arxiu fred (HISTORIC_SESSIONS.md)", "level": "inter", "levelLabel": "🔵 Intermedi", "short": "Un fitxer històric on es desen les actes antigues perquè no es perdi res, però que l'agent només consulta si li ho demanes expressament."}, "context-window": {"term": "Finestra de context i tokens", "level": "basic", "levelLabel": "🟢 Bàsic", "short": "La «memòria de treball» limitada que té un model d'IA en cada conversa, mesurada en fragments de text anomenats tokens."}, "git-repo": {"term": "Git i repositori", "level": "basic", "levelLabel": "🟢 Bàsic", "short": "Sistema de control de versions que desa tot l'historial de canvis del codi i dels fitxers de text per sincronitzar-los i poder tornar enrere."}, "gitignore-global": {"term": ".gitignore_global (core.excludesfile)", "level": "inter", "levelLabel": "🔵 Intermedi", "short": "Una llista global de normes que prohibeix automàticament a Git rastrejar o pujar fitxers sensibles en qualsevol projecte de l'ordinador."}, "json-index": {"term": "JSON (WORKSPACE_INDEX.json)", "level": "inter", "levelLabel": "🔵 Intermedi", "short": "Format estàndard de dades estructurades en parells clau-valor que qualsevol script o eina informàtica pot llegir fàcilment."}, "lossless-rotation": {"term": "Rotació lossless (sense pèrdua)", "level": "inter", "levelLabel": "🔵 Intermedi", "short": "Moure informació antiga d'un fitxer actiu cap a l'arxiu històric sense esborrar ni resumir dades importants."}, "markdown": {"term": "Markdown (.md)", "level": "basic", "levelLabel": "🟢 Bàsic", "short": "Un format de text pla molt lleuger que fa servir símbols senzills (# títols, - llistes, [ ] tasques) i es pot llegir tant en qualsevol editor com per una IA."}, "node-24-7": {"term": "Node 24/7 i NAS domèstic", "level": "basic", "levelLabel": "🟢 Bàsic", "short": "Un petit ordinador o servidor d'emmagatzematge domèstic (NAS) encès tot el dia que fa còpies automàtiques sense que hagis d'intervenir-hi."}, "prompt": {"term": "Prompt (indicació estructurada)", "level": "basic", "levelLabel": "🟢 Bàsic", "short": "L'encàrrec escrit que dones a l'agent d'IA per explicar-li què ha de fer, amb quins límits i quin resultat esperes."}, "rclone": {"term": "rclone", "level": "inter", "levelLabel": "🔵 Intermedi", "short": "Eina lliure i lleugera de línia d'ordres que copia selectivament fitxers cap al teu núvol privat (Google Drive, Nextcloud, WebDAV o S3)."}, "rgpd-firewall": {"term": "RGPD i tallafocs de dades", "level": "basic", "levelLabel": "🟢 Bàsic", "short": "El Reglament General de Protecció de Dades europeu i les barreres tècniques que garanteixen que cap dada personal o d'alumnat surti d'entorns autoritzats."}, "rule-321": {"term": "Regla de backup 3-2-1", "level": "inter", "levelLabel": "🔵 Intermedi", "short": "Bona pràctica universal de còpies de seguretat: tenir 3 còpies de les dades, en 2 suports diferents, amb almenys 1 còpia fora de casa."}, "sbc": {"term": "Mini-PC i Raspberry Pi", "level": "inter", "levelLabel": "🔵 Intermedi", "short": "Ordinadors molt compactes i de baix consum elèctric que poden fer de servidor domèstic 24/7 per molt menys cost que un NAS tradicional."}, "snapshots": {"term": "Snapshots immutables (Btrfs / ZFS)", "level": "adv", "levelLabel": "🟠 Avançat", "short": "Instantànies de només lectura del disc que et permeten viatjar enrere en el temps i recuperar fitxers d'hores o dies anteriors en segons."}, "tool-agnostic": {"term": "Agnòstic d'eina", "level": "inter", "levelLabel": "🔵 Intermedi", "short": "Dissenyat per funcionar igual de bé amb qualsevol programa o proveïdor, sense quedar lligat a una única plataforma."}}}</script>
+
+    <nav class="chapter-pager" aria-label="Navegació entre capítols"><span class="pager-spacer" aria-hidden="true"></span><a class="pager-card pager-next" href="memoria.html"><span class="pager-dir">Següent →</span><strong class="pager-title">Memòria acotada</strong></a></nav>
   </main>
 
   <footer class="app-footer">
@@ -245,7 +305,7 @@ Si hi ha una versió nova, llegeix novetats.md i ACTUALITZACIO_IA.md, resumeix-m
         <a href="credits.html#privacitat">Privacitat</a>
         <a href="index.md">Aquesta pàgina en Markdown</a>
         <a href="../LLMS.md">Índex per a agents (LLMS.md)</a>
-        <a href="../VERSION.json">VERSION.json (v1.1.0)</a>
+        <a href="../VERSION.json">VERSION.json (v1.2.0)</a>
       </nav>
     </div>
   </footer>

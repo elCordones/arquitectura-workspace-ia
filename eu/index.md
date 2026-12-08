@@ -24,7 +24,7 @@ Auditatu nire egungo lan-eremua IRAKURKETA HUTSEKO MODUAN (fitxategirik sortu ed
 3) Baloratu modu zintzoan 4 maila modularretatik zein komeni zaidan ezartzea (1., 2., 3. edo 4. maila) eta zein zati EZ ditudan behar.
 ```
 
-### 2. Kita ezarri — Ezarpen modular gidaturako prompta (v1.1.0)
+### 2. Kita ezarri — Ezarpen modular gidaturako prompta (v1.2.0)
 
 ```text
 Nire beharretara egokitutako AA Lan-eremuaren Arkitektura ezarri nahi dut.
@@ -46,15 +46,8 @@ Bertsio berri bat badago, irakurri novetats.md eta ACTUALITZACIO_IA.md, laburbil
 - **03 · SEGURTASUNA · [3-2-1 sinkronizazioa eta DBEO blindajea](sincronitzacio.md)**: GitHub Pribatua + rclone kanal bikoitza, .gitignore_global, 24/7 nodorako aukerak (Synology/QNAP NASa, Mini-PCa, Raspberry Pi) eta Btrfs/ZFS snapshotak.
 - **04 · ERABAKIA · [Autodiagnosi interaktiboa eta Promptak](diagnostic.md)**: 7 galderako testa ezarpen partziala edo osoa erabakitzeko + mahaigaineko edozein agenterentzako neurrira egindako prompt-sortzailea.
 
-## Glosario azkarra irakasleentzat eta profil ez-teknikoentzat
+## Korpuseko maila anitzeko glosarioa (33 termino)
 
-Gidan zehar agertzen diren termino teknikoen definizio argia:
+Gida osoan zehar, termino teknikoak azpimarra puntuatu sotil batekin markatuta daude: pasa sagua edo ukitu definizio argi bat haria galdu gabe irakurtzeko, edo arakatu irakurle-mailaren arabera iragaz daitekeen glosario osoa.
 
-- **Mahaigaineko agentea / CLI**: Zure ordenagailuko karpeten barruan zuzenean lan egiten duen AA laguntzailea (AGY CLI, Claude Code, Codex edo Gemini CLI bezalakoa), ez web txat batean soilik.
-- **Git eta biltegia**: Kodearen eta testu-fitxategien aldaketen historia gordetzen duen sistema, ordenagailuen artean sinkronizatzeko eta behar izanez gero atzera egiteko aukera ematen duena.
-- **.gitignore_global**: Gitek fitxategi sentikorrak (.env, ikasleen kalkulu-orriak, gakoak) GitHubera inoiz ez igotzea automatikoki eragozten duen arau globalen fitxategia.
-- **rclone**: Komando-lerroko tresna librea, fitxategi pribatuak kodearengandik bereizita zure hodeira (Google Drive, Nextcloud, S3) modu selektiboan kopiatzeko.
-- **Slug eta projects-map.json**: GitHubek URL baterako erabiltzen duen azenturik eta zuriunerik gabeko izen sinplifikatua; projects-map.json fitxategiak izen hori zure benetako karpetara itzultzen du.
-- **24/7 nodoa / NAS**: Egun osoan piztuta dagoen etxeko zerbitzari txiki bat (Synology/QNAP NASa, Mini-PCa edo Raspberry Pi), kopia sinkronizatu bat automatikoki mantentzen duena.
-- **Snapshotak (Btrfs / ZFS)**: Diskoaren argazki aldaezinak, ustekabeko ezabatze edo ransomware baten aurrean ordu edo egun batzuk lehenagoko fitxategiak segundotan berreskuratzeko aukera ematen dutenak.
-- **OAuth Client ID**: Google Cloud-en sortzen den identifikatzaile propio eta doakoa, rclone zure Google Drive-rekin gako partekatu baten mende egon gabe konekta dadin.
+- [Arakatu Glosario osoa (33 termino mailaka) →](glossari.md)

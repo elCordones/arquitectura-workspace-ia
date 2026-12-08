@@ -42,24 +42,78 @@
   <circle cx="32" cy="32" r="3.6" fill="var(--terra)"/>
 </svg>
         <span>Arquitectura de Workspace IA</span>
-        <span class="brand-ver">v1.1.0</span>
+        <span class="brand-ver">v1.2.0</span>
       </a>
       <div class="header-tools">
-        <nav class="lang-nav" aria-label="Language"><a href="../ca/sincronitzacio.html" hreflang="ca" aria-current="page">CA</a><a href="../es/sincronitzacio.html" hreflang="es">ES</a><a href="../gl/sincronitzacio.html" hreflang="gl">GL</a><a href="../eu/sincronitzacio.html" hreflang="eu">EU</a><a href="../en/sincronitzacio.html" hreflang="en">EN</a></nav>
+        <details class="nav-dropdown lang-dropdown" name="top-nav">
+          <summary class="lang-trigger" aria-label="Idioma">
+            <span class="lang-globe" aria-hidden="true">🌐</span>
+            <span>CA</span>
+            <span class="nav-caret" aria-hidden="true">▾</span>
+          </summary>
+          <div class="nav-menu-panel lang-menu-panel" role="group" aria-label="Idioma">
+            <a class="lang-option" href="../ca/sincronitzacio.html" hreflang="ca" aria-current="page"><span class="lang-code">CA</span><span class="lang-name">Català</span></a><a class="lang-option" href="../es/sincronitzacio.html" hreflang="es"><span class="lang-code">ES</span><span class="lang-name">Castellano</span></a><a class="lang-option" href="../gl/sincronitzacio.html" hreflang="gl"><span class="lang-code">GL</span><span class="lang-name">Galego</span></a><a class="lang-option" href="../eu/sincronitzacio.html" hreflang="eu"><span class="lang-code">EU</span><span class="lang-name">Euskara</span></a><a class="lang-option" href="../en/sincronitzacio.html" hreflang="en"><span class="lang-code">EN</span><span class="lang-name">English</span></a>
+          </div>
+        </details>
         <button id="theme-toggle" class="theme-btn" type="button" data-label-dark="Fosc" data-label-light="Clar">☾</button>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-controls="mobile-nav-dialog" aria-expanded="false">
+          <span aria-hidden="true">☰</span>
+          <span>Menú</span>
+        </button>
       </div>
     </div>
     <nav class="main-nav" aria-label="Primary">
-      <div class="main-nav-inner"><a href="index.html">Visió general</a><a href="memoria.html">Memòria acotada</a><a href="coordinador.html">Coordinador</a><a href="sincronitzacio.html" aria-current="page">Backup 3-2-1 i RGPD</a><a href="diagnostic.html">Autodiagnosi i Prompts</a><a href="maduresa.html">Evolució i maduresa</a><a href="novetats.html">Novetats</a><a href="credits.html">Crèdits</a></div>
+      <div class="main-nav-inner">
+      <a class="nav-top-link" href="index.html">Visió general</a>
+      <details class="nav-dropdown" name="top-nav" data-active="true">
+        <summary>Arquitectura <span class="nav-caret" aria-hidden="true">▾</span></summary>
+        <div class="nav-menu-panel"><a class="nav-drop-item" href="memoria.html"><span class="nav-drop-head"><span class="nav-drop-tag">01</span><strong>Memòria acotada</strong></span><span class="nav-drop-desc">3 capes actives (350/400/2.000w) i arxiu fred</span></a><a class="nav-drop-item" href="coordinador.html"><span class="nav-drop-head"><span class="nav-drop-tag">02</span><strong>Coordinador</strong></span><span class="nav-drop-desc">Tauler HTML/MD/JSON amb scan_projects.py</span></a><a class="nav-drop-item" href="sincronitzacio.html" aria-current="page"><span class="nav-drop-head"><span class="nav-drop-tag">03</span><strong>Backup 3-2-1 i RGPD</strong></span><span class="nav-drop-desc">Doble canal Git + rclone i node 24/7</span></a></div>
+      </details>
+      <details class="nav-dropdown" name="top-nav">
+        <summary>Eines i Demo <span class="nav-caret" aria-hidden="true">▾</span></summary>
+        <div class="nav-menu-panel"><a class="nav-drop-item" href="diagnostic.html"><span class="nav-drop-head"><span class="nav-drop-tag">TEST</span><strong>Autodiagnosi i Prompts</strong></span><span class="nav-drop-desc">Test de 7 preguntes i prompts copiables</span></a><a class="nav-drop-item" href="demo.html"><span class="nav-drop-head"><span class="nav-drop-tag">DEMO</span><strong>Demo del Coordinador</strong></span><span class="nav-drop-desc">Panell interactiu en viu amb 10 projectes</span></a><a class="nav-drop-item" href="../kit/arquitectura-workspace-ia-kit.zip"><span class="nav-drop-head"><span class="nav-drop-tag">KIT</span><strong>Descarregar Kit (.zip)</strong></span><span class="nav-drop-desc">Plantilles i scripts llestos per implantar</span></a></div>
+      </details>
+      <a class="nav-top-link" href="glossari.html">Glossari</a>
+      <details class="nav-dropdown nav-dropdown-end" name="top-nav">
+        <summary>Projecte <span class="nav-caret" aria-hidden="true">▾</span></summary>
+        <div class="nav-menu-panel"><a class="nav-drop-item" href="maduresa.html"><span class="nav-drop-head"><strong>Evolució i maduresa</strong></span><span class="nav-drop-desc">Fases reals i matriu d&#x27;estat per component</span></a><a class="nav-drop-item" href="novetats.html"><span class="nav-drop-head"><strong>Novetats</strong></span><span class="nav-drop-desc">Historial SemVer i VERSION.json</span></a><a class="nav-drop-item" href="credits.html"><span class="nav-drop-head"><strong>Crèdits</strong></span><span class="nav-drop-desc">Autoria, declaració MIAE 2.1 i privacitat</span></a></div>
+      </details></div>
     </nav>
   </header>
+  
+  <dialog id="mobile-nav-dialog" class="mobile-nav-dialog" closedby="any" aria-label="Menú">
+    <div class="mobile-nav-head">
+      <span class="mobile-nav-brand">Arquitectura de Workspace IA</span>
+      <form method="dialog">
+        <button type="submit" class="gloss-pop-close" aria-label="Tancar el menú">×</button>
+      </form>
+    </div>
+    <nav class="mobile-nav-body" aria-label="Menú">
+      <div class="mobile-nav-direct">
+        <a class="nav-drop-item" href="index.html"><strong>Visió general</strong></a>
+        <a class="nav-drop-item" href="glossari.html"><strong>Glossari</strong></a>
+      </div>
+      <div class="mobile-nav-group">
+        <span class="mobile-nav-group-title">Arquitectura</span>
+        <a class="nav-drop-item" href="memoria.html"><span class="nav-drop-head"><span class="nav-drop-tag">01</span><strong>Memòria acotada</strong></span><span class="nav-drop-desc">3 capes actives (350/400/2.000w) i arxiu fred</span></a><a class="nav-drop-item" href="coordinador.html"><span class="nav-drop-head"><span class="nav-drop-tag">02</span><strong>Coordinador</strong></span><span class="nav-drop-desc">Tauler HTML/MD/JSON amb scan_projects.py</span></a><a class="nav-drop-item" href="sincronitzacio.html" aria-current="page"><span class="nav-drop-head"><span class="nav-drop-tag">03</span><strong>Backup 3-2-1 i RGPD</strong></span><span class="nav-drop-desc">Doble canal Git + rclone i node 24/7</span></a>
+      </div>
+      <div class="mobile-nav-group">
+        <span class="mobile-nav-group-title">Eines i Demo</span>
+        <a class="nav-drop-item" href="diagnostic.html"><span class="nav-drop-head"><span class="nav-drop-tag">TEST</span><strong>Autodiagnosi i Prompts</strong></span><span class="nav-drop-desc">Test de 7 preguntes i prompts copiables</span></a><a class="nav-drop-item" href="demo.html"><span class="nav-drop-head"><span class="nav-drop-tag">DEMO</span><strong>Demo del Coordinador</strong></span><span class="nav-drop-desc">Panell interactiu en viu amb 10 projectes</span></a><a class="nav-drop-item" href="../kit/arquitectura-workspace-ia-kit.zip"><span class="nav-drop-head"><span class="nav-drop-tag">KIT</span><strong>Descarregar Kit (.zip)</strong></span><span class="nav-drop-desc">Plantilles i scripts llestos per implantar</span></a>
+      </div>
+      <div class="mobile-nav-group">
+        <span class="mobile-nav-group-title">Projecte</span>
+        <a class="nav-drop-item" href="maduresa.html"><span class="nav-drop-head"><strong>Evolució i maduresa</strong></span><span class="nav-drop-desc">Fases reals i matriu d&#x27;estat per component</span></a><a class="nav-drop-item" href="novetats.html"><span class="nav-drop-head"><strong>Novetats</strong></span><span class="nav-drop-desc">Historial SemVer i VERSION.json</span></a><a class="nav-drop-item" href="credits.html"><span class="nav-drop-head"><strong>Crèdits</strong></span><span class="nav-drop-desc">Autoria, declaració MIAE 2.1 i privacitat</span></a>
+      </div>
+    </nav>
+  </dialog>
 
   <main id="main-content" class="page-main">
     
     <section class="hero">
       <span class="eyebrow">PILAR 03 · CONTINUÏTAT MULTI-EQUIP I PRIVACITAT</span>
       <h1>Sincronització Híbrida, Backup 3-2-1 i Blindatge RGPD</h1>
-      <p class="lead">Sincronitzar carpetes de codi amb clients genèrics de núvol (Dropbox, Drive Desktop, Synology Drive) acaba corrompent repositoris Git. I pujar fulls d&#x27;alumnat o .env a GitHub és inacceptable. La solució és separar físicament els dos canals.</p>
+      <p class="lead">Sincronitzar carpetes de codi amb clients genèrics de núvol (Dropbox, Drive Desktop, Synology Drive) acaba corrompent <a class="gloss-term" href="glossari.html#git-repo" data-gloss="git-repo">repositoris Git</a>. I pujar fulls d&#x27;alumnat o <a class="gloss-term" href="glossari.html#env-secrets" data-gloss="env-secrets">.env</a> a GitHub és inacceptable. La solució és separar físicament els dos canals.</p>
     </section>
 
     <figure class="diagram-figure">
@@ -150,20 +204,24 @@
 
     <section>
       <h2>Com es compleix la regla 3-2-1</h2>
-      <div class="grid-3"><article class="card"><span class="card-tag ">3+ CÒPIES</span><h3>Sobretaula, Portàtil, Node 24/7 i Núvol</h3><p>Cap equip individual és un punt únic de fallada. Un portàtil perdut o avariat es recupera clonant el mapa de repositoris i baixant el canal privat.</p></article><article class="card"><span class="card-tag green">2 SUPORTS</span><h3>Local (NVMe/RAID Btrfs) + Extern</h3><p>Discos locals dels ordinadors i RAID del servidor domèstic combinats amb emmagatzematge extern versionat (GitHub Privat + Núvol rclone).</p></article><article class="card"><span class="card-tag terra">1 FORA DE CASA</span><h3>Còpia offsite versionada</h3><p>Git conserva tot l&#x27;historial de codi i memòria fora del domicili; rclone replica els secrets i fitxers sensibles al núvol privat triat.</p></article></div>
+      <div class="grid-3"><article class="card"><span class="card-tag ">3+ CÒPIES</span><h3>Sobretaula, Portàtil, Node 24/7 i Núvol</h3><p>Cap equip individual és un punt únic de fallada. Un portàtil perdut o avariat es recupera clonant el mapa de repositoris i baixant el canal privat.</p></article><article class="card"><span class="card-tag green">2 SUPORTS</span><h3>Local (NVMe/RAID Btrfs) + Extern</h3><p>Discos locals dels ordinadors i <a class="gloss-term" href="glossari.html#raid" data-gloss="raid">RAID</a> del servidor domèstic combinats amb emmagatzematge extern versionat (GitHub Privat + Núvol <a class="gloss-term" href="glossari.html#rclone" data-gloss="rclone">rclone</a>).</p></article><article class="card"><span class="card-tag terra">1 FORA DE CASA</span><h3>Còpia offsite versionada</h3><p>Git conserva tot l&#x27;historial de codi i memòria fora del domicili; rclone replica els secrets i fitxers sensibles al núvol privat triat.</p></article></div>
     </section>
 
     <section>
       <h2>Opcions de maquinari per al Node 24/7 (no cal un NAS car)</h2>
-      <p>En el meu entorn en producció utilitzo un <strong>NAS domèstic Synology</strong> amb Docker i snapshots Btrfs, però el script <code>sync-nas.sh</code> només necessita Linux, Git, rclone, jq i Python 3. Pots replicar-lo amb qualsevol d'aquestes opcions:</p>
-      <div class="table-wrap"><table><thead><tr><th>Opció de maquinari</th><th>Consum / Cost orientatiu</th><th>Punts forts</th><th>Quan triar-la</th></tr></thead><tbody><tr><td>NAS domèstic (Synology, QNAP, UGREEN, TrueNAS)</td><td>~15–25 W · Cost mitjà-alt</td><td>RAID redundant, snapshots Btrfs/ZFS natius, Docker integrat i gestió visual.</td><td>Si ja tens un NAS a casa o vols emmagatzematge familiar centralitzat (cas real de l&#x27;autor).</td></tr><tr><td>Mini-PC baix consum (Intel N100 / NUC + Linux o Proxmox)</td><td>~6–12 W · ~150–250 €</td><td>Molt potent per a Docker, serveis locals i ZFS/Btrfs, silenciós i ampliable.</td><td>Millor relació potència/preu si muntes un servidor domèstic des de zero.</td></tr><tr><td>Raspberry Pi 4 / 5 amb SSD USB o NVMe</td><td>~3–6 W · ~80–130 €</td><td>Consum mínim 24/7, suficient de sobres per a Git + rclone + Coordinador cada 15 min.</td><td>Opció més econòmica i compacta per tenir còpia desatesa contínua.</td></tr><tr><td>Sense servidor 24/7 (només PC + Portàtil)</td><td>0 € extra</td><td>Zero manteniment de servidor: el script 1-clic sincronitza en canviar d&#x27;equip.</td><td>Ideal al Nivell 3 si ja tens prou seguretat amb PC + Portàtil + GitHub + Núvol.</td></tr></tbody></table></div>
+      <p>En el meu entorn en producció utilitzo un <strong><a class="gloss-term" href="glossari.html#node-24-7" data-gloss="node-24-7">NAS domèstic</a> Synology</strong> amb <a class="gloss-term" href="glossari.html#docker" data-gloss="docker">Docker</a> i <a class="gloss-term" href="glossari.html#snapshots" data-gloss="snapshots">snapshots Btrfs</a>, però el script <code>sync-nas.sh</code> només necessita Linux, Git, rclone, jq i Python 3. Pots replicar-lo amb qualsevol d'aquestes opcions:</p>
+      <div class="table-wrap"><table><thead><tr><th>Opció de maquinari</th><th>Consum / Cost orientatiu</th><th>Punts forts</th><th>Quan triar-la</th></tr></thead><tbody><tr><td>NAS domèstic (Synology, QNAP, UGREEN, TrueNAS)</td><td>~15–25 W · Cost mitjà-alt</td><td>RAID redundant, snapshots Btrfs/ZFS natius, Docker integrat i gestió visual.</td><td>Si ja tens un NAS a casa o vols emmagatzematge familiar centralitzat (cas real de l&#x27;autor).</td></tr><tr><td><a class="gloss-term" href="glossari.html#sbc" data-gloss="sbc">Mini-PC</a> baix consum (Intel N100 / NUC + Linux o Proxmox)</td><td>~6–12 W · ~150–250 €</td><td>Molt potent per a Docker, serveis locals i ZFS/Btrfs, silenciós i ampliable.</td><td>Millor relació potència/preu si muntes un servidor domèstic des de zero.</td></tr><tr><td>Raspberry Pi 4 / 5 amb SSD USB o NVMe</td><td>~3–6 W · ~80–130 €</td><td>Consum mínim 24/7, suficient de sobres per a Git + rclone + Coordinador cada 15 min.</td><td>Opció més econòmica i compacta per tenir còpia desatesa contínua.</td></tr><tr><td>Sense servidor 24/7 (només PC + Portàtil)</td><td>0 € extra</td><td>Zero manteniment de servidor: el script 1-clic sincronitza en canviar d&#x27;equip.</td><td>Ideal al Nivell 3 si ja tens prou seguretat amb PC + Portàtil + GitHub + Núvol.</td></tr></tbody></table></div>
     </section>
 
     <section>
       <h2>4 lliçons reals après en producció</h2>
-      <details class="accordion"><summary>Mai clients de carpeta sobre .git</summary><p>Synology Drive, OneDrive o Google Drive Desktop generen conflictes de bloqueig (.git/index.lock) i dupliquen milers de fitxers de node_modules. L&#x27;execució manual d&#x27;1 clic als ordinadors Windows + cicle cada 15 min al node 24/7 evita bloquejos mentre treballes.</p></details><details class="accordion"><summary>Preservar noms reals amb accents i espais (projects-map.json)</summary><p>Els slugs de GitHub no admeten accents ni espais. Un fitxer JSON central mapeja cada URL de repositori cap al nom real de carpeta en tots els equips, conciliant automàticament canvis de nom.</p></details><details class="accordion"><summary>Evitar l&#x27;«efecte bumerang» en esborrar projectes</summary><p>Si esborres una carpeta local sense treure-la de projects-map.json, la següent sincronització la tornarà a clonar automàticament des de GitHub. Cal desvincular-la primer del mapa.</p></details><details class="accordion"><summary>Avís crític 2026: Client ID OAuth propi a rclone</summary><p>El client_id compartit de Google Drive a rclone es retira el 2026. Cal crear una app OAuth pròpia (gratuïta) a Google Cloud Console en mode Producció, o bé fer servir Nextcloud/WebDAV/S3 privat com a destí de rclone.</p></details>
+      <details class="accordion"><summary>Mai clients de carpeta sobre .git</summary><p>Synology Drive, OneDrive o Google Drive Desktop generen conflictes de bloqueig (.git/index.lock) i dupliquen milers de fitxers de node_modules. L&#x27;execució manual d&#x27;1 clic als ordinadors Windows + cicle cada 15 min al node 24/7 evita bloquejos mentre treballes.</p></details><details class="accordion"><summary>Preservar noms reals amb accents i espais (projects-map.json)</summary><p>Els <a class="gloss-term" href="glossari.html#slug-map" data-gloss="slug-map">slugs</a> de GitHub no admeten accents ni espais. Un fitxer <a class="gloss-term" href="glossari.html#json-index" data-gloss="json-index">JSON</a> central mapeja cada URL de repositori cap al nom real de carpeta en tots els equips, conciliant automàticament canvis de nom.</p></details><details class="accordion"><summary>Evitar l&#x27;«efecte bumerang» en esborrar projectes</summary><p>Si esborres una carpeta local sense treure-la de projects-map.json, la següent sincronització la tornarà a clonar automàticament des de GitHub. Cal desvincular-la primer del mapa.</p></details><details class="accordion"><summary>Avís crític 2026: Client ID OAuth propi a rclone</summary><p>El client_id compartit de Google Drive a rclone es retira el 2026. Cal crear una app <a class="gloss-term" href="glossari.html#oauth-client-id" data-gloss="oauth-client-id">OAuth</a> pròpia (gratuïta) a Google Cloud Console en mode Producció, o bé fer servir Nextcloud/WebDAV/S3 privat com a destí de rclone.</p></details>
     </section>
     
+<div id="gloss-popover" class="gloss-popover" popover="manual" role="region" aria-label="Glossari" hidden></div>
+<script type="application/json" id="gloss-page-data">{"popoverLink": "Veure detall al glossari →", "popoverClose": "Tancar definició", "terms": {"docker": {"term": "Docker i contenidor", "level": "adv", "levelLabel": "🟠 Avançat", "short": "Una «caixa aïllada» de programari que empaqueta un servei amb tot el que necessita per funcionar igual a qualsevol servidor Linux."}, "env-secrets": {"term": "Fitxer .env i claus API", "level": "basic", "levelLabel": "🟢 Bàsic", "short": "Arxius de text ocults on es guarden contrasenyes, tokens i claus d'accés privades perquè no quedin escrites dins del codi font."}, "git-repo": {"term": "Git i repositori", "level": "basic", "levelLabel": "🟢 Bàsic", "short": "Sistema de control de versions que desa tot l'historial de canvis del codi i dels fitxers de text per sincronitzar-los i poder tornar enrere."}, "json-index": {"term": "JSON (WORKSPACE_INDEX.json)", "level": "inter", "levelLabel": "🔵 Intermedi", "short": "Format estàndard de dades estructurades en parells clau-valor que qualsevol script o eina informàtica pot llegir fàcilment."}, "node-24-7": {"term": "Node 24/7 i NAS domèstic", "level": "basic", "levelLabel": "🟢 Bàsic", "short": "Un petit ordinador o servidor d'emmagatzematge domèstic (NAS) encès tot el dia que fa còpies automàtiques sense que hagis d'intervenir-hi."}, "oauth-client-id": {"term": "Client ID OAuth propi", "level": "adv", "levelLabel": "🟠 Avançat", "short": "Una credencial gratuïta creada al teu compte de Google Cloud perquè rclone connecti directament amb el teu Google Drive sense dependre d'una clau compartida."}, "raid": {"term": "RAID (redundància de discos)", "level": "adv", "levelLabel": "🟠 Avançat", "short": "Sistema que combina dos o més discos durs en un servidor perquè, si un disc s'espatlla físicament, les dades continuïn intactes a l'altre."}, "rclone": {"term": "rclone", "level": "inter", "levelLabel": "🔵 Intermedi", "short": "Eina lliure i lleugera de línia d'ordres que copia selectivament fitxers cap al teu núvol privat (Google Drive, Nextcloud, WebDAV o S3)."}, "sbc": {"term": "Mini-PC i Raspberry Pi", "level": "inter", "levelLabel": "🔵 Intermedi", "short": "Ordinadors molt compactes i de baix consum elèctric que poden fer de servidor domèstic 24/7 per molt menys cost que un NAS tradicional."}, "slug-map": {"term": "Slug i projects-map.json", "level": "inter", "levelLabel": "🔵 Intermedi", "short": "Un slug és un nom simplificat sense accents ni espais per a adreces web; el mapa JSON tradueix cada slug cap al nom real de la carpeta."}, "snapshots": {"term": "Snapshots immutables (Btrfs / ZFS)", "level": "adv", "levelLabel": "🟠 Avançat", "short": "Instantànies de només lectura del disc que et permeten viatjar enrere en el temps i recuperar fitxers d'hores o dies anteriors en segons."}}}</script>
+
+    <nav class="chapter-pager" aria-label="Navegació entre capítols"><a class="pager-card pager-prev" href="coordinador.html"><span class="pager-dir">← Anterior</span><strong class="pager-title">Coordinador</strong></a><a class="pager-card pager-next" href="diagnostic.html"><span class="pager-dir">Següent →</span><strong class="pager-title">Autodiagnosi i Prompts</strong></a></nav>
   </main>
 
   <footer class="app-footer">
@@ -180,7 +238,7 @@
         <a href="credits.html#privacitat">Privacitat</a>
         <a href="sincronitzacio.md">Aquesta pàgina en Markdown</a>
         <a href="../LLMS.md">Índex per a agents (LLMS.md)</a>
-        <a href="../VERSION.json">VERSION.json (v1.1.0)</a>
+        <a href="../VERSION.json">VERSION.json (v1.2.0)</a>
       </nav>
     </div>
   </footer>

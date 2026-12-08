@@ -2,20 +2,21 @@
 """
 Compilador estatic 0-dependencies per a «Arquitectura de Workspace IA».
 Genera:
-  - /ca/, /es/, /gl/, /eu/, /en/ (8 pagines HTML + 8 Markdown + demo.html per idioma)
+  - /ca/, /es/, /gl/, /eu/, /en/ (9 pagines HTML + 9 Markdown + demo.html per idioma)
   - index.html arrel (selector i redireccio accessible) i 404.html
   - kit/arquitectura-workspace-ia-kit.zip
-  - Validacio d'esquema multilingue, d'enllacos interns i de privacitat basica
+  - Validacio d'esquema multilingue, d'enllacos interns, d'ancores #fragment i de privacitat basica
 """
 
 import html
+from html.parser import HTMLParser
 import importlib
 import json
 import re
 import sys
 import zipfile
 from pathlib import Path
-from typing import Any, Dict, List, Set
+from typing import Any, Dict, List, Set, Tuple
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
@@ -31,8 +32,197 @@ from svgs import (  # noqa: E402
 )
 
 LANGS = ("ca", "es", "gl", "eu", "en")
-PAGE_ORDER = ("index", "memoria", "coordinador", "sincronitzacio", "diagnostic", "maduresa", "novetats", "credits")
+LANG_ENDONYMS = {"ca": "Català", "es": "Castellano", "gl": "Galego", "eu": "Euskara", "en": "English"}
+PAGE_ORDER = ("index", "memoria", "coordinador", "sincronitzacio", "diagnostic", "glossari", "maduresa", "novetats", "credits")
 TELEGRAM_GROUPS = ("https://t.me/ChatGPTedu", "https://t.me/vceduca")
+
+FORBIDDEN_GLOSS_TAGS = frozenset({
+    "a", "h1", "h2", "h3", "h4", "h5", "h6", "pre", "button",
+    "summary", "label", "legend", "figcaption", "svg", "script", "th", "dt",
+})
+PROSE_GLOSS_TAGS = frozenset({"p", "li", "td"})
+VOID_HTML_TAGS = frozenset({
+    "area", "base", "br", "col", "embed", "hr", "img", "input",
+    "link", "meta", "param", "source", "track", "wbr",
+})
+
+
+class _GlossaryLinker(HTMLParser):
+    """Enllaca de manera determinista la 1a aparicio de cada terme del glossari per pagina."""
+
+    def __init__(self, patterns: List[Tuple[str, re.Pattern[str]]], exact_code: Dict[str, str]) -> None:
+        super().__init__(convert_charrefs=False)
+        self.patterns = patterns
+        self.exact_code = exact_code
+        self.seen_ids: Set[str] = set()
+        self.out: List[str] = []
+        self.stack: List[str] = []
+        self._in_code = False
+        self._code_start = ""
+        self._code_buf: List[str] = []
+
+    def _is_active(self) -> bool:
+        return any(t in PROSE_GLOSS_TAGS for t in self.stack) and not any(t in FORBIDDEN_GLOSS_TAGS for t in self.stack)
+
+    def _link_text(self, text: str) -> str:
+        if not text.strip():
+            return text
+        segments: List[Tuple[bool, str]] = [(False, text)]
+        for gid, rx in self.patterns:
+            if gid in self.seen_ids:
+                continue
+            new_segments: List[Tuple[bool, str]] = []
+            matched = False
+            for is_linked, seg in segments:
+                if is_linked or matched:
+                    new_segments.append((is_linked, seg))
+                    continue
+                m = rx.search(seg)
+                if not m:
+                    new_segments.append((False, seg))
+                    continue
+                matched = True
+                self.seen_ids.add(gid)
+                if m.start() > 0:
+                    new_segments.append((False, seg[:m.start()]))
+                hit = m.group(0)
+                new_segments.append((
+                    True,
+                    f'<a class="gloss-term" href="glossari.html#{gid}" data-gloss="{gid}">{hit}</a>',
+                ))
+                if m.end() < len(seg):
+                    new_segments.append((False, seg[m.end():]))
+            segments = new_segments
+        return "".join(seg for _, seg in segments)
+
+    def handle_starttag(self, tag: str, attrs: List[Tuple[str, Any]]) -> None:
+        raw = self.get_starttag_text() or f"<{tag}>"
+        if tag == "code" and self._is_active() and not self._in_code:
+            self._in_code = True
+            self._code_start = raw
+            self._code_buf = []
+            self.stack.append(tag)
+            return
+        if self._in_code:
+            self._code_buf.append(raw)
+        else:
+            self.out.append(raw)
+        if tag not in VOID_HTML_TAGS:
+            self.stack.append(tag)
+
+    def handle_startendtag(self, tag: str, attrs: List[Tuple[str, Any]]) -> None:
+        raw = self.get_starttag_text() or f"<{tag} />"
+        if self._in_code:
+            self._code_buf.append(raw)
+        else:
+            self.out.append(raw)
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "code" and self._in_code:
+            if self.stack and self.stack[-1] == "code":
+                self.stack.pop()
+            self._in_code = False
+            inner = "".join(self._code_buf)
+            key = html.unescape(inner).strip()
+            gid = self.exact_code.get(key) or self.exact_code.get(key.lower())
+            code_html = f"{self._code_start}{inner}</code>"
+            if gid and gid not in self.seen_ids:
+                self.seen_ids.add(gid)
+                self.out.append(f'<a class="gloss-term" href="glossari.html#{gid}" data-gloss="{gid}">{code_html}</a>')
+            else:
+                self.out.append(code_html)
+            return
+        if tag in self.stack:
+            while self.stack:
+                top = self.stack.pop()
+                if top == tag:
+                    break
+        if self._in_code:
+            self._code_buf.append(f"</{tag}>")
+        else:
+            self.out.append(f"</{tag}>")
+
+    def handle_data(self, data: str) -> None:
+        if self._in_code:
+            self._code_buf.append(data)
+        elif self._is_active():
+            self.out.append(self._link_text(data))
+        else:
+            self.out.append(data)
+
+    def handle_entityref(self, name: str) -> None:
+        token = f"&{name};"
+        if self._in_code:
+            self._code_buf.append(token)
+        else:
+            self.out.append(token)
+
+    def handle_charref(self, name: str) -> None:
+        token = f"&#{name};"
+        if self._in_code:
+            self._code_buf.append(token)
+        else:
+            self.out.append(token)
+
+    def handle_comment(self, data: str) -> None:
+        token = f"<!--{data}-->"
+        if self._in_code:
+            self._code_buf.append(token)
+        else:
+            self.out.append(token)
+
+
+def inject_glossary_links(main_html: str, page_slug: str, data: Dict[str, Any]) -> str:
+    """Enllaca la 1a aparicio de termes del glossari al cos de la pagina i afegeix el popover JSON."""
+    if page_slug == "glossari":
+        return main_html
+
+    gp = data["pages"]["glossari"]
+    alias_pairs: List[Tuple[str, str]] = []
+    exact_code: Dict[str, str] = {}
+    term_map: Dict[str, Dict[str, str]] = {}
+
+    for t in gp["terms"]:
+        gid = t["id"]
+        term_map[gid] = {
+            "term": t["term"],
+            "level": t["level"],
+            "levelLabel": gp["levels"][t["level"]],
+            "short": t["short"],
+        }
+        for raw_alias in (a.strip() for a in t["aliases"].split("|") if a.strip()):
+            alias_pairs.append((gid, raw_alias))
+            exact_code.setdefault(raw_alias, gid)
+            exact_code.setdefault(raw_alias.lower(), gid)
+
+    alias_pairs.sort(key=lambda pair: len(pair[1]), reverse=True)
+    patterns: List[Tuple[str, re.Pattern[str]]] = []
+    for gid, alias in alias_pairs:
+        is_acronym = bool(re.fullmatch(r"[A-Z0-9._-]+", alias))
+        flags = 0 if is_acronym else re.IGNORECASE
+        rx = re.compile(r"(?<![\w./@-])" + re.escape(alias) + r"(?![\w-])", flags)
+        patterns.append((gid, rx))
+
+    parser = _GlossaryLinker(patterns, exact_code)
+    parser.feed(main_html)
+    parser.close()
+    linked_html = "".join(parser.out)
+
+    if not parser.seen_ids:
+        return linked_html
+
+    payload = {
+        "popoverLink": gp["popover_link"],
+        "popoverClose": gp["popover_close"],
+        "terms": {gid: term_map[gid] for gid in sorted(parser.seen_ids)},
+    }
+    js_json = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
+    popover_html = (
+        f'\n<div id="gloss-popover" class="gloss-popover" popover="manual" role="region" '
+        f'aria-label="{_e(data["ui"]["nav"]["glossari"])}" hidden></div>'
+        f'\n<script type="application/json" id="gloss-page-data">{js_json}</script>\n'
+    )
+    return linked_html + popover_html
 
 
 def _e(s: str) -> str:
@@ -71,6 +261,34 @@ def render_prompt_box(pid: str, title: str, body: str, ui: Dict[str, Any]) -> st
 </div>"""
 
 
+def render_chapter_pager(page_slug: str, ui: Dict[str, Any]) -> str:
+    """Renderitza la navegacio sequencial Anterior / Seguent al peu de lectura."""
+    idx = PAGE_ORDER.index(page_slug)
+    if idx > 0:
+        prev_slug = PAGE_ORDER[idx - 1]
+        prev_html = (
+            f'<a class="pager-card pager-prev" href="{prev_slug}.html">'
+            f'<span class="pager-dir">← {_e(ui["pager_prev"])}</span>'
+            f'<strong class="pager-title">{_e(ui["nav"][prev_slug])}</strong>'
+            f'</a>'
+        )
+    else:
+        prev_html = '<span class="pager-spacer" aria-hidden="true"></span>'
+
+    if idx < len(PAGE_ORDER) - 1:
+        next_slug = PAGE_ORDER[idx + 1]
+        next_html = (
+            f'<a class="pager-card pager-next" href="{next_slug}.html">'
+            f'<span class="pager-dir">{_e(ui["pager_next"])} →</span>'
+            f'<strong class="pager-title">{_e(ui["nav"][next_slug])}</strong>'
+            f'</a>'
+        )
+    else:
+        next_html = '<span class="pager-spacer" aria-hidden="true"></span>'
+
+    return f'<nav class="chapter-pager" aria-label="{_e(ui["pager_label"])}">{prev_html}{next_html}</nav>'
+
+
 def render_shell(
     lang: str,
     page_slug: str,
@@ -80,21 +298,97 @@ def render_shell(
     data: Dict[str, Any],
 ) -> str:
     ui = data["ui"]
+    nd = ui["nav_desc"]
 
     hreflangs = "\n  ".join(
         f'<link rel="alternate" hreflang="{l}" href="{SITE_BASE}/{l}/{page_slug}.html" />'
         for l in LANGS
     )
 
-    lang_links = "".join(
-        f'<a href="../{l}/{page_slug}.html" hreflang="{l}"{" aria-current=\"page\"" if l == lang else ""}>{l.upper()}</a>'
+    lang_options = "".join(
+        f'<a class="lang-option" href="../{l}/{page_slug}.html" hreflang="{l}"'
+        f'{" aria-current=\"page\"" if l == lang else ""}>'
+        f'<span class="lang-code">{l.upper()}</span>'
+        f'<span class="lang-name">{_e(LANG_ENDONYMS[l])}</span>'
+        f'</a>'
         for l in LANGS
     )
 
-    nav_links = "".join(
-        f'<a href="{slug}.html"{" aria-current=\"page\"" if slug == page_slug else ""}>{_e(ui["nav"][slug])}</a>'
-        for slug in PAGE_ORDER
-    )
+    arch_items = [
+        ("01", ui["nav"]["memoria"], nd["memoria"], "memoria.html", page_slug == "memoria"),
+        ("02", ui["nav"]["coordinador"], nd["coordinador"], "coordinador.html", page_slug == "coordinador"),
+        ("03", ui["nav"]["sincronitzacio"], nd["sincronitzacio"], "sincronitzacio.html", page_slug == "sincronitzacio"),
+    ]
+    tools_items = [
+        ("TEST", ui["nav"]["diagnostic"], nd["diagnostic"], "diagnostic.html", page_slug == "diagnostic"),
+        ("DEMO", ui["nav_demo"], nd["demo"], "demo.html", False),
+        ("KIT", ui["nav_kit"], nd["kit"], "../kit/arquitectura-workspace-ia-kit.zip", False),
+    ]
+    proj_items = [
+        ("", ui["nav"]["maduresa"], nd["maduresa"], "maduresa.html", page_slug == "maduresa"),
+        ("", ui["nav"]["novetats"], nd["novetats"], "novetats.html", page_slug == "novetats"),
+        ("", ui["nav"]["credits"], nd["credits"], "credits.html", page_slug == "credits"),
+    ]
+
+    def _drop_items(items: List[Tuple[str, str, str, str, bool]]) -> str:
+        out: List[str] = []
+        for tag, title, desc, href, active in items:
+            tag_html = f'<span class="nav-drop-tag">{_e(tag)}</span>' if tag else ""
+            out.append(
+                f'<a class="nav-drop-item" href="{href}"{" aria-current=\"page\"" if active else ""}>'
+                f'<span class="nav-drop-head">{tag_html}<strong>{_e(title)}</strong></span>'
+                f'<span class="nav-drop-desc">{_e(desc)}</span>'
+                f'</a>'
+            )
+        return "".join(out)
+
+    arch_active = ' data-active="true"' if page_slug in ("memoria", "coordinador", "sincronitzacio") else ""
+    tools_active = ' data-active="true"' if page_slug == "diagnostic" else ""
+    proj_active = ' data-active="true"' if page_slug in ("maduresa", "novetats", "credits") else ""
+
+    desktop_nav = f"""
+      <a class="nav-top-link" href="index.html"{' aria-current="page"' if page_slug == "index" else ""}>{_e(ui["nav"]["index"])}</a>
+      <details class="nav-dropdown" name="top-nav"{arch_active}>
+        <summary>{_e(ui["nav_arch"])} <span class="nav-caret" aria-hidden="true">▾</span></summary>
+        <div class="nav-menu-panel">{_drop_items(arch_items)}</div>
+      </details>
+      <details class="nav-dropdown" name="top-nav"{tools_active}>
+        <summary>{_e(ui["nav_tools"])} <span class="nav-caret" aria-hidden="true">▾</span></summary>
+        <div class="nav-menu-panel">{_drop_items(tools_items)}</div>
+      </details>
+      <a class="nav-top-link" href="glossari.html"{' aria-current="page"' if page_slug == "glossari" else ""}>{_e(ui["nav"]["glossari"])}</a>
+      <details class="nav-dropdown nav-dropdown-end" name="top-nav"{proj_active}>
+        <summary>{_e(ui["nav_project"])} <span class="nav-caret" aria-hidden="true">▾</span></summary>
+        <div class="nav-menu-panel">{_drop_items(proj_items)}</div>
+      </details>"""
+
+    mobile_dialog = f"""
+  <dialog id="mobile-nav-dialog" class="mobile-nav-dialog" closedby="any" aria-label="{_e(ui['menu_btn'])}">
+    <div class="mobile-nav-head">
+      <span class="mobile-nav-brand">{_e(ui['site_title'])}</span>
+      <form method="dialog">
+        <button type="submit" class="gloss-pop-close" aria-label="{_e(ui['menu_close'])}">×</button>
+      </form>
+    </div>
+    <nav class="mobile-nav-body" aria-label="{_e(ui['menu_btn'])}">
+      <div class="mobile-nav-direct">
+        <a class="nav-drop-item" href="index.html"{' aria-current="page"' if page_slug == "index" else ""}><strong>{_e(ui["nav"]["index"])}</strong></a>
+        <a class="nav-drop-item" href="glossari.html"{' aria-current="page"' if page_slug == "glossari" else ""}><strong>{_e(ui["nav"]["glossari"])}</strong></a>
+      </div>
+      <div class="mobile-nav-group">
+        <span class="mobile-nav-group-title">{_e(ui["nav_arch"])}</span>
+        {_drop_items(arch_items)}
+      </div>
+      <div class="mobile-nav-group">
+        <span class="mobile-nav-group-title">{_e(ui["nav_tools"])}</span>
+        {_drop_items(tools_items)}
+      </div>
+      <div class="mobile-nav-group">
+        <span class="mobile-nav-group-title">{_e(ui["nav_project"])}</span>
+        {_drop_items(proj_items)}
+      </div>
+    </nav>
+  </dialog>"""
 
     return f"""<!DOCTYPE html>
 <html lang="{lang}">
@@ -116,17 +410,32 @@ def render_shell(
         <span class="brand-ver">v{VERSION}</span>
       </a>
       <div class="header-tools">
-        <nav class="lang-nav" aria-label="Language">{lang_links}</nav>
+        <details class="nav-dropdown lang-dropdown" name="top-nav">
+          <summary class="lang-trigger" aria-label="{_e(ui['lang_label'])}">
+            <span class="lang-globe" aria-hidden="true">🌐</span>
+            <span>{lang.upper()}</span>
+            <span class="nav-caret" aria-hidden="true">▾</span>
+          </summary>
+          <div class="nav-menu-panel lang-menu-panel" role="group" aria-label="{_e(ui['lang_label'])}">
+            {lang_options}
+          </div>
+        </details>
         <button id="theme-toggle" class="theme-btn" type="button" data-label-dark="{_e(ui['theme_dark'])}" data-label-light="{_e(ui['theme_light'])}">☾</button>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-controls="mobile-nav-dialog" aria-expanded="false">
+          <span aria-hidden="true">☰</span>
+          <span>{_e(ui['menu_btn'])}</span>
+        </button>
       </div>
     </div>
     <nav class="main-nav" aria-label="Primary">
-      <div class="main-nav-inner">{nav_links}</div>
+      <div class="main-nav-inner">{desktop_nav}</div>
     </nav>
   </header>
+  {mobile_dialog}
 
   <main id="main-content" class="page-main">
     {main_html}
+    {render_chapter_pager(page_slug, ui)}
   </main>
 
   {footer_html(ui, f"{page_slug}.md")}
@@ -159,8 +468,9 @@ def build_index_page(data: Dict[str, Any]) -> tuple[str, str]:
         for tag, title, desc, href, cls in p["pillars"]
     )
     intro_html = "".join(f"<p>{para}</p>" for para in p["intro_ps"])
-    glossary_html = "".join(
-        f"<div class=\"gloss-item\"><dt>{_e(term)}</dt><dd>{_e(defi)}</dd></div>" for term, defi in p["glossary"]
+    gloss_badges_html = "".join(
+        f'<span class="status-pill level-{_e(lvl)}">{_e(lbl)}</span>'
+        for lvl, lbl in p["glossary_badges"]
     )
 
     body = f"""
@@ -204,11 +514,13 @@ def build_index_page(data: Dict[str, Any]) -> tuple[str, str]:
 
     <section id="glossari">
       <h2>{_e(p['glossary_h2'])}</h2>
-      <p>{_e(p['glossary_intro'])}</p>
-      <details class="accordion">
-        <summary>{_e(p['glossary_summary'])}</summary>
-        <dl class="glossary">{glossary_html}</dl>
-      </details>
+      <div class="card gloss-teaser">
+        <p>{_e(p['glossary_intro'])}</p>
+        <div class="gloss-badge-row">{gloss_badges_html}</div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="glossari.html">{_e(p['glossary_cta'])}</a>
+        </div>
+      </div>
     </section>
     """
 
@@ -230,8 +542,14 @@ def build_index_page(data: Dict[str, Any]) -> tuple[str, str]:
     md_lines.append(f"## {p['pillars_h2']}\n")
     for tag, title, desc, href, _ in p["pillars"]:
         md_lines.append(f"- **{tag} · [{title}]({href.replace('.html', '.md')})**: {desc}")
-    md_lines.extend(["", f"## {p['glossary_h2']}", "", p["glossary_intro"], ""])
-    md_lines.extend(f"- **{term}**: {defi}" for term, defi in p["glossary"])
+    md_lines.extend([
+        "",
+        f"## {p['glossary_h2']}",
+        "",
+        p["glossary_intro"],
+        "",
+        f"- [{p['glossary_cta']}](glossari.md)",
+    ])
 
     return body, "\n".join(md_lines) + "\n"
 
@@ -705,12 +1023,112 @@ def build_novetats_page(data: Dict[str, Any]) -> tuple[str, str]:
     return body, "\n".join(md) + "\n"
 
 
+def build_glossari_page(data: Dict[str, Any]) -> tuple[str, str]:
+    """Pagina dedicada de Glossari multinivell amb cercador i filtres per nivell i categoria."""
+    p = data["pages"]["glossari"]
+    total = len(p["terms"])
+
+    level_btns = [
+        f'<button type="button" class="filter-chip" data-filter-level="all" aria-pressed="true">{_e(p["all_levels"])}</button>'
+    ]
+    for lvl_key in ("basic", "inter", "adv"):
+        level_btns.append(
+            f'<button type="button" class="filter-chip" data-filter-level="{lvl_key}" aria-pressed="false">{_e(p["levels"][lvl_key])}</button>'
+        )
+
+    cat_btns = [
+        f'<button type="button" class="filter-chip" data-filter-cat="all" aria-pressed="true">{_e(p["all_cats"])}</button>'
+    ]
+    for cat_id, _cat_tag, cat_title in p["categories"]:
+        cat_btns.append(
+            f'<button type="button" class="filter-chip" data-filter-cat="{_e(cat_id)}" aria-pressed="false">{_e(cat_title)}</button>'
+        )
+
+    sections_html: List[str] = []
+    md_lines = [
+        f"# {p['h1']}",
+        "",
+        f"> {p['lead']}",
+        "",
+    ]
+
+    for cat_id, cat_tag, cat_title in p["categories"]:
+        cat_terms = [t for t in p["terms"] if t["cat"] == cat_id]
+        cards_html: List[str] = []
+        md_lines.extend([f"## {cat_title}", ""])
+
+        for t in cat_terms:
+            lvl_label = p["levels"][t["level"]]
+            cards_html.append(
+                f'<article class="card gloss-card" id="{_e(t["id"])}" data-level="{_e(t["level"])}" data-cat="{_e(t["cat"])}">'
+                f'<div class="gloss-card-head">'
+                f'<span class="status-pill level-{_e(t["level"])}">{_e(lvl_label)}</span>'
+                f'<a class="gloss-anchor" href="#{_e(t["id"])}" aria-label="{_e(t["term"])}">#</a>'
+                f'</div>'
+                f'<h3>{_e(t["term"])}</h3>'
+                f'<p class="gloss-short"><strong>{_e(p["plain_label"])}:</strong> {_e(t["short"])}</p>'
+                f'<p class="gloss-detail"><strong>{_e(p["arch_label"])}:</strong> {_e(t["detail"])}</p>'
+                f'<p class="gloss-rel"><span>{_e(p["see_more_label"])}</span> '
+                f'<a href="{_e(t["see_href"])}">{_e(t["see_label"])} →</a></p>'
+                f'</article>'
+            )
+            md_lines.extend([
+                f"### {t['term']} ({lvl_label})",
+                f"- **{p['plain_label']}**: {t['short']}",
+                f"- **{p['arch_label']}**: {t['detail']}",
+                f"- **{p['see_more_label']}** [{t['see_label']}]({t['see_href'].replace('.html', '.md')})",
+                "",
+            ])
+
+        sections_html.append(
+            f'<section class="gloss-cat-section" data-cat-section="{_e(cat_id)}" id="cat-{_e(cat_id)}">'
+            f'<span class="card-tag">{_e(cat_tag)}</span>'
+            f'<h2>{_e(cat_title)}</h2>'
+            f'<div class="grid-2 gloss-grid">{"".join(cards_html)}</div>'
+            f'</section>'
+        )
+
+    count_init = p["count_tpl"].replace("{N}", str(total)).replace("{TOTAL}", str(total))
+    body = f"""
+    <section class="hero">
+      <span class="eyebrow">{_e(p['eyebrow'])}</span>
+      <h1>{_e(p['h1'])}</h1>
+      <p class="lead">{_e(p['lead'])}</p>
+    </section>
+
+    <search class="gloss-controls" aria-label="{_e(p['search_label'])}">
+      <div class="gloss-search-wrap">
+        <label for="gloss-search" class="sr-only">{_e(p['search_label'])}</label>
+        <input type="search" id="gloss-search" class="gloss-search-input" placeholder="{_e(p['search_ph'])}" autocomplete="off" />
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">{_e(p['filter_level_label'])}:</span>
+        <div class="filter-bar" role="group" aria-label="{_e(p['filter_level_label'])}">{"".join(level_btns)}</div>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">{_e(p['filter_cat_label'])}:</span>
+        <div class="filter-bar" role="group" aria-label="{_e(p['filter_cat_label'])}">{"".join(cat_btns)}</div>
+      </div>
+      <p id="gloss-count" class="gloss-count" data-tpl="{_e(p['count_tpl'])}" data-total="{total}" aria-live="polite">{_e(count_init)}</p>
+    </search>
+
+    <div id="gloss-empty" class="callout amber" hidden>
+      <p>{_e(p['empty_msg'])}</p>
+    </div>
+
+    {"".join(sections_html)}
+    """
+
+    return body, "\n".join(md_lines) + "\n"
+
+
 BUILDERS = {
     "index": build_index_page,
     "memoria": build_memoria_page,
     "coordinador": build_coordinador_page,
     "sincronitzacio": build_sincronitzacio_page,
     "diagnostic": build_diagnostic_page,
+    "glossari": build_glossari_page,
     "maduresa": build_maduresa_page,
     "novetats": build_novetats_page,
     "credits": build_credits_page,
@@ -798,8 +1216,8 @@ def build_kit_zip() -> Path:
     return zip_path
 
 
-def validate_outputs() -> None:
-    """Comprova que tots els enllacos interns existeixen i que no hi ha patrons tecnics prohibits."""
+def validate_outputs(all_data: Dict[str, Dict[str, Any]]) -> None:
+    """Comprova enllacos interns, ancores #fragment, paritat d'IDs del glossari, absencia de <a> niats i privacitat."""
     broken: List[str] = []
     leaks: List[str] = []
     bad_patterns = [
@@ -809,16 +1227,38 @@ def validate_outputs() -> None:
         re.compile(r"\.ts\.net\b", re.I),
     ]
 
+    # Paritat d'IDs canonics del glossari entre els 5 idiomes.
+    ref_ids = [t["id"] for t in all_data["ca"]["pages"]["glossari"]["terms"]]
+    id_errors: List[str] = []
+    for l in LANGS[1:]:
+        l_ids = [t["id"] for t in all_data[l]["pages"]["glossari"]["terms"]]
+        if l_ids != ref_ids:
+            id_errors.append(f"[{l}] Glossary term IDs mismatch vs ca")
+    if id_errors:
+        raise RuntimeError("Glossary ID parity errors:\n" + "\n".join(id_errors))
+
     html_files = [ROOT / "index.html"]
     for l in LANGS:
         html_files.extend(sorted((ROOT / l).glob("*.html")))
 
-    # Coherencia de credits: cada pagina enllaca credits.html i la pagina de credits cita els grups docents.
+    # Cache d'IDs presents a cada fitxer HTML per validar ancores #fragment.
+    ids_by_file: Dict[Path, Set[str]] = {}
+    for hf in html_files:
+        txt = hf.read_text(encoding="utf-8")
+        ids_by_file[hf.resolve()] = set(re.findall(r'\bid="([^"]+)"', txt))
+
+    # Coherencia de credits, privacitat i integritat d'enllacos del glossari.
     missing: List[str] = []
     for l in LANGS:
         for hf in sorted((ROOT / l).glob("*.html")):
-            if 'href="credits.html' not in hf.read_text(encoding="utf-8"):
+            txt = hf.read_text(encoding="utf-8")
+            if 'href="credits.html' not in txt:
                 missing.append(f"{hf.relative_to(ROOT)} sense enllac a credits.html")
+            if re.search(r"<a\b[^>]*>(?:(?!</a>).)*<a\b", txt, re.S):
+                missing.append(f"{hf.relative_to(ROOT)} conte etiquetes <a> niades")
+            for pre_m in re.findall(r"<pre\b[^>]*>.*?</pre>", txt, re.S):
+                if "gloss-term" in pre_m:
+                    missing.append(f"{hf.relative_to(ROOT)} conte gloss-term dins <pre>")
         credits_txt = (ROOT / l / "credits.html").read_text(encoding="utf-8")
         for url in TELEGRAM_GROUPS:
             if url not in credits_txt:
@@ -834,16 +1274,25 @@ def validate_outputs() -> None:
         if "fonts.googleapis" in txt or "fonts.gstatic" in txt or "mirrors.creativecommons.org" in txt:
             missing.append(f"{hf.relative_to(ROOT)} carrega recursos de tercers")
     if missing:
-        raise RuntimeError("Credits / privacy coherence errors:\n" + "\n".join(missing[:30]))
+        raise RuntimeError("Credits / privacy / HTML coherence errors:\n" + "\n".join(missing[:30]))
 
     for hf in html_files:
         txt = hf.read_text(encoding="utf-8")
         for m in re.findall(r'(?:href|src)="([^"]+)"', txt):
-            if m.startswith(("http://", "https://", "#", "mailto:", "data:")):
+            if m.startswith(("http://", "https://", "mailto:", "data:")):
                 continue
-            target = (hf.parent / m.split("#")[0].split("?")[0]).resolve()
+            if m.startswith("#"):
+                frag = m[1:]
+                if frag and frag not in ids_by_file.get(hf.resolve(), set()):
+                    broken.append(f"{hf.relative_to(ROOT)} -> {m} (anchor not found)")
+                continue
+            path_part, _, frag = m.partition("#")
+            target = (hf.parent / path_part.split("?")[0]).resolve()
             if not target.exists():
                 broken.append(f"{hf.relative_to(ROOT)} -> {m}")
+            elif frag and target.suffix == ".html":
+                if frag not in ids_by_file.get(target, set()):
+                    broken.append(f"{hf.relative_to(ROOT)} -> {m} (anchor #{frag} missing in target)")
 
     for p in ROOT.rglob("*"):
         if not p.is_file() or p.suffix in {".zip", ".png", ".jpg", ".pyc", ".woff2"} or ".git" in p.parts or "__pycache__" in p.parts:
@@ -884,6 +1333,7 @@ def main() -> None:
         d = all_data[l]
         for slug in PAGE_ORDER:
             main_html, md_text = BUILDERS[slug](d)
+            main_html = inject_glossary_links(main_html, slug, d)
             meta = d["pages"][slug]
             full_html = render_shell(l, slug, meta["meta_title"], meta["meta_desc"], main_html, d)
             (out_dir / f"{slug}.html").write_text(full_html, encoding="utf-8")
@@ -899,7 +1349,7 @@ def main() -> None:
     (ROOT / "404.html").write_text(build_404(all_data), encoding="utf-8")
     total_html += 2
 
-    validate_outputs()
+    validate_outputs(all_data)
     print(f"[OK] Built {total_html} HTML pages, {total_md} Markdown pages, and {zip_path.name}.")
 
 
