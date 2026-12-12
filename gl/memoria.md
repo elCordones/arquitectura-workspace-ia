@@ -25,3 +25,15 @@ O modelo de Memoria expandida propón un repaso diario con IA que rele conversas
 
 Na nosa arquitectura orientamos o mantemento de xeito determinista e a custo cero de tokens: o axente actualiza PROJECT_STATUS.md ao peche de sesión e scan_projects.py vixía automaticamente se algún proxecto supera as 2.000 palabras, destacándoo na lapela Auditoría e engadindo a instrución de compactación ao botón de prompt CLI. Todo queda baixo supervisión humana directa.
 
+## Procura local baixo demanda en transcricións (transcript.jsonl)
+
+Para evitar cargar conversas antigas na xanela de contexto, o kit inclúe o script opcional kit/search_transcripts.py (Python 3 puro, 0 dependencias). Permite localizar decisións concretas, comandos ou fragmentos dentro dos ficheiros transcript.jsonl e transcript_full.jsonl locais filtrando por palabra clave, expresión regular ou rol.
+
+Así, cando precisas recuperar un detalle dunha sesión pasada que non quedou en HISTORIC_SESSIONS.md, o axente só le o fragmento exacto coa súa liña e identificador de conversa.
+
+### Exemplo de uso de search_transcripts.py
+
+```bash
+python kit/search_transcripts.py "rclone crypt" --limit 10
+python kit/search_transcripts.py "oauth|tailscale" --regex --role user --full
+```

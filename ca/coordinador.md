@@ -21,3 +21,25 @@ Cada modal de projecte inclou tres accions pràctiques per a usuaris de terminal
 
 El botó de prompt genera automàticament un encàrrec contextual amb el nom del projecte, el Checkpoint vigent, la primera tasca pendent, els avisos d'auditoria i —si supera les 2.000 paraules— la instrucció exacta per compactar l'històric cap a HISTORIC_SESSIONS.md.
 
+## Visor mòbil del Coordinador via VPN privada (Tailscale Serve + nginx només-lectura)
+
+No exposis mai WORKSPACE_DASHBOARD.html a Internet públic (ni amb contrasenya, ni amb tailscale funnel). Al node 24/7, serveix la carpeta del tauler en local amb un contenidor nginx:alpine muntat en mode només-lectura (:ro) i lligat exclusivament a 127.0.0.1.
+
+Tot seguit, publica'l únicament dins la teva xarxa privada (tailnet) amb tailscale serve. Tindràs accés HTTPS des del mòbil o tauleta sense obrir cap port al router i amb zero exposició externa.
+
+### docker-compose.yml (nginx només-lectura) + Tailscale Serve
+
+```yaml
+# docker-compose.yml (al node 24/7)
+services:
+  coordinator-viewer:
+    image: nginx:alpine
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8088:80"
+    volumes:
+      - /ruta/al/workspace:/usr/share/nginx/html:ro
+
+# Publicar només dins la tailnet privada (mai funnel):
+tailscale serve --bg http://127.0.0.1:8088
+```

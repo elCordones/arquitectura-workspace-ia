@@ -25,3 +25,15 @@ The Expanded Memory model proposes a daily AI review that re-reads conversations
 
 In our architecture, we keep maintenance deterministic with zero token cost: the agent updates PROJECT_STATUS.md at session wrap-up, and scan_projects.py automatically watches for any project exceeding 2,000 words, flagging it in the Audit tab and appending the compaction instruction to the CLI prompt button. Everything stays under direct human oversight.
 
+## On-demand local search across transcripts (transcript.jsonl)
+
+To avoid loading old conversations into the context window, the kit includes the optional script kit/search_transcripts.py (pure Python 3, 0 dependencies). It lets you locate specific decisions, commands, or snippets inside local transcript.jsonl and transcript_full.jsonl files by keyword, regex, or role.
+
+When you need to recover a detail from a past session that did not make it into HISTORIC_SESSIONS.md, the agent only reads the exact matching snippet with its line number and conversation ID.
+
+### Example usage of search_transcripts.py
+
+```bash
+python kit/search_transcripts.py "rclone crypt" --limit 10
+python kit/search_transcripts.py "oauth|tailscale" --regex --role user --full
+```

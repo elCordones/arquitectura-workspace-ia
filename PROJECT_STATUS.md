@@ -10,22 +10,19 @@
 
 ---
 
-## 2. Estat Actual i Punt de Control (Darrera sessió: 2026-12-08)
-- **Estat general**: 🟢 Versió `v1.2.0` compilada, auditada (52 HTML + 45 MD + `.zip`, 0 enllaços o àncores trencats, 0 filtracions, 0 peticions externes) i publicada a GitHub Pages en els 5 idiomes (`ca`, `es`, `gl`, `eu`, `en`).
-- **Feina realitzada a la darrera sessió (`v1.2.0`)**:
-  - [x] Creació dels mòduls multilingües del glossari (`src/glossary_{ca,es,gl,eu,en}.py`) amb 33 termes canònics del corpus explicats en dues capes (definició planera d'1 frase + detall tècnic/aplicació a l'arquitectura) i 3 nivells de lector (Bàsic, Intermedi, Avançat).
-  - [x] Nova subpàgina dedicada `/{lang}/glossari.html` + `/{lang}/glossari.md` integrada al menú principal, amb cercador instantani insensible a accents, filtres per nivell i categoria i ressaltat `:target`.
-  - [x] Enllaçador determinista (`inject_glossary_links` a `build_site.py`) a la 1a aparició de cada terme per pàgina + popover contextual híbrid (`assets/app.js` i `assets/style.css`) per a escriptori (hover), teclat i tàctil mòbil (1r toc previsualitza, 2n toc o CTA navega a `glossari.html#id`).
-  - [x] Substitució de l'acordió de 8 termes de `index.html` per la targeta/crida al nou Glossari complet i ampliació de `validate_outputs()` amb comprovació d'àncores `#fragment`, paritat d'IDs canònics i absència de `<a>` niats o dins `<pre>`.
-  - [x] Redisseny del menú superior a 5 ítems agrupats semànticament (`Visió general`, `Arquitectura ▾`, `Eines i Demo ▾`, `Glossari`, `Projecte ▾`) amb desplegables descriptius natius (`<details name="top-nav">`), selector d'idioma compacte (`🌐 CA ▾`), menú mòbil vertical (`<dialog closedby="any">`) i navegació seqüencial `← Anterior / Següent →` al peu de cada capítol.
-  - [x] Actualització de `src/shell.py`, `VERSION.json`, `LLMS.md`, `README.md` i `novetats` a `v1.2.0` (`2026-12-08`), compilació final i desplegament a GitHub Pages.
+## 2. Estat Actual i Punt de Control (Darrera sessió: 2026-12-12)
+- **Estat general**: 🟢 Versió `v1.3.0` compilada i validada localment (52 HTML + 45 MD + `.zip`, 0 enllaços o àncores trencats, 0 filtracions, 0 peticions externes); pendent de pujar a GitHub (`git push`).
+- **Feina realitzada a la darrera sessió (`v1.3.0`)**:
+  - [x] Patró de repositoris públics amb `_privada/PROJECT_STATUS.md`: actualitzats `kit/scan_projects.py`, `kit/gitignore_global.txt`, `kit/rclone-filter.txt`, `kit/NOTES_INDEX_TEMPLATE.md` i afegida la 5a lliçó en producció als 5 idiomes (`ca`, `es`, `gl`, `eu`, `en`).
+  - [x] Documentada la guia d'exposició mòbil del Coordinador via VPN privada (`nginx:alpine` només-lectura `:ro` a `127.0.0.1` + `tailscale serve`, sense `funnel`) a `coordinador` i `maduresa` en els 5 idiomes.
+  - [x] Creat l'script opcional `kit/search_transcripts.py` (Python 3 pur, 0 dependències) per cercar a `transcript.jsonl` / `transcript_full.jsonl` i documentat a `memoria` i `maduresa` en els 5 idiomes.
+  - [x] Actualitzats `build_site.py`, `VERSION.json`, `LLMS.md` i `novetats` a `v1.3.0`, i recompilats tots els HTML/MD i `kit/arquitectura-workspace-ia-kit.zip`.
 - **Punt exacte on ens hem quedat**:
-  - Versió `v1.2.0` en producció a `https://elcordones.github.io/arquitectura-workspace-ia/` amb Glossari multinivell (`/{lang}/glossari.html`), definicions in-situ, menú agrupat, selector d'idioma compacte, menú mòbil `<dialog>` i navegació seqüencial entre capítols.
+  - `v1.3.0` compilada i validada en local; pendent fer commit/push a `origin/main` i abordar els punts de la revisió tècnica del 09-12-2026 (`2026-12-09-revisio-arquitectura-workspace-ia.md`).
 
 ---
 
 ## 3. Full de Ruta (Tasques Pendents)
-- [ ] Recollir feedback d'en Juan José de Haro i dels companys de *ChatGPT-IA-edu* i *Vibe Coding Educativo* sobre `v1.2.0`.
-- [ ] Afegir a `v1.3.0` el patró de repositoris públics (GitHub Pages) amb `_privada/PROJECT_STATUS.md`: actualitzar `kit/scan_projects.py`, `kit/NOTES_INDEX_TEMPLATE.md`, recompilar el `.zip` del kit i documentar la 5a lliçó en producció als 5 idiomes (`ca`, `es`, `gl`, `eu`, `en`).
-- [ ] Afegir a `v1.3.0` la guia d'exposició mòbil del Coordinador via VPN privada (Tailscale Serve / nginx només-lectura) un cop validada en producció.
-- [ ] Incorporar al `kit/` un script opcional de cerca local sobre transcripcions de converses (`transcript.jsonl`) quan entri en producció.
+- [ ] Revisar els canvis de `v1.3.0` i fer `git commit` + `git push` a GitHub Pages.
+- [ ] Abordar els 10 punts + suggeriment de l'auditoria [2026-12-09-revisio-arquitectura-workspace-ia.md](2026-12-09-revisio-arquitectura-workspace-ia.md) (prioritat alta: comprovació `core.excludesfile` a `sync-windows.ps1` i xifrat `rclone crypt` / aclariment; mitjana: patrons `gitignore_global.txt`/`rclone-filter.txt`, `bisync`/esborrats, clonació Windows i suport multilingüe a `scan_projects.py`).
+- [ ] Recollir feedback d'en Juan José de Haro i dels companys de *ChatGPT-IA-edu* i *Vibe Coding Educativo*.

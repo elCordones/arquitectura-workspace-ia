@@ -25,3 +25,15 @@ Memoria hedatua ereduak eguneroko berrikuspen bat proposatzen du AArekin, elkarr
 
 Gure arkitekturan mantentze-lanak modu deterministan eta zero tokeneko kostuan bideratzen ditugu: agenteak saioaren itxieran eguneratzen du PROJECT_STATUS.md, eta scan_projects.py scriptak automatikoki zaintzen du ea proiekturen batek 2.000 hitz gainditzen dituen, Auditoria fitxan nabarmenduz eta trinkotzeko jarraibidea CLI promptaren botoian gehituz. Dena giza ikuskaritza zuzenaren pean geratzen da.
 
+## Eskaripeko bilaketa lokala transkripzioetan (transcript.jsonl)
+
+Testuinguru-leihoan elkarrizketa zaharrak kargatzea saihesteko, kitak aukerako kit/search_transcripts.py scripta dakar (Python 3 hutsa, 0 mendekotasun). Tokiko transcript.jsonl eta transcript_full.jsonl fitxategietan erabaki zehatzak, komandoak edo zatiak bilatzeko aukera ematen du, gako-hitz, adierazpen erregular edo rolaren arabera iragaziz.
+
+Horrela, HISTORIC_SESSIONS.md fitxategian geratu ez zen aurreko saio bateko xehetasun bat berreskuratu behar duzunean, agenteak dagokion lerro eta elkarrizketa-identifikatzailearekin zati zehatza baino ez du irakurtzen.
+
+### search_transcripts.py erabiltzeko adibidea
+
+```bash
+python kit/search_transcripts.py "rclone crypt" --limit 10
+python kit/search_transcripts.py "oauth|tailscale" --regex --role user --full
+```

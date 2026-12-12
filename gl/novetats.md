@@ -8,6 +8,12 @@
 Consulta https://elcordones.github.io/arquitectura-workspace-ia/VERSION.json e https://elcordones.github.io/arquitectura-workspace-ia/gl/novetats.md. Dime cal é a última versión publicada, que achega respecto da miña configuración actual e se paga a pena actualizar o meu script scan_projects.py ou os meus modelos.
 ```
 
+## v1.3.0 (2026-12-12) — Patrón _privada/PROJECT_STATUS.md, guía VPN móbil e buscador de transcricións
+
+- Soporte para repositorios públicos (GitHub Pages) con _privada/PROJECT_STATUS.md: actualizados kit/scan_projects.py, kit/gitignore_global.txt, kit/rclone-filter.txt, kit/NOTES_INDEX_TEMPLATE.md e a 5.ª lección en produción nos 5 idiomas.
+- Guía de exposición móbil do Coordinador vía VPN privada con contedor nginx só-lectura (:ro) e tailscale serve (sen exposición pública).
+- Novo script opcional kit/search_transcripts.py (Python 3 puro, 0 dependencias) para buscar decisións antigas en transcript.jsonl e transcript_full.jsonl sen cargar conversas no contexto.
+
 ## v1.2.0 (2026-12-08) — Glosario multinivel (33 termos) e definicións contextuais in-situ
 
 - Nova subpáxina dedicada «Glosario» (glossari.html + glossari.md) nos 5 idiomas con 33 termos do corpus explicados en dúas capas: definición sinxela nunha frase e detalle técnico/aplicación na arquitectura.

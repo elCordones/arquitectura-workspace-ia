@@ -294,7 +294,7 @@ DATA = {
         "index": {
             "meta_title": "AA Lan-eremuaren Arkitektura — Memoria, Koordinatzailea eta 3-2-1 Babeskopia",
             "meta_desc": "Gida teknikoa eta kit erreplikagarria mahaigaineko AA agenteekin dozenaka proiektu gobernatzeko: memoria mugatua, koordinatzaile determinista eta DBEO sinkronizazio hibridoa.",
-            "eyebrow": "LAN-EREMUAREN INGENIARITZA · v1.2.0",
+            "eyebrow": "LAN-EREMUAREN INGENIARITZA · v1.3.0",
             "h1": "AA Agenteentzako Lan-eremuaren Arkitektura",
             "lead": "Nola igaro elkarrizketa isolatuetatik 50 proiektu baino gehiago gobernatzera mahaigainekoaren, eramangarriaren eta 24/7 etxeko nodoaren artean: hitz-mugadun memoria partekatua, mendekotasunik gabeko aginte-taula koordinatzailea eta datu sentikorrentzako (DBEO) blindatutako 3-2-1 babeskopia.",
             "cta_diag": "Egin egokitzapen-testa (7 galdera)",
@@ -389,6 +389,13 @@ DATA = {
                 "<em>Memoria hedatua</em> ereduak eguneroko berrikuspen bat proposatzen du AArekin, elkarrizketak berrirakurri eta geruzak finkatzeko. Ideia bikaina da elkarrizketa informal ugari uztartzen direnean.",
                 "Gure arkitekturan mantentze-lanak modu <strong>deterministan eta zero tokeneko kostuan</strong> bideratzen ditugu: agenteak saioaren itxieran eguneratzen du <code>PROJECT_STATUS.md</code>, eta <code>scan_projects.py</code> scriptak automatikoki zaintzen du ea proiekturen batek 2.000 hitz gainditzen dituen, <code>Auditoria</code> fitxan nabarmenduz eta trinkotzeko jarraibidea CLI promptaren botoian gehituz. Dena giza ikuskaritza zuzenaren pean geratzen da.",
             ],
+            "transcript_h2": "Eskaripeko bilaketa lokala transkripzioetan (transcript.jsonl)",
+            "transcript_ps": [
+                "Testuinguru-leihoan elkarrizketa zaharrak kargatzea saihesteko, kitak aukerako <code>kit/search_transcripts.py</code> scripta dakar (Python 3 hutsa, 0 mendekotasun). Tokiko <code>transcript.jsonl</code> eta <code>transcript_full.jsonl</code> fitxategietan erabaki zehatzak, komandoak edo zatiak bilatzeko aukera ematen du, gako-hitz, adierazpen erregular edo rolaren arabera iragaziz.",
+                "Horrela, <code>HISTORIC_SESSIONS.md</code> fitxategian geratu ez zen aurreko saio bateko xehetasun bat berreskuratu behar duzunean, agenteak dagokion lerro eta elkarrizketa-identifikatzailearekin zati zehatza baino ez du irakurtzen.",
+            ],
+            "transcript_cmd_title": "search_transcripts.py erabiltzeko adibidea",
+            "transcript_cmd_body": "python kit/search_transcripts.py \"rclone crypt\" --limit 10\npython kit/search_transcripts.py \"oauth|tailscale\" --regex --role user --full",
         },
         "coordinador": {
             "meta_title": "Lan-eremuaren Koordinatzailea · AA Lan-eremuaren Arkitektura",
@@ -417,6 +424,13 @@ DATA = {
                 "Proiektuko modal bakoitzak hiru ekintza praktiko dakartza terminaleko erabiltzaileentzat (AGY CLI, Claude Code, Codex, Gemini CLI): <strong>Kopiatu cd komandoa</strong>, <strong>Kopiatu bidea</strong> eta <strong>Kopiatu CLI prompta</strong>.",
                 "Prompt botoiak automatikoki sortzen du testuinguruko enkargu bat proiektuaren izenarekin, indarrean dagoen kontrol-puntuarekin, egiteke dagoen lehen atazarekin, auditoria-abisuekin eta —2.000 hitz gainditzen baditu— historikoa <code>HISTORIC_SESSIONS.md</code> fitxategira trinkotzeko jarraibide zehatzarekin.",
             ],
+            "vpn_h2": "Koordinatzailearen mugikorreko bisorea VPN pribatu bidez (Tailscale Serve + irakurketa hutseko nginx)",
+            "vpn_ps": [
+                "Ez jarri inoiz <code>WORKSPACE_DASHBOARD.html</code> Internet publikoan ikusgai (ezta pasahitzarekin ere, ezta <code>tailscale funnel</code> bidez ere). 24/7 nodoan, zerbitzatu aginte-taularen karpeta lokalean irakurketa hutsean (<code>:ro</code>) muntatutako eta <code>127.0.0.1</code> helbidera soilik lotutako <code>nginx:alpine</code> edukiontzi batekin.",
+                "Ondoren, argitaratu zure sare pribatuaren (tailnet) barruan soilik <code>tailscale serve</code> erabiliz. HTTPS sarbidea izango duzu mugikorretik edo tabletatik routerrean porturik ireki gabe eta kanpoko esposiziorik gabe.",
+            ],
+            "vpn_cmd_title": "docker-compose.yml (irakurketa hutseko nginx) + Tailscale Serve",
+            "vpn_cmd_body": "# docker-compose.yml (24/7 nodoan)\nservices:\n  coordinator-viewer:\n    image: nginx:alpine\n    restart: unless-stopped\n    ports:\n      - \"127.0.0.1:8088:80\"\n    volumes:\n      - /lan-eremurako/bidea:/usr/share/nginx/html:ro\n\n# Argitaratu tailnet pribatuaren barruan soilik (inoiz ez funnel):\ntailscale serve --bg http://127.0.0.1:8088",
         },
         "sincronitzacio": {
             "meta_title": "Ekipo Anitzeko Sinkronizazioa, 3-2-1 Babeskopia eta DBEO · AA Lan-eremuaren Arkitektura",
@@ -440,12 +454,13 @@ DATA = {
                 ["Raspberry Pi 4 / 5 USB edo NVMe SSDarekin", "~3–6 W · ~80–130 €", "24/7 gutxieneko kontsumoa, nahikoa eta sobera Git + rclone + Koordinatzailerako 15 minuturo.", "Aukerarik merkeena eta trinkoena zaintzarik gabeko kopia jarraitua izateko."],
                 ["24/7 zerbitzaririk gabe (PC + Eramangarria soilik)", "0 € gehigarri", "Zero zerbitzari-mantentze: klik bakarreko scriptak ekipoz aldatzean sinkronizatzen du.", "Ezin hobea 3. mailan, PC + Eramangarria + GitHub + Hodeiarekin nahikoa segurtasun baduzu."],
             ],
-            "pitfalls_h2": "Ekoizpenean ikasitako benetako 4 ikasgai",
+            "pitfalls_h2": "Ekoizpenean ikasitako benetako 5 ikasgai",
             "pitfalls": [
                 ("Inoiz ez karpeta-bezerorik .git gainean", "Synology Drive, OneDrive edo Google Drive Desktop bezeroek blokeo-gatazkak (.git/index.lock) sortzen dituzte eta node_modules karpetako milaka fitxategi bikoizten dituzte. Windows ordenagailuetan klik bakarreko eskuzko exekuzioak + 24/7 nodoan 15 minuturoko zikloak lanean ari zaren bitartean blokeoak saihesten dituzte."),
                 ("Azentudun eta zuriunedun benetako izenak gordetzea (projects-map.json)", "GitHubeko slug-ek ez dute azenturik ez zuriunerik onartzen. JSON fitxategi zentral batek biltegi-URL bakoitza ekipo guztietako benetako karpeta-izenarekin lotzen du, izen-aldaketak automatikoki bateratuz."),
                 ("Proiektuak ezabatzean «bumerang efektua» saihestea", "Karpeta lokal bat projects-map.json fitxategitik kendu gabe ezabatzen baduzu, hurrengo sinkronizazioak automatikoki klonatuko du berriro GitHubetik. Lehenik mapatik deskonektatu behar da."),
                 ("2026ko abisu kritikoa: OAuth Client ID propioa rclone-n", "rclone-ko Google Drive-ren client_id partekatua 2026an kenduko da. Google Cloud Console-n norberaren OAuth aplikazio bat sortu behar da (doakoa) Ekoizpen moduan, edo bestela Nextcloud/WebDAV/S3 pribatu bat erabili rclone-ren helmuga gisa."),
+                ("Biltegi publikoak barne-oharrak agerian utzi gabe (_privada/PROJECT_STATUS.md)", "Proiektu bat GitHub Pages-en argitaratzen duzunean, agian ez duzu barneko ibilbide-orria edo saioen historikoa publiko egin nahi. Egoera _privada/PROJECT_STATUS.md barruan gordez (Gitek globalki baztertua eta rclone-filter.txt fitxategian sartua), biltegi publikoa garbi geratzen da eta scan_projects.py scriptak proiektua normaltasunez indexatzen jarraitzen du."),
             ],
         },
         "diagnostic": {
@@ -514,8 +529,8 @@ DATA = {
                 ["Lan-eremuaren Koordinatzailea (scan_projects.py)", "prod", "HTML + MD + JSON ~10 segundotan +50 biltegitarako, 0 mendekotasun", "Estatikoa (irakurketa hutsa); edizioak CLI agentearen esku uzten dira."],
                 ["GitHub Pribatua + rclone DBEO kanal bikoitza", "wip", "Eguneroko sinkronizazio egonkorra PC, eramangarri eta NASean", "2026an zehar Google Cloud-eko OAuth Client ID propiora migratu behar da."],
                 ["24/7 Docker nodoa + Btrfs snapshotak", "prod", "15 minuturoko zikloak martxan", "Berdin aplika daiteke Linux Mini-PC edo Raspberry Pi batean."],
-                ["Koordinatzailearen mugikorreko bisorea VPN bidez (Tailscale)", "next", "HTML erantzunkorra mugikorretako pantailetara egokituta dago jada", "Sare pribatura soilik irekitako irakurketa hutseko nginx edukiontzia egiteke."],
-                ["Elkarrizketen tokiko bilatzailea (transcript.jsonl)", "next", "Diseinu-fasean", "Erabaki zaharrak bilatzeko aukera emango du elkarrizketak testuinguruan kargatu gabe."],
+                ["Koordinatzailearen mugikorreko bisorea VPN bidez (Tailscale)", "prod", "nginx:alpine edukiontzia (:ro) 127.0.0.1ean + tailscale serve", "HTTPS sarbide pribatua tailnet barruan soilik; inoiz ez argitaratu funnel bidez."],
+                ["Elkarrizketen tokiko bilatzailea (transcript.jsonl)", "prod", "kit/search_transcripts.py scripta (0 mendekotasun)", "Gako-hitz, regex edo rol bidezko bilaketa elkarrizketak testuinguruan kargatu gabe."],
             ],
             "status_labels": {
                 "prod": "🟢 Ekoizpen finkatua",
@@ -574,13 +589,23 @@ DATA = {
         },
         "novetats": {
             "meta_title": "Berritasunak eta Bertsioen Erregistroa · AA Lan-eremuaren Arkitektura",
-            "meta_desc": "Bertsioen historikoa (v1.2.0), VERSION.json bidezko kontrol automatikoa eta agenteentzako eguneratze seguruaren prozedura.",
+            "meta_desc": "Bertsioen historikoa (v1.3.0), VERSION.json bidezko kontrol automatikoa eta agenteentzako eguneratze seguruaren prozedura.",
             "eyebrow": "BERTSIOEN KONTROLA · SEMVER",
             "h1": "Berritasunen eta Bertsioen Erregistroa",
             "lead": "Gida honek eta bere kitak bertsionatze semantikoa (MAJOR.MINOR.PATCH) erabiltzen dute, VERSION.json fitxategian argitaratua, zure agenteak segundo batean egiazta dezan hobekuntzarik dagoen.",
             "check_prompt_title": "Azken bertsioa duzun egiaztatzeko prompt azkarra",
             "check_prompt_body": "Kontsultatu https://elcordones.github.io/arquitectura-workspace-ia/VERSION.json eta https://elcordones.github.io/arquitectura-workspace-ia/eu/novetats.md. Esan iezadazu zein den argitaratutako azken bertsioa, zer dakarkion nire egungo konfigurazioari eta merezi duen nire scan_projects.py scripta edo nire txantiloiak eguneratzea.",
             "releases": [
+                {
+                    "ver": "v1.3.0",
+                    "date": "2026-12-12",
+                    "title": "_privada/PROJECT_STATUS.md eredua, mugikorreko VPN gida eta transkripzioen bilatzailea",
+                    "items": [
+                        "Biltegi publikoetarako euskarria (GitHub Pages) _privada/PROJECT_STATUS.md ereduarekin: kit/scan_projects.py, kit/gitignore_global.txt, kit/rclone-filter.txt, kit/NOTES_INDEX_TEMPLATE.md eta ekoizpeneko 5. ikasgaia 5 hizkuntzetan eguneratuta.",
+                        "Koordinatzailea VPN pribatu bidez mugikorretik ikusteko gida, irakurketa hutseko nginx edukiontziarekin (:ro) eta tailscale serve bidez (esposizio publikorik gabe).",
+                        "Aukerako kit/search_transcripts.py script berria (Python 3 hutsa, 0 mendekotasun) transcript.jsonl eta transcript_full.jsonl fitxategietan erabaki zaharrak bilatzeko, elkarrizketak testuinguruan kargatu gabe.",
+                    ],
+                },
                 {
                     "ver": "v1.2.0",
                     "date": "2026-12-08",

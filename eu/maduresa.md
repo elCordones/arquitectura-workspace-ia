@@ -18,7 +18,7 @@
 | Lan-eremuaren Koordinatzailea (scan_projects.py) | 🟢 Ekoizpen finkatua | HTML + MD + JSON ~10 segundotan +50 biltegitarako, 0 mendekotasun | Estatikoa (irakurketa hutsa); edizioak CLI agentearen esku uzten dira. |
 | GitHub Pribatua + rclone DBEO kanal bikoitza | 🟡 Trantsizio operatiboan | Eguneroko sinkronizazio egonkorra PC, eramangarri eta NASean | 2026an zehar Google Cloud-eko OAuth Client ID propiora migratu behar da. |
 | 24/7 Docker nodoa + Btrfs snapshotak | 🟢 Ekoizpen finkatua | 15 minuturoko zikloak martxan | Berdin aplika daiteke Linux Mini-PC edo Raspberry Pi batean. |
-| Koordinatzailearen mugikorreko bisorea VPN bidez (Tailscale) | 🔵 Ibilbide-orria | HTML erantzunkorra mugikorretako pantailetara egokituta dago jada | Sare pribatura soilik irekitako irakurketa hutseko nginx edukiontzia egiteke. |
-| Elkarrizketen tokiko bilatzailea (transcript.jsonl) | 🔵 Ibilbide-orria | Diseinu-fasean | Erabaki zaharrak bilatzeko aukera emango du elkarrizketak testuinguruan kargatu gabe. |
+| Koordinatzailearen mugikorreko bisorea VPN bidez (Tailscale) | 🟢 Ekoizpen finkatua | nginx:alpine edukiontzia (:ro) 127.0.0.1ean + tailscale serve | HTTPS sarbide pribatua tailnet barruan soilik; inoiz ez argitaratu funnel bidez. |
+| Elkarrizketen tokiko bilatzailea (transcript.jsonl) | 🟢 Ekoizpen finkatua | kit/search_transcripts.py scripta (0 mendekotasun) | Gako-hitz, regex edo rol bidezko bilaketa elkarrizketak testuinguruan kargatu gabe. |
 
 Pertsonaren eta AAren arteko osagaikako banaketa zehatza (MIAE 2.1 esparrua), irakasle-komunitateak edo pribatutasun-politika ezagutu nahi dituzu? Kontsultatu Kredituak eta gardentasuna. (credits.md)

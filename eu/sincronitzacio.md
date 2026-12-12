@@ -19,7 +19,7 @@ Nire ekoizpen-ingurunean Docker eta Btrfs snapshotak dituen Synology etxeko NAS 
 | Raspberry Pi 4 / 5 USB edo NVMe SSDarekin | ~3–6 W · ~80–130 € | 24/7 gutxieneko kontsumoa, nahikoa eta sobera Git + rclone + Koordinatzailerako 15 minuturo. | Aukerarik merkeena eta trinkoena zaintzarik gabeko kopia jarraitua izateko. |
 | 24/7 zerbitzaririk gabe (PC + Eramangarria soilik) | 0 € gehigarri | Zero zerbitzari-mantentze: klik bakarreko scriptak ekipoz aldatzean sinkronizatzen du. | Ezin hobea 3. mailan, PC + Eramangarria + GitHub + Hodeiarekin nahikoa segurtasun baduzu. |
 
-## Ekoizpenean ikasitako benetako 4 ikasgai
+## Ekoizpenean ikasitako benetako 5 ikasgai
 
 ### Inoiz ez karpeta-bezerorik .git gainean
 
@@ -36,4 +36,8 @@ Karpeta lokal bat projects-map.json fitxategitik kendu gabe ezabatzen baduzu, hu
 ### 2026ko abisu kritikoa: OAuth Client ID propioa rclone-n
 
 rclone-ko Google Drive-ren client_id partekatua 2026an kenduko da. Google Cloud Console-n norberaren OAuth aplikazio bat sortu behar da (doakoa) Ekoizpen moduan, edo bestela Nextcloud/WebDAV/S3 pribatu bat erabili rclone-ren helmuga gisa.
+
+### Biltegi publikoak barne-oharrak agerian utzi gabe (_privada/PROJECT_STATUS.md)
+
+Proiektu bat GitHub Pages-en argitaratzen duzunean, agian ez duzu barneko ibilbide-orria edo saioen historikoa publiko egin nahi. Egoera _privada/PROJECT_STATUS.md barruan gordez (Gitek globalki baztertua eta rclone-filter.txt fitxategian sartua), biltegi publikoa garbi geratzen da eta scan_projects.py scriptak proiektua normaltasunez indexatzen jarraitzen du.
 

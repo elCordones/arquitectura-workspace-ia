@@ -208,6 +208,29 @@
       <h2>CLI lan-fluxuetarako diseinatua (inolako IDEren mendekotasunik gabe)</h2>
       <p>Proiektuko modal bakoitzak hiru ekintza praktiko dakartza terminaleko erabiltzaileentzat (<a class="gloss-term" href="glossari.html#cli-agent" data-gloss="cli-agent">AGY CLI</a>, Claude Code, Codex, Gemini CLI): <strong>Kopiatu cd komandoa</strong>, <strong>Kopiatu bidea</strong> eta <strong>Kopiatu CLI prompta</strong>.</p><p><a class="gloss-term" href="glossari.html#prompt" data-gloss="prompt">Prompt</a> botoiak automatikoki sortzen du testuinguruko enkargu bat proiektuaren izenarekin, indarrean dagoen kontrol-puntuarekin, egiteke dagoen lehen atazarekin, auditoria-abisuekin eta —2.000 hitz gainditzen baditu— historikoa <a class="gloss-term" href="glossari.html#cold-archive" data-gloss="cold-archive"><code>HISTORIC_SESSIONS.md</code></a> fitxategira trinkotzeko jarraibide zehatzarekin.</p>
     </section>
+
+    <section>
+      <h2>Koordinatzailearen mugikorreko bisorea VPN pribatu bidez (Tailscale Serve + irakurketa hutseko nginx)</h2>
+      <p>Ez jarri inoiz <code>WORKSPACE_DASHBOARD.html</code> Internet publikoan ikusgai (ezta pasahitzarekin ere, ezta <code>tailscale funnel</code> bidez ere). 24/7 nodoan, zerbitzatu aginte-taularen karpeta lokalean irakurketa hutsean (<code>:ro</code>) muntatutako eta <code>127.0.0.1</code> helbidera soilik lotutako <code>nginx:alpine</code> edukiontzi batekin.</p><p>Ondoren, argitaratu zure sare pribatuaren (tailnet) barruan soilik <code>tailscale serve</code> erabiliz. HTTPS sarbidea izango duzu mugikorretik edo tabletatik routerrean porturik ireki gabe eta kanpoko esposiziorik gabe.</p>
+      <div class="prompt-box">
+  <div class="prompt-head">
+    <span class="prompt-title">docker-compose.yml (irakurketa hutseko nginx) + Tailscale Serve</span>
+    <button type="button" class="copy-btn" data-copy-target="coord-vpn-cfg" data-copied="Kopiatuta!">Kopiatu</button>
+  </div>
+  <pre class="prompt-body" id="coord-vpn-cfg" tabindex="0"># docker-compose.yml (24/7 nodoan)
+services:
+  coordinator-viewer:
+    image: nginx:alpine
+    restart: unless-stopped
+    ports:
+      - &quot;127.0.0.1:8088:80&quot;
+    volumes:
+      - /lan-eremurako/bidea:/usr/share/nginx/html:ro
+
+# Argitaratu tailnet pribatuaren barruan soilik (inoiz ez funnel):
+tailscale serve --bg http://127.0.0.1:8088</pre>
+</div>
+    </section>
     
 <div id="gloss-popover" class="gloss-popover" popover="manual" role="region" aria-label="Glosarioa" hidden></div>
 <script type="application/json" id="gloss-page-data">{"popoverLink": "Ikusi xehetasuna glosarioan →", "popoverClose": "Itxi definizioa", "terms": {"cli-agent": {"term": "Mahaigaineko / CLI agentea", "level": "basic", "levelLabel": "🟢 Oinarrizkoa", "short": "Zure ordenagailuko karpeten barruan zuzenean lan egiten duen IA laguntzailea (terminaletik edo editore batetik), ez web-txat batean bakarrik."}, "cold-archive": {"term": "Artxibo hotza (HISTORIC_SESSIONS.md)", "level": "inter", "levelLabel": "🔵 Ertaina", "short": "Saio zaharren aktak gordetzen diren fitxategi historikoa, ezer ez galtzeko baina agenteak eskatzen diozunean bakarrik kontsultatzeko."}, "commit": {"term": "Commit", "level": "basic", "levelLabel": "🟢 Oinarrizkoa", "short": "Git barruan gordetako «argazki» bat, aldaketa-multzo zehatz bat datarekin eta azalpen-mezu batekin erregistratzen duena."}, "git-repo": {"term": "Git eta biltegia", "level": "basic", "levelLabel": "🟢 Oinarrizkoa", "short": "Kodearen eta testu-fitxategien aldaketa-historia osoa gordetzen duen bertsio-kontrol sistema, ordenagailuen artean sinkronizatzeko eta atzera egiteko."}, "prompt": {"term": "Prompta (agindu egituratua)", "level": "basic", "levelLabel": "🟢 Oinarrizkoa", "short": "IA agenteari zer egin behar duen, zer mugarekin eta zein emaitza espero duzun azaltzeko idatzitako eskaera."}, "vpn-tailscale": {"term": "VPN pribatua (Tailscale)", "level": "adv", "levelLabel": "🟠 Aurreratua", "short": "Zure mugikorra eta ordenagailuak etxeko zerbitzariarekin sare lokal berean baleude bezala lotzen dituen tunel zifratu pribatua, Internetera porturik ireki gabe."}}}</script>

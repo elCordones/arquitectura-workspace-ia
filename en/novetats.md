@@ -8,6 +8,12 @@
 Check https://elcordones.github.io/arquitectura-workspace-ia/VERSION.json and https://elcordones.github.io/arquitectura-workspace-ia/en/novetats.md. Tell me what the latest published version is, what it adds compared to my current setup, and whether it is worth updating my scan_projects.py script or my templates.
 ```
 
+## v1.3.0 (2026-12-12) — _privada/PROJECT_STATUS.md pattern, mobile VPN guide, and transcript search script
+
+- Support for public repositories (GitHub Pages) with _privada/PROJECT_STATUS.md: updated kit/scan_projects.py, kit/gitignore_global.txt, kit/rclone-filter.txt, kit/NOTES_INDEX_TEMPLATE.md, and the 5th production lesson across all 5 languages.
+- Mobile Coordinator viewer guide over private VPN using a read-only nginx container (:ro) and tailscale serve (zero public exposure).
+- New optional kit/search_transcripts.py script (pure Python 3, 0 dependencies) to search past decisions in transcript.jsonl and transcript_full.jsonl without loading full chats into context.
+
 ## v1.2.0 (2026-12-08) — Multilevel glossary (33 terms) & in-situ contextual definitions
 
 - New dedicated "Glossary" subpage (glossari.html + glossari.md) in all 5 languages with 33 corpus terms explained in two layers: a 1-sentence plain definition and its technical role in this architecture.

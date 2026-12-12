@@ -294,7 +294,7 @@ DATA = {
         "index": {
             "meta_title": "Arquitectura de Workspace IA — Memòria, Coordinador i Backup 3-2-1",
             "meta_desc": "Guia tècnica i kit replicable per governar desenes de projectes amb agents d'IA d'escriptori: memòria acotada, coordinador determinista i sincronització híbrida RGPD.",
-            "eyebrow": "ENGINYERIA DE WORKSPACE · v1.2.0",
+            "eyebrow": "ENGINYERIA DE WORKSPACE · v1.3.0",
             "h1": "Arquitectura de Workspace per a Agents d'IA",
             "lead": "Com passar de converses aïllades a governar més de 50 projectes entre sobretaula, portàtil i node domèstic 24/7: memòria compartida amb sostre de paraules, tauler coordinador sense dependències i còpia 3-2-1 blindada per a dades sensibles (RGPD).",
             "cta_diag": "Fes el test d'encaix (7 preguntes)",
@@ -389,6 +389,13 @@ DATA = {
                 "El model de <em>Memòria expandida</em> proposa un repàs diari amb IA que rellegeix converses i consolida les capes. És una idea excel·lent quan es combinen moltes converses informals.",
                 "En la nostra arquitectura orientem el manteniment de manera <strong>determinista i a cost zero de tokens</strong>: l'agent actualitza <code>PROJECT_STATUS.md</code> al tancament de sessió i <code>scan_projects.py</code> vigila automàticament si cap projecte supera les 2.000 paraules, destacant-lo a la pestanya <code>Auditoria</code> i afegint la instrucció de compactació al botó de prompt CLI. Tot queda sota supervisió humana directa.",
             ],
+            "transcript_h2": "Cerca local sota demanda en transcripcions (transcript.jsonl)",
+            "transcript_ps": [
+                "Per evitar carregar converses antigues a la finestra de context, el kit inclou l'script opcional <code>kit/search_transcripts.py</code> (Python 3 pur, 0 dependències). Permet localitzar decisions concretes, ordres o fragments dins els fitxers <code>transcript.jsonl</code> i <code>transcript_full.jsonl</code> locals filtrant per paraula clau, expressió regular o rol.",
+                "Així, quan necessites recuperar un detall d'una sessió passada que no va quedar a <code>HISTORIC_SESSIONS.md</code>, l'agent només llegeix el fragment exacte amb línia i identificador de conversa.",
+            ],
+            "transcript_cmd_title": "Exemple d'ús de search_transcripts.py",
+            "transcript_cmd_body": "python kit/search_transcripts.py \"rclone crypt\" --limit 10\npython kit/search_transcripts.py \"oauth|tailscale\" --regex --role user --full",
         },
         "coordinador": {
             "meta_title": "Coordinador del Workspace · Arquitectura de Workspace IA",
@@ -417,6 +424,13 @@ DATA = {
                 "Cada modal de projecte inclou tres accions pràctiques per a usuaris de terminal (AGY CLI, Claude Code, Codex, Gemini CLI): <strong>Copiar comanda cd</strong>, <strong>Copiar ruta</strong> i <strong>Copiar prompt CLI</strong>.",
                 "El botó de prompt genera automàticament un encàrrec contextual amb el nom del projecte, el Checkpoint vigent, la primera tasca pendent, els avisos d'auditoria i —si supera les 2.000 paraules— la instrucció exacta per compactar l'històric cap a <code>HISTORIC_SESSIONS.md</code>.",
             ],
+            "vpn_h2": "Visor mòbil del Coordinador via VPN privada (Tailscale Serve + nginx només-lectura)",
+            "vpn_ps": [
+                "No exposis mai <code>WORKSPACE_DASHBOARD.html</code> a Internet públic (ni amb contrasenya, ni amb <code>tailscale funnel</code>). Al node 24/7, serveix la carpeta del tauler en local amb un contenidor <code>nginx:alpine</code> muntat en mode només-lectura (<code>:ro</code>) i lligat exclusivament a <code>127.0.0.1</code>.",
+                "Tot seguit, publica'l únicament dins la teva xarxa privada (tailnet) amb <code>tailscale serve</code>. Tindràs accés HTTPS des del mòbil o tauleta sense obrir cap port al router i amb zero exposició externa.",
+            ],
+            "vpn_cmd_title": "docker-compose.yml (nginx només-lectura) + Tailscale Serve",
+            "vpn_cmd_body": "# docker-compose.yml (al node 24/7)\nservices:\n  coordinator-viewer:\n    image: nginx:alpine\n    restart: unless-stopped\n    ports:\n      - \"127.0.0.1:8088:80\"\n    volumes:\n      - /ruta/al/workspace:/usr/share/nginx/html:ro\n\n# Publicar només dins la tailnet privada (mai funnel):\ntailscale serve --bg http://127.0.0.1:8088",
         },
         "sincronitzacio": {
             "meta_title": "Sincronització Multi-Equip, Backup 3-2-1 i RGPD · Arquitectura de Workspace IA",
@@ -440,12 +454,13 @@ DATA = {
                 ["Raspberry Pi 4 / 5 amb SSD USB o NVMe", "~3–6 W · ~80–130 €", "Consum mínim 24/7, suficient de sobres per a Git + rclone + Coordinador cada 15 min.", "Opció més econòmica i compacta per tenir còpia desatesa contínua."],
                 ["Sense servidor 24/7 (només PC + Portàtil)", "0 € extra", "Zero manteniment de servidor: el script 1-clic sincronitza en canviar d'equip.", "Ideal al Nivell 3 si ja tens prou seguretat amb PC + Portàtil + GitHub + Núvol."],
             ],
-            "pitfalls_h2": "4 lliçons reals après en producció",
+            "pitfalls_h2": "5 lliçons reals apreses en producció",
             "pitfalls": [
                 ("Mai clients de carpeta sobre .git", "Synology Drive, OneDrive o Google Drive Desktop generen conflictes de bloqueig (.git/index.lock) i dupliquen milers de fitxers de node_modules. L'execució manual d'1 clic als ordinadors Windows + cicle cada 15 min al node 24/7 evita bloquejos mentre treballes."),
                 ("Preservar noms reals amb accents i espais (projects-map.json)", "Els slugs de GitHub no admeten accents ni espais. Un fitxer JSON central mapeja cada URL de repositori cap al nom real de carpeta en tots els equips, conciliant automàticament canvis de nom."),
                 ("Evitar l'«efecte bumerang» en esborrar projectes", "Si esborres una carpeta local sense treure-la de projects-map.json, la següent sincronització la tornarà a clonar automàticament des de GitHub. Cal desvincular-la primer del mapa."),
                 ("Avís crític 2026: Client ID OAuth propi a rclone", "El client_id compartit de Google Drive a rclone es retira el 2026. Cal crear una app OAuth pròpia (gratuïta) a Google Cloud Console en mode Producció, o bé fer servir Nextcloud/WebDAV/S3 privat com a destí de rclone."),
+                ("Repositoris públics sense exposar notes internes (_privada/PROJECT_STATUS.md)", "Quan publiques un projecte a GitHub Pages, potser no vols exposar el full de ruta intern ni l'històric de sessions. Desant l'estat dins _privada/PROJECT_STATUS.md (ignorat globalment per Git i inclòs a rclone-filter.txt), el repositori públic queda net i scan_projects.py continua indexant el projecte amb normalitat."),
             ],
         },
         "diagnostic": {
@@ -514,8 +529,8 @@ DATA = {
                 ["Coordinador del Workspace (scan_projects.py)", "prod", "HTML + MD + JSON en ~10 s per a +50 repos, 0 dependències", "Estàtic (només lectura); les edicions es deleguen a l'agent CLI."],
                 ["Doble canal GitHub Privat + rclone RGPD", "wip", "Sincronització diària estable en PC, portàtil i NAS", "Cal migrar a Client ID OAuth propi de Google Cloud durant el 2026."],
                 ["Node 24/7 Docker + Snapshots Btrfs", "prod", "Cicles cada 15 minuts operatius", "Aplicable igualment a Mini-PC Linux o Raspberry Pi."],
-                ["Visor mòbil del Coordinador via VPN (Tailscale)", "next", "HTML responsiu ja adaptat a pantalles mòbils", "Pendent contenidor nginx només-lectura exposat només a xarxa privada."],
-                ["Cercador local de converses (transcript.jsonl)", "next", "Fase de disseny", "Permetrà cercar decisions antigues sense carregar converses al context."],
+                ["Visor mòbil del Coordinador via VPN (Tailscale)", "prod", "Contenidor nginx:alpine (:ro) a 127.0.0.1 + tailscale serve", "Accés HTTPS privat només dins la tailnet; mai exposar amb funnel."],
+                ["Cercador local de converses (transcript.jsonl)", "prod", "Script kit/search_transcripts.py (0 dependències)", "Cerca per paraula clau, regex o rol sense carregar converses al context."],
             ],
             "status_labels": {
                 "prod": "🟢 Producció consolidada",
@@ -574,13 +589,23 @@ DATA = {
         },
         "novetats": {
             "meta_title": "Novetats i Registre de Versions · Arquitectura de Workspace IA",
-            "meta_desc": "Historial de versions (v1.2.0), control automàtic mitjançant VERSION.json i procediment d'actualització segura per a agents.",
+            "meta_desc": "Historial de versions (v1.3.0), control automàtic mitjançant VERSION.json i procediment d'actualització segura per a agents.",
             "eyebrow": "CONTROL DE VERSIONS · SEMVER",
             "h1": "Registre de Novetats i Versions",
             "lead": "Aquesta guia i el seu kit utilitzen versionat semàntic (MAJOR.MINOR.PATCH) publicat a VERSION.json perquè el teu agent pugui comprovar en un segon si hi ha millores disponibles.",
             "check_prompt_title": "Prompt ràpid per comprovar si tens l'última versió",
             "check_prompt_body": "Consulta https://elcordones.github.io/arquitectura-workspace-ia/VERSION.json i https://elcordones.github.io/arquitectura-workspace-ia/ca/novetats.md. Digues-me quina és l'última versió publicada, què aporta respecte a la meva configuració actual i si val la pena actualitzar el meu script scan_projects.py o les meves plantilles.",
             "releases": [
+                {
+                    "ver": "v1.3.0",
+                    "date": "2026-12-12",
+                    "title": "Patró _privada/PROJECT_STATUS.md, guia VPN mòbil i cercador de transcripcions",
+                    "items": [
+                        "Suport a repositoris públics (GitHub Pages) amb _privada/PROJECT_STATUS.md: actualitzats kit/scan_projects.py, kit/gitignore_global.txt, kit/rclone-filter.txt, kit/NOTES_INDEX_TEMPLATE.md i la 5a lliçó en producció als 5 idiomes.",
+                        "Guia d'exposició mòbil del Coordinador via VPN privada amb contenidor nginx només-lectura (:ro) i tailscale serve (sense exposició pública).",
+                        "Nou script opcional kit/search_transcripts.py (Python 3 pur, 0 dependències) per cercar decisions antigues a transcript.jsonl i transcript_full.jsonl sense carregar converses al context.",
+                    ],
+                },
                 {
                     "ver": "v1.2.0",
                     "date": "2026-12-08",

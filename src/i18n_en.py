@@ -294,7 +294,7 @@ DATA = {
         "index": {
             "meta_title": "AI Workspace Architecture — Memory, Coordinator & 3-2-1 Backup",
             "meta_desc": "Technical guide and replicable kit for governing dozens of projects with desktop AI agents: bounded memory, deterministic coordinator, and GDPR-safe hybrid sync.",
-            "eyebrow": "WORKSPACE ENGINEERING · v1.2.0",
+            "eyebrow": "WORKSPACE ENGINEERING · v1.3.0",
             "h1": "Workspace Architecture for AI Agents",
             "lead": "How to move from isolated chats to governing 50+ projects across desktop, laptop, and a 24/7 home node: word-capped shared memory, a zero-dependency coordinator dashboard, and a GDPR-shielded 3-2-1 backup setup.",
             "cta_diag": "Take the fit test (7 questions)",
@@ -389,6 +389,13 @@ DATA = {
                 "The <em>Expanded Memory</em> model proposes a daily AI review that re-reads conversations and consolidates layers. It is an excellent approach when combining many informal chats.",
                 "In our architecture, we keep maintenance <strong>deterministic with zero token cost</strong>: the agent updates <code>PROJECT_STATUS.md</code> at session wrap-up, and <code>scan_projects.py</code> automatically watches for any project exceeding 2,000 words, flagging it in the <code>Audit</code> tab and appending the compaction instruction to the CLI prompt button. Everything stays under direct human oversight.",
             ],
+            "transcript_h2": "On-demand local search across transcripts (transcript.jsonl)",
+            "transcript_ps": [
+                "To avoid loading old conversations into the context window, the kit includes the optional script <code>kit/search_transcripts.py</code> (pure Python 3, 0 dependencies). It lets you locate specific decisions, commands, or snippets inside local <code>transcript.jsonl</code> and <code>transcript_full.jsonl</code> files by keyword, regex, or role.",
+                "When you need to recover a detail from a past session that did not make it into <code>HISTORIC_SESSIONS.md</code>, the agent only reads the exact matching snippet with its line number and conversation ID.",
+            ],
+            "transcript_cmd_title": "Example usage of search_transcripts.py",
+            "transcript_cmd_body": "python kit/search_transcripts.py \"rclone crypt\" --limit 10\npython kit/search_transcripts.py \"oauth|tailscale\" --regex --role user --full",
         },
         "coordinador": {
             "meta_title": "Workspace Coordinator · AI Workspace Architecture",
@@ -417,6 +424,13 @@ DATA = {
                 "Each project modal includes three practical actions for terminal users (AGY CLI, Claude Code, Codex, Gemini CLI): <strong>Copy cd command</strong>, <strong>Copy path</strong>, and <strong>Copy CLI prompt</strong>.",
                 "The prompt button automatically builds a contextual handoff containing the project name, current Checkpoint, top pending task, audit warnings, and—if the file exceeds 2,000 words—the exact instruction to compact history into <code>HISTORIC_SESSIONS.md</code>.",
             ],
+            "vpn_h2": "Mobile Coordinator viewer over private VPN (Tailscale Serve + read-only nginx)",
+            "vpn_ps": [
+                "Never expose <code>WORKSPACE_DASHBOARD.html</code> to the public Internet (not even behind a password, and never with <code>tailscale funnel</code>). On your 24/7 node, serve the dashboard folder locally using a read-only (<code>:ro</code>) <code>nginx:alpine</code> container bound strictly to <code>127.0.0.1</code>.",
+                "Then publish it exclusively inside your private tailnet with <code>tailscale serve</code>. You get HTTPS access from your phone or tablet with zero open router ports and zero external exposure.",
+            ],
+            "vpn_cmd_title": "docker-compose.yml (read-only nginx) + Tailscale Serve",
+            "vpn_cmd_body": "# docker-compose.yml (on the 24/7 node)\nservices:\n  coordinator-viewer:\n    image: nginx:alpine\n    restart: unless-stopped\n    ports:\n      - \"127.0.0.1:8088:80\"\n    volumes:\n      - /path/to/workspace:/usr/share/nginx/html:ro\n\n# Publish only inside your private tailnet (never funnel):\ntailscale serve --bg http://127.0.0.1:8088",
         },
         "sincronitzacio": {
             "meta_title": "Multi-Device Sync, 3-2-1 Backup & GDPR · AI Workspace Architecture",
@@ -440,12 +454,13 @@ DATA = {
                 ["Raspberry Pi 4 / 5 with USB or NVMe SSD", "~3–6 W · ~€80–130", "Minimal 24/7 power draw, more than enough for Git + rclone + Coordinator every 15 min.", "Most affordable and compact choice for continuous unattended backups."],
                 ["No 24/7 server (PC + Laptop only)", "€0 extra", "Zero server maintenance: the 1-click script syncs whenever you switch machines.", "Ideal at Level 3 if PC + Laptop + GitHub + Cloud already gives you enough safety."],
             ],
-            "pitfalls_h2": "4 real lessons learned in production",
+            "pitfalls_h2": "5 real lessons learned in production",
             "pitfalls": [
                 ("Never run folder-sync clients over .git", "Synology Drive, OneDrive, and Google Drive Desktop trigger lock conflicts (.git/index.lock) and duplicate thousands of node_modules files. Manual 1-click sync on Windows machines + a 15-minute cycle on the 24/7 node prevents locks while you work."),
                 ("Preserve real names with accents and spaces (projects-map.json)", "GitHub slugs don't allow accents or spaces. A central JSON file maps every repository URL to the exact real folder name across all machines, automatically reconciling renames."),
                 ("Avoid the \"boomerang effect\" when deleting projects", "If you delete a local folder without removing it from projects-map.json, the next sync will automatically re-clone it from GitHub. Always unlink it from the map first."),
                 ("Critical 2026 notice: personal OAuth Client ID for rclone", "rclone's shared Google Drive client_id is being phased out in 2026. Create your own free OAuth app in Google Cloud Console in Production mode, or use private Nextcloud/WebDAV/S3 as your rclone target."),
+                ("Public repositories without exposing internal notes (_privada/PROJECT_STATUS.md)", "When publishing a project on GitHub Pages, you may not want to expose internal roadmaps or session history. By storing status inside _privada/PROJECT_STATUS.md (globally ignored by Git and included in rclone-filter.txt), the public repository stays clean while scan_projects.py still indexes it normally."),
             ],
         },
         "diagnostic": {
@@ -514,8 +529,8 @@ DATA = {
                 ["Workspace Coordinator (scan_projects.py)", "prod", "HTML + MD + JSON in ~10s for +50 repos, 0 dependencies", "Static (read-only); edits are delegated to the CLI agent."],
                 ["Private GitHub + GDPR rclone dual channel", "wip", "Stable daily sync across PC, laptop, and NAS", "Needs migration to a personal Google Cloud OAuth Client ID during 2026."],
                 ["24/7 Docker Node + Btrfs Snapshots", "prod", "Operational 15-minute sync cycles", "Equally applicable to a Linux Mini-PC or Raspberry Pi."],
-                ["Mobile Coordinator viewer over VPN (Tailscale)", "next", "Responsive HTML already adapted for mobile screens", "Read-only nginx container exposed solely on the private network still pending."],
-                ["Local conversation search (transcript.jsonl)", "next", "Design phase", "Will enable searching past decisions without loading full chats into context."],
+                ["Mobile Coordinator viewer over VPN (Tailscale)", "prod", "nginx:alpine container (:ro) on 127.0.0.1 + tailscale serve", "Private HTTPS access inside the tailnet only; never expose with funnel."],
+                ["Local conversation search (transcript.jsonl)", "prod", "kit/search_transcripts.py script (0 dependencies)", "Keyword, regex, or role search without loading full chats into context."],
             ],
             "status_labels": {
                 "prod": "🟢 Production-proven",
@@ -574,13 +589,23 @@ DATA = {
         },
         "novetats": {
             "meta_title": "What's New & Changelog · AI Workspace Architecture",
-            "meta_desc": "Version history (v1.2.0), automated checks via VERSION.json, and safe update workflow for agents.",
+            "meta_desc": "Version history (v1.3.0), automated checks via VERSION.json, and safe update workflow for agents.",
             "eyebrow": "VERSION CONTROL · SEMVER",
             "h1": "Changelog & Releases",
             "lead": "This guide and its kit use semantic versioning (MAJOR.MINOR.PATCH) published in VERSION.json so your agent can check in a second whether improvements are available.",
             "check_prompt_title": "Quick prompt to check if you have the latest version",
             "check_prompt_body": "Check https://elcordones.github.io/arquitectura-workspace-ia/VERSION.json and https://elcordones.github.io/arquitectura-workspace-ia/en/novetats.md. Tell me what the latest published version is, what it adds compared to my current setup, and whether it is worth updating my scan_projects.py script or my templates.",
             "releases": [
+                {
+                    "ver": "v1.3.0",
+                    "date": "2026-12-12",
+                    "title": "_privada/PROJECT_STATUS.md pattern, mobile VPN guide, and transcript search script",
+                    "items": [
+                        "Support for public repositories (GitHub Pages) with _privada/PROJECT_STATUS.md: updated kit/scan_projects.py, kit/gitignore_global.txt, kit/rclone-filter.txt, kit/NOTES_INDEX_TEMPLATE.md, and the 5th production lesson across all 5 languages.",
+                        "Mobile Coordinator viewer guide over private VPN using a read-only nginx container (:ro) and tailscale serve (zero public exposure).",
+                        "New optional kit/search_transcripts.py script (pure Python 3, 0 dependencies) to search past decisions in transcript.jsonl and transcript_full.jsonl without loading full chats into context.",
+                    ],
+                },
                 {
                     "ver": "v1.2.0",
                     "date": "2026-12-08",

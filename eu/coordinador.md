@@ -21,3 +21,25 @@ Proiektuko modal bakoitzak hiru ekintza praktiko dakartza terminaleko erabiltzai
 
 Prompt botoiak automatikoki sortzen du testuinguruko enkargu bat proiektuaren izenarekin, indarrean dagoen kontrol-puntuarekin, egiteke dagoen lehen atazarekin, auditoria-abisuekin eta —2.000 hitz gainditzen baditu— historikoa HISTORIC_SESSIONS.md fitxategira trinkotzeko jarraibide zehatzarekin.
 
+## Koordinatzailearen mugikorreko bisorea VPN pribatu bidez (Tailscale Serve + irakurketa hutseko nginx)
+
+Ez jarri inoiz WORKSPACE_DASHBOARD.html Internet publikoan ikusgai (ezta pasahitzarekin ere, ezta tailscale funnel bidez ere). 24/7 nodoan, zerbitzatu aginte-taularen karpeta lokalean irakurketa hutsean (:ro) muntatutako eta 127.0.0.1 helbidera soilik lotutako nginx:alpine edukiontzi batekin.
+
+Ondoren, argitaratu zure sare pribatuaren (tailnet) barruan soilik tailscale serve erabiliz. HTTPS sarbidea izango duzu mugikorretik edo tabletatik routerrean porturik ireki gabe eta kanpoko esposiziorik gabe.
+
+### docker-compose.yml (irakurketa hutseko nginx) + Tailscale Serve
+
+```yaml
+# docker-compose.yml (24/7 nodoan)
+services:
+  coordinator-viewer:
+    image: nginx:alpine
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8088:80"
+    volumes:
+      - /lan-eremurako/bidea:/usr/share/nginx/html:ro
+
+# Argitaratu tailnet pribatuaren barruan soilik (inoiz ez funnel):
+tailscale serve --bg http://127.0.0.1:8088
+```

@@ -21,3 +21,25 @@ Cada modal de proyecto incluye tres acciones prácticas para usuarios de termina
 
 El botón de prompt genera automáticamente un encargo contextual con el nombre del proyecto, el Checkpoint vigente, la primera tarea pendiente, los avisos de auditoría y —si supera las 2.000 palabras— la instrucción exacta para compactar el histórico hacia HISTORIC_SESSIONS.md.
 
+## Visor móvil del Coordinador vía VPN privada (Tailscale Serve + nginx solo-lectura)
+
+No expongas nunca WORKSPACE_DASHBOARD.html a Internet público (ni con contraseña, ni con tailscale funnel). En el nodo 24/7, sirve la carpeta del panel en local con un contenedor nginx:alpine montado en modo solo-lectura (:ro) y enlazado exclusivamente a 127.0.0.1.
+
+A continuación, publícalo únicamente dentro de tu red privada (tailnet) con tailscale serve. Tendrás acceso HTTPS desde el móvil o tableta sin abrir ningún puerto en el router y con cero exposición externa.
+
+### docker-compose.yml (nginx solo-lectura) + Tailscale Serve
+
+```yaml
+# docker-compose.yml (en el nodo 24/7)
+services:
+  coordinator-viewer:
+    image: nginx:alpine
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8088:80"
+    volumes:
+      - /ruta/al/workspace:/usr/share/nginx/html:ro
+
+# Publicar solo dentro de la tailnet privada (nunca funnel):
+tailscale serve --bg http://127.0.0.1:8088
+```

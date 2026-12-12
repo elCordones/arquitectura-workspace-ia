@@ -84,6 +84,7 @@ def find_status_file(project_dir: Path) -> Tuple[Optional[Path], bool]:
         project_dir / "PROJECT_STATUS.md",
         project_dir / "docs" / "PROJECT_STATUS.md",
         project_dir / "3_DOCUMENTACIO" / "PROJECT_STATUS.md",
+        project_dir / "_privada" / "PROJECT_STATUS.md",
     ]
     for c in candidates:
         if c.is_file():

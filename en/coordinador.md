@@ -21,3 +21,25 @@ Each project modal includes three practical actions for terminal users (AGY CLI,
 
 The prompt button automatically builds a contextual handoff containing the project name, current Checkpoint, top pending task, audit warnings, and—if the file exceeds 2,000 words—the exact instruction to compact history into HISTORIC_SESSIONS.md.
 
+## Mobile Coordinator viewer over private VPN (Tailscale Serve + read-only nginx)
+
+Never expose WORKSPACE_DASHBOARD.html to the public Internet (not even behind a password, and never with tailscale funnel). On your 24/7 node, serve the dashboard folder locally using a read-only (:ro) nginx:alpine container bound strictly to 127.0.0.1.
+
+Then publish it exclusively inside your private tailnet with tailscale serve. You get HTTPS access from your phone or tablet with zero open router ports and zero external exposure.
+
+### docker-compose.yml (read-only nginx) + Tailscale Serve
+
+```yaml
+# docker-compose.yml (on the 24/7 node)
+services:
+  coordinator-viewer:
+    image: nginx:alpine
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8088:80"
+    volumes:
+      - /path/to/workspace:/usr/share/nginx/html:ro
+
+# Publish only inside your private tailnet (never funnel):
+tailscale serve --bg http://127.0.0.1:8088
+```

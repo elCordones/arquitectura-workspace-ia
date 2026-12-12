@@ -19,7 +19,7 @@ En mi entorno en producción utilizo un NAS doméstico Synology con Docker y sna
 | Raspberry Pi 4 / 5 con SSD USB o NVMe | ~3–6 W · ~80–130 € | Consumo mínimo 24/7, suficiente de sobra para Git + rclone + Coordinador cada 15 min. | Opción más económica y compacta para tener copia desatendida continua. |
 | Sin servidor 24/7 (solo PC + Portátil) | 0 € extra | Cero mantenimiento de servidor: el script en 1 clic sincroniza al cambiar de equipo. | Ideal en el Nivel 3 si ya tienes suficiente seguridad con PC + Portátil + GitHub + Nube. |
 
-## 4 lecciones reales aprendidas en producción
+## 5 lecciones reales aprendidas en producción
 
 ### Nunca clientes de carpeta sobre .git
 
@@ -36,4 +36,8 @@ Si borras una carpeta local sin quitarla de projects-map.json, la siguiente sinc
 ### Aviso crítico 2026: Client ID OAuth propio en rclone
 
 El client_id compartido de Google Drive en rclone se retira en 2026. Conviene crear una app OAuth propia (gratuita) en Google Cloud Console en modo Producción, o bien usar Nextcloud/WebDAV/S3 privado como destino de rclone.
+
+### Repositorios públicos sin exponer notas internas (_privada/PROJECT_STATUS.md)
+
+Cuando publicas un proyecto en GitHub Pages, quizá no quieras exponer la hoja de ruta interna ni el histórico de sesiones. Guardando el estado dentro de _privada/PROJECT_STATUS.md (ignorado globalmente por Git e incluido en rclone-filter.txt), el repositorio público queda limpio y scan_projects.py sigue indexando el proyecto con normalidad.
 

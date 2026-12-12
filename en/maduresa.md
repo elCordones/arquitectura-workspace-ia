@@ -18,7 +18,7 @@
 | Workspace Coordinator (scan_projects.py) | 🟢 Production-proven | HTML + MD + JSON in ~10s for +50 repos, 0 dependencies | Static (read-only); edits are delegated to the CLI agent. |
 | Private GitHub + GDPR rclone dual channel | 🟡 In operational transition | Stable daily sync across PC, laptop, and NAS | Needs migration to a personal Google Cloud OAuth Client ID during 2026. |
 | 24/7 Docker Node + Btrfs Snapshots | 🟢 Production-proven | Operational 15-minute sync cycles | Equally applicable to a Linux Mini-PC or Raspberry Pi. |
-| Mobile Coordinator viewer over VPN (Tailscale) | 🔵 Roadmap | Responsive HTML already adapted for mobile screens | Read-only nginx container exposed solely on the private network still pending. |
-| Local conversation search (transcript.jsonl) | 🔵 Roadmap | Design phase | Will enable searching past decisions without loading full chats into context. |
+| Mobile Coordinator viewer over VPN (Tailscale) | 🟢 Production-proven | nginx:alpine container (:ro) on 127.0.0.1 + tailscale serve | Private HTTPS access inside the tailnet only; never expose with funnel. |
+| Local conversation search (transcript.jsonl) | 🟢 Production-proven | kit/search_transcripts.py script (0 dependencies) | Keyword, regex, or role search without loading full chats into context. |
 
 Want to see the detailed human–AI breakdown by component (MIAE 2.1 framework), the teaching communities, or our privacy policy? Visit Credits &amp; transparency. (credits.md)

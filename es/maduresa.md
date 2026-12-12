@@ -18,7 +18,7 @@
 | Coordinador del Workspace (scan_projects.py) | 🟢 Producción consolidada | HTML + MD + JSON en ~10 s para +50 repos, 0 dependencias | Estático (solo lectura); las ediciones se delegan al agente CLI. |
 | Doble canal GitHub Privado + rclone RGPD | 🟡 En transición operativa | Sincronización diaria estable en PC, portátil y NAS | Conviene migrar a Client ID OAuth propio de Google Cloud durante 2026. |
 | Nodo 24/7 Docker + Snapshots Btrfs | 🟢 Producción consolidada | Ciclos cada 15 minutos operativos | Aplicable igualmente a Mini-PC Linux o Raspberry Pi. |
-| Visor móvil del Coordinador vía VPN (Tailscale) | 🔵 Hoja de ruta | HTML responsivo ya adaptado a pantallas móviles | Pendiente contenedor nginx solo-lectura expuesto únicamente en red privada. |
-| Buscador local de conversaciones (transcript.jsonl) | 🔵 Hoja de ruta | Fase de diseño | Permitirá buscar decisiones antiguas sin cargar conversaciones en el contexto. |
+| Visor móvil del Coordinador vía VPN (Tailscale) | 🟢 Producción consolidada | Contenedor nginx:alpine (:ro) en 127.0.0.1 + tailscale serve | Acceso HTTPS privado solo dentro de la tailnet; nunca exponer con funnel. |
+| Buscador local de conversaciones (transcript.jsonl) | 🟢 Producción consolidada | Script kit/search_transcripts.py (0 dependencias) | Búsqueda por palabra clave, regex o rol sin cargar conversaciones en el contexto. |
 
 ¿Quieres conocer el reparto detallado entre persona e IA por componentes (marco MIAE 2.1), las comunidades docentes o la política de privacidad? Consulta Créditos y transparencia. (credits.md)

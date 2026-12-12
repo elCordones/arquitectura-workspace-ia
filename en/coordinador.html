@@ -208,9 +208,32 @@
       <h2>Designed for CLI workflows (no IDE lock-in)</h2>
       <p>Each project modal includes three practical actions for terminal users (<a class="gloss-term" href="glossari.html#cli-agent" data-gloss="cli-agent">AGY CLI</a>, Claude Code, Codex, Gemini CLI): <strong>Copy cd command</strong>, <strong>Copy path</strong>, and <strong>Copy <a class="gloss-term" href="glossari.html#prompt" data-gloss="prompt">CLI prompt</a></strong>.</p><p>The prompt button automatically builds a contextual handoff containing the project name, current <a class="gloss-term" href="glossari.html#checkpoint" data-gloss="checkpoint">Checkpoint</a>, top pending task, audit warnings, and—if the file exceeds 2,000 words—the exact instruction to compact history into <a class="gloss-term" href="glossari.html#cold-archive" data-gloss="cold-archive"><code>HISTORIC_SESSIONS.md</code></a>.</p>
     </section>
+
+    <section>
+      <h2>Mobile Coordinator viewer over private VPN (Tailscale Serve + read-only nginx)</h2>
+      <p>Never expose <code>WORKSPACE_DASHBOARD.html</code> to the public Internet (not even behind a password, and never with <code>tailscale funnel</code>). On your <a class="gloss-term" href="glossari.html#node-24-7" data-gloss="node-24-7">24/7 node</a>, serve the dashboard folder locally using a read-only (<code>:ro</code>) <code>nginx:alpine</code> container bound strictly to <code>127.0.0.1</code>.</p><p>Then publish it exclusively inside your private tailnet with <code>tailscale serve</code>. You get HTTPS access from your phone or tablet with zero open router ports and zero external exposure.</p>
+      <div class="prompt-box">
+  <div class="prompt-head">
+    <span class="prompt-title">docker-compose.yml (read-only nginx) + Tailscale Serve</span>
+    <button type="button" class="copy-btn" data-copy-target="coord-vpn-cfg" data-copied="Copied!">Copy</button>
+  </div>
+  <pre class="prompt-body" id="coord-vpn-cfg" tabindex="0"># docker-compose.yml (on the 24/7 node)
+services:
+  coordinator-viewer:
+    image: nginx:alpine
+    restart: unless-stopped
+    ports:
+      - &quot;127.0.0.1:8088:80&quot;
+    volumes:
+      - /path/to/workspace:/usr/share/nginx/html:ro
+
+# Publish only inside your private tailnet (never funnel):
+tailscale serve --bg http://127.0.0.1:8088</pre>
+</div>
+    </section>
     
 <div id="gloss-popover" class="gloss-popover" popover="manual" role="region" aria-label="Glossary" hidden></div>
-<script type="application/json" id="gloss-page-data">{"popoverLink": "View full entry in glossary →", "popoverClose": "Close definition", "terms": {"checkpoint": {"term": "Checkpoint", "level": "basic", "levelLabel": "🟢 Basic", "short": "A short paragraph at the end of each session summarizing exactly where work stopped and what comes next."}, "cli-agent": {"term": "Desktop / CLI agent", "level": "basic", "levelLabel": "🟢 Basic", "short": "An AI assistant that works directly inside the folders on your computer (from a terminal or editor), not just inside a web chat."}, "cold-archive": {"term": "Cold archive (HISTORIC_SESSIONS.md)", "level": "inter", "levelLabel": "🔵 Intermediate", "short": "A historical log file where past session records are stored safely without being loaded unless you explicitly ask for them."}, "commit": {"term": "Commit", "level": "basic", "levelLabel": "🟢 Basic", "short": "A saved «snapshot» inside Git recording a specific set of file changes along with its timestamp and a short descriptive message."}, "git-repo": {"term": "Git & repository", "level": "basic", "levelLabel": "🟢 Basic", "short": "A version-control system that tracks the full change history of code and text files so you can sync them across computers and roll back safely."}, "prompt": {"term": "Prompt (structured instruction)", "level": "basic", "levelLabel": "🟢 Basic", "short": "The written request you give an AI agent explaining what to do, which boundaries to respect, and what output you expect."}, "vpn-tailscale": {"term": "Private VPN (Tailscale)", "level": "adv", "levelLabel": "🟠 Advanced", "short": "A private encrypted tunnel connecting your phone and laptops to your home server as if on the same local network, without opening ports to the Internet."}}}</script>
+<script type="application/json" id="gloss-page-data">{"popoverLink": "View full entry in glossary →", "popoverClose": "Close definition", "terms": {"checkpoint": {"term": "Checkpoint", "level": "basic", "levelLabel": "🟢 Basic", "short": "A short paragraph at the end of each session summarizing exactly where work stopped and what comes next."}, "cli-agent": {"term": "Desktop / CLI agent", "level": "basic", "levelLabel": "🟢 Basic", "short": "An AI assistant that works directly inside the folders on your computer (from a terminal or editor), not just inside a web chat."}, "cold-archive": {"term": "Cold archive (HISTORIC_SESSIONS.md)", "level": "inter", "levelLabel": "🔵 Intermediate", "short": "A historical log file where past session records are stored safely without being loaded unless you explicitly ask for them."}, "commit": {"term": "Commit", "level": "basic", "levelLabel": "🟢 Basic", "short": "A saved «snapshot» inside Git recording a specific set of file changes along with its timestamp and a short descriptive message."}, "git-repo": {"term": "Git & repository", "level": "basic", "levelLabel": "🟢 Basic", "short": "A version-control system that tracks the full change history of code and text files so you can sync them across computers and roll back safely."}, "node-24-7": {"term": "24/7 Node & home NAS", "level": "basic", "levelLabel": "🟢 Basic", "short": "A small always-on home server or network-attached storage box (NAS) that keeps automatic backups running without manual effort."}, "prompt": {"term": "Prompt (structured instruction)", "level": "basic", "levelLabel": "🟢 Basic", "short": "The written request you give an AI agent explaining what to do, which boundaries to respect, and what output you expect."}, "vpn-tailscale": {"term": "Private VPN (Tailscale)", "level": "adv", "levelLabel": "🟠 Advanced", "short": "A private encrypted tunnel connecting your phone and laptops to your home server as if on the same local network, without opening ports to the Internet."}}}</script>
 
     <nav class="chapter-pager" aria-label="Chapter navigation"><a class="pager-card pager-prev" href="memoria.html"><span class="pager-dir">← Previous</span><strong class="pager-title">Bounded Memory</strong></a><a class="pager-card pager-next" href="sincronitzacio.html"><span class="pager-dir">Next →</span><strong class="pager-title">3-2-1 Backup &amp; GDPR</strong></a></nav>
   </main>

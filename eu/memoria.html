@@ -196,6 +196,19 @@
       <h2>Errotazio determinista vs «Loaren agentea» (gaueko dreaming-a)</h2>
       <p><em>Memoria hedatua</em> ereduak eguneroko berrikuspen bat proposatzen du AArekin, elkarrizketak berrirakurri eta geruzak finkatzeko. Ideia bikaina da elkarrizketa informal ugari uztartzen direnean.</p><p>Gure arkitekturan mantentze-lanak modu <strong>deterministan eta zero tokeneko kostuan</strong> bideratzen ditugu: agenteak saioaren itxieran eguneratzen du <code>PROJECT_STATUS.md</code>, eta <code>scan_projects.py</code> scriptak automatikoki zaintzen du ea proiekturen batek 2.000 hitz gainditzen dituen, <code>Auditoria</code> fitxan nabarmenduz eta trinkotzeko jarraibidea CLI promptaren botoian gehituz. Dena giza ikuskaritza zuzenaren pean geratzen da.</p>
     </section>
+
+    <section>
+      <h2>Eskaripeko bilaketa lokala transkripzioetan (transcript.jsonl)</h2>
+      <p>Testuinguru-leihoan elkarrizketa zaharrak kargatzea saihesteko, kitak aukerako <code>kit/search_transcripts.py</code> scripta dakar (Python 3 hutsa, 0 mendekotasun). Tokiko <code>transcript.jsonl</code> eta <code>transcript_full.jsonl</code> fitxategietan erabaki zehatzak, komandoak edo zatiak bilatzeko aukera ematen du, gako-hitz, adierazpen erregular edo rolaren arabera iragaziz.</p><p>Horrela, <code>HISTORIC_SESSIONS.md</code> fitxategian geratu ez zen aurreko saio bateko xehetasun bat berreskuratu behar duzunean, agenteak dagokion lerro eta elkarrizketa-identifikatzailearekin zati zehatza baino ez du irakurtzen.</p>
+      <div class="prompt-box">
+  <div class="prompt-head">
+    <span class="prompt-title">search_transcripts.py erabiltzeko adibidea</span>
+    <button type="button" class="copy-btn" data-copy-target="mem-transcript-cli" data-copied="Kopiatuta!">Kopiatu</button>
+  </div>
+  <pre class="prompt-body" id="mem-transcript-cli" tabindex="0">python kit/search_transcripts.py &quot;rclone crypt&quot; --limit 10
+python kit/search_transcripts.py &quot;oauth|tailscale&quot; --regex --role user --full</pre>
+</div>
+    </section>
     
 <div id="gloss-popover" class="gloss-popover" popover="manual" role="region" aria-label="Glosarioa" hidden></div>
 <script type="application/json" id="gloss-page-data">{"popoverLink": "Ikusi xehetasuna glosarioan →", "popoverClose": "Itxi definizioa", "terms": {"cold-archive": {"term": "Artxibo hotza (HISTORIC_SESSIONS.md)", "level": "inter", "levelLabel": "🔵 Ertaina", "short": "Saio zaharren aktak gordetzen diren fitxategi historikoa, ezer ez galtzeko baina agenteak eskatzen diozunean bakarrik kontsultatzeko."}, "context-window": {"term": "Testuinguru-leihoa eta tokenak", "level": "basic", "levelLabel": "🟢 Oinarrizkoa", "short": "IA eredu batek elkarrizketa bakoitzean duen «lan-memoria» mugatua, token izeneko testu-zatietan neurtua."}, "lossless-rotation": {"term": "Lossless errotazioa (galerarik gabekoa)", "level": "inter", "levelLabel": "🔵 Ertaina", "short": "Fitxategi aktibo bateko informazio zaharra artxibo historikora eramatea, datu garrantzitsurik ezabatu edo laburtu gabe."}, "oauth-client-id": {"term": "OAuth Client ID propioa", "level": "adv", "levelLabel": "🟠 Aurreratua", "short": "Zure Google Cloud kontuan sortutako doako kredentziala, rclone zure Google Drivera zuzenean konekta dadin gako partekatu baten mende egon gabe."}, "rgpd-firewall": {"term": "RGPD eta datu-suhesia", "level": "basic", "levelLabel": "🟢 Oinarrizkoa", "short": "Europako Datuak Babesteko Erregelamendu Orokorra eta ikasleen edo pertsonen datuak baimendutako inguruneetatik ateratzea eragozten duten hesi teknikoak."}, "workspace": {"term": "Workspace (lan-eremua)", "level": "basic", "levelLabel": "🟢 Oinarrizkoa", "short": "Zure ordenagailuko karpeta nagusia, non proiektu, ohar eta script guztiak modu ordenatuan bizi diren."}}}</script>

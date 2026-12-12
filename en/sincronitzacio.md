@@ -19,7 +19,7 @@ In my production environment I use a Synology home NAS with Docker and Btrfs sna
 | Raspberry Pi 4 / 5 with USB or NVMe SSD | ~3–6 W · ~€80–130 | Minimal 24/7 power draw, more than enough for Git + rclone + Coordinator every 15 min. | Most affordable and compact choice for continuous unattended backups. |
 | No 24/7 server (PC + Laptop only) | €0 extra | Zero server maintenance: the 1-click script syncs whenever you switch machines. | Ideal at Level 3 if PC + Laptop + GitHub + Cloud already gives you enough safety. |
 
-## 4 real lessons learned in production
+## 5 real lessons learned in production
 
 ### Never run folder-sync clients over .git
 
@@ -36,4 +36,8 @@ If you delete a local folder without removing it from projects-map.json, the nex
 ### Critical 2026 notice: personal OAuth Client ID for rclone
 
 rclone's shared Google Drive client_id is being phased out in 2026. Create your own free OAuth app in Google Cloud Console in Production mode, or use private Nextcloud/WebDAV/S3 as your rclone target.
+
+### Public repositories without exposing internal notes (_privada/PROJECT_STATUS.md)
+
+When publishing a project on GitHub Pages, you may not want to expose internal roadmaps or session history. By storing status inside _privada/PROJECT_STATUS.md (globally ignored by Git and included in rclone-filter.txt), the public repository stays clean while scan_projects.py still indexes it normally.
 

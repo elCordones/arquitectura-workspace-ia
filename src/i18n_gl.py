@@ -294,7 +294,7 @@ DATA = {
         "index": {
             "meta_title": "Arquitectura de Workspace IA — Memoria, Coordinador e Backup 3-2-1",
             "meta_desc": "Guía técnica e kit replicable para gobernar decenas de proxectos con axentes de IA de escritorio: memoria acoutada, coordinador determinista e sincronización híbrida RGPD.",
-            "eyebrow": "ENXEÑARÍA DE WORKSPACE · v1.2.0",
+            "eyebrow": "ENXEÑARÍA DE WORKSPACE · v1.3.0",
             "h1": "Arquitectura de Workspace para Axentes de IA",
             "lead": "Como pasar de conversas illadas a gobernar máis de 50 proxectos entre sobremesa, portátil e nodo doméstico 24/7: memoria compartida con teito de palabras, panel coordinador sen dependencias e copia 3-2-1 blindada para datos sensibles (RGPD).",
             "cta_diag": "Fai o test de encaixe (7 preguntas)",
@@ -389,6 +389,13 @@ DATA = {
                 "O modelo de <em>Memoria expandida</em> propón un repaso diario con IA que rele conversas e consolida as capas. É unha idea excelente cando se combinan moitas conversas informais.",
                 "Na nosa arquitectura orientamos o mantemento de xeito <strong>determinista e a custo cero de tokens</strong>: o axente actualiza <code>PROJECT_STATUS.md</code> ao peche de sesión e <code>scan_projects.py</code> vixía automaticamente se algún proxecto supera as 2.000 palabras, destacándoo na lapela <code>Auditoría</code> e engadindo a instrución de compactación ao botón de prompt CLI. Todo queda baixo supervisión humana directa.",
             ],
+            "transcript_h2": "Procura local baixo demanda en transcricións (transcript.jsonl)",
+            "transcript_ps": [
+                "Para evitar cargar conversas antigas na xanela de contexto, o kit inclúe o script opcional <code>kit/search_transcripts.py</code> (Python 3 puro, 0 dependencias). Permite localizar decisións concretas, comandos ou fragmentos dentro dos ficheiros <code>transcript.jsonl</code> e <code>transcript_full.jsonl</code> locais filtrando por palabra clave, expresión regular ou rol.",
+                "Así, cando precisas recuperar un detalle dunha sesión pasada que non quedou en <code>HISTORIC_SESSIONS.md</code>, o axente só le o fragmento exacto coa súa liña e identificador de conversa.",
+            ],
+            "transcript_cmd_title": "Exemplo de uso de search_transcripts.py",
+            "transcript_cmd_body": "python kit/search_transcripts.py \"rclone crypt\" --limit 10\npython kit/search_transcripts.py \"oauth|tailscale\" --regex --role user --full",
         },
         "coordinador": {
             "meta_title": "Coordinador do Workspace · Arquitectura de Workspace IA",
@@ -417,6 +424,13 @@ DATA = {
                 "Cada modal de proxecto inclúe tres accións prácticas para persoas usuarias de terminal (AGY CLI, Claude Code, Codex, Gemini CLI): <strong>Copiar comando cd</strong>, <strong>Copiar ruta</strong> e <strong>Copiar prompt CLI</strong>.",
                 "O botón de prompt xera automaticamente un encargo contextual co nome do proxecto, o Checkpoint vixente, a primeira tarefa pendente, os avisos de auditoría e —se supera as 2.000 palabras— a instrución exacta para compactar o histórico cara a <code>HISTORIC_SESSIONS.md</code>.",
             ],
+            "vpn_h2": "Visor móbil do Coordinador vía VPN privada (Tailscale Serve + nginx só-lectura)",
+            "vpn_ps": [
+                "Non expoñas nunca <code>WORKSPACE_DASHBOARD.html</code> á Internet pública (nin con contrasinal, nin con <code>tailscale funnel</code>). No nodo 24/7, serve o cartafol do panel en local cun contedor <code>nginx:alpine</code> montado en modo só-lectura (<code>:ro</code>) e ligado exclusivamente a <code>127.0.0.1</code>.",
+                "A seguir, publícao unicamente dentro da túa rede privada (tailnet) con <code>tailscale serve</code>. Terás acceso HTTPS desde o móbil ou tableta sen abrir ningún porto no router e con cero exposición externa.",
+            ],
+            "vpn_cmd_title": "docker-compose.yml (nginx só-lectura) + Tailscale Serve",
+            "vpn_cmd_body": "# docker-compose.yml (no nodo 24/7)\nservices:\n  coordinator-viewer:\n    image: nginx:alpine\n    restart: unless-stopped\n    ports:\n      - \"127.0.0.1:8088:80\"\n    volumes:\n      - /ruta/ao/workspace:/usr/share/nginx/html:ro\n\n# Publicar só dentro da tailnet privada (nunca funnel):\ntailscale serve --bg http://127.0.0.1:8088",
         },
         "sincronitzacio": {
             "meta_title": "Sincronización Multiequipo, Backup 3-2-1 e RGPD · Arquitectura de Workspace IA",
@@ -440,12 +454,13 @@ DATA = {
                 ["Raspberry Pi 4 / 5 con SSD USB ou NVMe", "~3–6 W · ~80–130 €", "Consumo mínimo 24/7, suficiente de sobra para Git + rclone + Coordinador cada 15 min.", "Opción máis económica e compacta para ter copia desatendida continua."],
                 ["Sen servidor 24/7 (só PC + Portátil)", "0 € extra", "Cero mantemento de servidor: o script en 1 clic sincroniza ao cambiar de equipo.", "Ideal no Nivel 3 se xa tes seguridade abonda con PC + Portátil + GitHub + Nube."],
             ],
-            "pitfalls_h2": "4 leccións reais aprendidas en produción",
+            "pitfalls_h2": "5 leccións reais aprendidas en produción",
             "pitfalls": [
                 ("Nunca clientes de cartafol sobre .git", "Synology Drive, OneDrive ou Google Drive Desktop xeran conflitos de bloqueo (.git/index.lock) e duplican miles de ficheiros de node_modules. A execución manual en 1 clic nos ordenadores Windows + ciclo cada 15 min no nodo 24/7 evita bloqueos mentres traballas."),
                 ("Preservar nomes reais con acentos e espazos (projects-map.json)", "Os slugs de GitHub non admiten acentos nin espazos. Un ficheiro JSON central mapea cada URL de repositorio cara ao nome real de cartafol en todos os equipos, conciliando automaticamente cambios de nome."),
                 ("Evitar o «efecto búmerang» ao borrar proxectos", "Se borras un cartafol local sen quitalo de projects-map.json, a seguinte sincronización volverao clonar automaticamente desde GitHub. Cómpre desvinculalo primeiro do mapa."),
                 ("Aviso crítico 2026: Client ID OAuth propio en rclone", "O client_id compartido de Google Drive en rclone retírase en 2026. Cómpre crear unha app OAuth propia (gratuíta) en Google Cloud Console en modo Produción, ou ben empregar Nextcloud/WebDAV/S3 privado como destino de rclone."),
+                ("Repositorios públicos sen expoñer notas internas (_privada/PROJECT_STATUS.md)", "Cando publicas un proxecto en GitHub Pages, quizais non queiras expoñer a folla de ruta interna nin o histórico de sesións. Gardando o estado dentro de _privada/PROJECT_STATUS.md (ignorado globalmente por Git e incluído en rclone-filter.txt), o repositorio público queda limpo e scan_projects.py segue indexando o proxecto con normalidade."),
             ],
         },
         "diagnostic": {
@@ -514,8 +529,8 @@ DATA = {
                 ["Coordinador do Workspace (scan_projects.py)", "prod", "HTML + MD + JSON en ~10 s para +50 repos, 0 dependencias", "Estático (só lectura); as edicións deléganse no axente CLI."],
                 ["Dobre canle GitHub Privado + rclone RGPD", "wip", "Sincronización diaria estable en PC, portátil e NAS", "Cómpre migrar a Client ID OAuth propio de Google Cloud durante 2026."],
                 ["Nodo 24/7 Docker + Snapshots Btrfs", "prod", "Ciclos cada 15 minutos operativos", "Aplicable igualmente a Mini-PC Linux ou Raspberry Pi."],
-                ["Visor móbil do Coordinador vía VPN (Tailscale)", "next", "HTML responsivo xa adaptado a pantallas móbiles", "Pendente contedor nginx só-lectura exposto só en rede privada."],
-                ["Buscador local de conversas (transcript.jsonl)", "next", "Fase de deseño", "Permitirá buscar decisións antigas sen cargar conversas no contexto."],
+                ["Visor móbil do Coordinador vía VPN (Tailscale)", "prod", "Contedor nginx:alpine (:ro) en 127.0.0.1 + tailscale serve", "Acceso HTTPS privado só dentro da tailnet; nunca expoñer con funnel."],
+                ["Buscador local de conversas (transcript.jsonl)", "prod", "Script kit/search_transcripts.py (0 dependencias)", "Procura por palabra clave, regex ou rol sen cargar conversas no contexto."],
             ],
             "status_labels": {
                 "prod": "🟢 Produción consolidada",
@@ -574,13 +589,23 @@ DATA = {
         },
         "novetats": {
             "meta_title": "Novidades e Rexistro de Versións · Arquitectura de Workspace IA",
-            "meta_desc": "Historial de versións (v1.2.0), control automático mediante VERSION.json e procedemento de actualización segura para axentes.",
+            "meta_desc": "Historial de versións (v1.3.0), control automático mediante VERSION.json e procedemento de actualización segura para axentes.",
             "eyebrow": "CONTROL DE VERSIÓNS · SEMVER",
             "h1": "Rexistro de Novidades e Versións",
             "lead": "Esta guía e o seu kit utilizan versionado semántico (MAJOR.MINOR.PATCH) publicado en VERSION.json para que o teu axente poida comprobar nun segundo se hai melloras dispoñibles.",
             "check_prompt_title": "Prompt rápido para comprobar se tes a última versión",
             "check_prompt_body": "Consulta https://elcordones.github.io/arquitectura-workspace-ia/VERSION.json e https://elcordones.github.io/arquitectura-workspace-ia/gl/novetats.md. Dime cal é a última versión publicada, que achega respecto da miña configuración actual e se paga a pena actualizar o meu script scan_projects.py ou os meus modelos.",
             "releases": [
+                {
+                    "ver": "v1.3.0",
+                    "date": "2026-12-12",
+                    "title": "Patrón _privada/PROJECT_STATUS.md, guía VPN móbil e buscador de transcricións",
+                    "items": [
+                        "Soporte para repositorios públicos (GitHub Pages) con _privada/PROJECT_STATUS.md: actualizados kit/scan_projects.py, kit/gitignore_global.txt, kit/rclone-filter.txt, kit/NOTES_INDEX_TEMPLATE.md e a 5.ª lección en produción nos 5 idiomas.",
+                        "Guía de exposición móbil do Coordinador vía VPN privada con contedor nginx só-lectura (:ro) e tailscale serve (sen exposición pública).",
+                        "Novo script opcional kit/search_transcripts.py (Python 3 puro, 0 dependencias) para buscar decisións antigas en transcript.jsonl e transcript_full.jsonl sen cargar conversas no contexto.",
+                    ],
+                },
                 {
                     "ver": "v1.2.0",
                     "date": "2026-12-08",

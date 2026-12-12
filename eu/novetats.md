@@ -8,6 +8,12 @@
 Kontsultatu https://elcordones.github.io/arquitectura-workspace-ia/VERSION.json eta https://elcordones.github.io/arquitectura-workspace-ia/eu/novetats.md. Esan iezadazu zein den argitaratutako azken bertsioa, zer dakarkion nire egungo konfigurazioari eta merezi duen nire scan_projects.py scripta edo nire txantiloiak eguneratzea.
 ```
 
+## v1.3.0 (2026-12-12) — _privada/PROJECT_STATUS.md eredua, mugikorreko VPN gida eta transkripzioen bilatzailea
+
+- Biltegi publikoetarako euskarria (GitHub Pages) _privada/PROJECT_STATUS.md ereduarekin: kit/scan_projects.py, kit/gitignore_global.txt, kit/rclone-filter.txt, kit/NOTES_INDEX_TEMPLATE.md eta ekoizpeneko 5. ikasgaia 5 hizkuntzetan eguneratuta.
+- Koordinatzailea VPN pribatu bidez mugikorretik ikusteko gida, irakurketa hutseko nginx edukiontziarekin (:ro) eta tailscale serve bidez (esposizio publikorik gabe).
+- Aukerako kit/search_transcripts.py script berria (Python 3 hutsa, 0 mendekotasun) transcript.jsonl eta transcript_full.jsonl fitxategietan erabaki zaharrak bilatzeko, elkarrizketak testuinguruan kargatu gabe.
+
 ## v1.2.0 (2026-12-08) — Maila anitzeko glosarioa (33 termino) eta testuinguruko definizioak in-situ
 
 - «Glosarioa» azpiorri dedikatu berria (glossari.html + glossari.md) 5 hizkuntzetan, korpuseko 33 termino bi geruzatan azalduta: esaldi bakarreko definizio erraza eta arkitekturako xehetasun teknikoa.

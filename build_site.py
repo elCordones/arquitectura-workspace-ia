@@ -591,6 +591,12 @@ def build_memoria_page(data: Dict[str, Any]) -> tuple[str, str]:
       <h2>{_e(p['compare_h2'])}</h2>
       {''.join(f'<p>{x}</p>' for x in p['compare_ps'])}
     </section>
+
+    <section>
+      <h2>{_e(p['transcript_h2'])}</h2>
+      {''.join(f'<p>{x}</p>' for x in p['transcript_ps'])}
+      {render_prompt_box('mem-transcript-cli', p['transcript_cmd_title'], p['transcript_cmd_body'], data['ui'])}
+    </section>
     """
 
     md = [
@@ -612,6 +618,14 @@ def build_memoria_page(data: Dict[str, Any]) -> tuple[str, str]:
         f"## {p['compare_h2']}",
         "",
         *(_strip_tags(x) + "\n" for x in p["compare_ps"]),
+        f"## {p['transcript_h2']}",
+        "",
+        *(_strip_tags(x) + "\n" for x in p["transcript_ps"]),
+        f"### {p['transcript_cmd_title']}",
+        "",
+        "```bash",
+        p["transcript_cmd_body"],
+        "```",
     ]
     return body, "\n".join(md) + "\n"
 
@@ -653,6 +667,12 @@ def build_coordinador_page(data: Dict[str, Any]) -> tuple[str, str]:
       <h2>{_e(p['cli_h2'])}</h2>
       {''.join(f'<p>{x}</p>' for x in p['cli_ps'])}
     </section>
+
+    <section>
+      <h2>{_e(p['vpn_h2'])}</h2>
+      {''.join(f'<p>{x}</p>' for x in p['vpn_ps'])}
+      {render_prompt_box('coord-vpn-cfg', p['vpn_cmd_title'], p['vpn_cmd_body'], data['ui'])}
+    </section>
     """
 
     md = [
@@ -670,6 +690,14 @@ def build_coordinador_page(data: Dict[str, Any]) -> tuple[str, str]:
         f"## {p['cli_h2']}",
         "",
         *(_strip_tags(x) + "\n" for x in p["cli_ps"]),
+        f"## {p['vpn_h2']}",
+        "",
+        *(_strip_tags(x) + "\n" for x in p["vpn_ps"]),
+        f"### {p['vpn_cmd_title']}",
+        "",
+        "```yaml",
+        p["vpn_cmd_body"],
+        "```",
     ]
     return body, "\n".join(md) + "\n"
 

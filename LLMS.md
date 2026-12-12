@@ -1,6 +1,6 @@
 # Arquitectura de Workspace IA — Índex per a Agents d'IA (LLMS.md)
 
-> **Versió:** `1.2.0` (2026-12-08) · **Autor:** David Cordones · **Codi:** GNU AGPL v3 · **Contingut:** CC BY-SA 4.0 · **MIAE 2.1:** Nivell 4 (arquitectura i codi) / Nivell 5 (traduccions ES/GL/EU/EN)
+> **Versió:** `1.3.0` (2026-12-12) · **Autor:** David Cordones · **Codi:** GNU AGPL v3 · **Contingut:** CC BY-SA 4.0 · **MIAE 2.1:** Nivell 4 (arquitectura i codi) / Nivell 5 (traduccions ES/GL/EU/EN)
 > **Web:** https://elcordones.github.io/arquitectura-workspace-ia/
 > **Control de versió JSON:** https://elcordones.github.io/arquitectura-workspace-ia/VERSION.json
 > **Kit replicable (.zip):** https://elcordones.github.io/arquitectura-workspace-ia/kit/arquitectura-workspace-ia-kit.zip
@@ -11,8 +11,8 @@ Aquesta arquitectura resol la gestió sostenible de desenes de projectes multi-e
 1. **Nivell 1 — Memòria Acotada en 3 capes + Arxiu fred**:
    - Capa 1 (`GEMINI.md` / `CLAUDE.md` / `AGENTS.md`, ~350 paraules): regles invariants.
    - Capa 2 (`PROFILE.md` + `notes/INDEX.md`, <= 400 paraules): experiència i decisions compartides entre tots els projectes.
-   - Capa 3 (`PROJECT_STATUS.md`, <= 2.000 paraules): estat viu i Checkpoint d'un projecte concret.
-   - Arxiu fred (`HISTORIC_SESSIONS.md`): actes històriques arxivades sense pèrdua, llegides només sota demanda (0 tokens en arrencar).
+   - Capa 3 (`PROJECT_STATUS.md` o `_privada/PROJECT_STATUS.md` en repositoris públics, <= 2.000 paraules): estat viu i Checkpoint d'un projecte concret.
+   - Arxiu fred (`HISTORIC_SESSIONS.md`): actes històriques arxivades sense pèrdua, llegides només sota demanda (0 tokens en arrencar) + cerca local sota demanda amb `kit/search_transcripts.py`.
 2. **Nivell 2 — Coordinador del Workspace (`kit/scan_projects.py`)**:
    - Script Python 3 sense dependències externes que escaneja carpetes amb taxonomia plana (`EDU -`, `JOC -`, `NAS -`, `PERS -`) i projectes només-locals (`extra-projects.json`).
    - Genera `WORKSPACE_INDEX.json`, `WORKSPACE_DASHBOARD.md` (< 2.000 paraules, mapa global per a consultes de l'agent) i `WORKSPACE_DASHBOARD.html` (4 pestanyes, semàfor Git, auditoria del sostre de 2.000 paraules i botó de prompt CLI).
@@ -31,11 +31,11 @@ Cada idioma (`ca`, `es`, `gl`, `eu`, `en`) disposa de:
 - `/{lang}/diagnostic.md` — Qüestionari d'autodiagnosi (7 preguntes) i 4 prompts estàndard
 - `/{lang}/glossari.md` — Glossari multinivell de 33 termes del corpus (definició planera + aplicació a l'arquitectura)
 - `/{lang}/maduresa.md` — Procés evolutiu i matriu honesta de maduresa per component
-- `/{lang}/novetats.md` — Registre de versions (`v1.2.0`) i actualització segura
+- `/{lang}/novetats.md` — Registre de versions (`v1.3.0`) i actualització segura
 - `/{lang}/credits.md` — Autoria, declaració MIAE 2.1 per components, comunitats docents, citació, llicències i privacitat zero-rastreig
 
 ## Fitxers del Kit (`kit/`)
 - `kit/INSTALACIO_IA.md` — Protocol pas a pas perquè un agent auditi i implanti el nivell triat
 - `kit/ACTUALITZACIO_IA.md` — Protocol d'actualització segura sense sobreescriure perfil ni projectes
 - `kit/AGENTS_TEMPLATE.md`, `kit/PROFILE_TEMPLATE.md`, `kit/NOTES_INDEX_TEMPLATE.md`, `kit/PROJECT_STATUS_TEMPLATE.md`
-- `kit/scan_projects.py`, `kit/gitignore_global.txt`, `kit/rclone-filter.txt`, `kit/sync-windows.ps1`, `kit/sync-nas.sh`
+- `kit/scan_projects.py`, `kit/search_transcripts.py`, `kit/gitignore_global.txt`, `kit/rclone-filter.txt`, `kit/sync-windows.ps1`, `kit/sync-nas.sh`
