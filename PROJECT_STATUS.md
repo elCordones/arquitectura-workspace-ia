@@ -26,5 +26,6 @@
 
 ## 3. Full de Ruta (Tasques Pendents)
 - [ ] Recollir feedback d'en Juan José de Haro i dels companys de *ChatGPT-IA-edu* i *Vibe Coding Educativo* sobre `v1.2.0`.
+- [ ] Afegir a `v1.3.0` el patró de repositoris públics (GitHub Pages) amb `_privada/PROJECT_STATUS.md`: actualitzar `kit/scan_projects.py`, `kit/NOTES_INDEX_TEMPLATE.md`, recompilar el `.zip` del kit i documentar la 5a lliçó en producció als 5 idiomes (`ca`, `es`, `gl`, `eu`, `en`).
 - [ ] Afegir a `v1.3.0` la guia d'exposició mòbil del Coordinador via VPN privada (Tailscale Serve / nginx només-lectura) un cop validada en producció.
 - [ ] Incorporar al `kit/` un script opcional de cerca local sobre transcripcions de converses (`transcript.jsonl`) quan entri en producció.
