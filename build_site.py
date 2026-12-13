@@ -1323,7 +1323,7 @@ def validate_outputs(all_data: Dict[str, Dict[str, Any]]) -> None:
                     broken.append(f"{hf.relative_to(ROOT)} -> {m} (anchor #{frag} missing in target)")
 
     for p in ROOT.rglob("*"):
-        if not p.is_file() or p.suffix in {".zip", ".png", ".jpg", ".pyc", ".woff2"} or ".git" in p.parts or "__pycache__" in p.parts:
+        if not p.is_file() or p.suffix in {".zip", ".png", ".jpg", ".pyc", ".woff2"} or ".git" in p.parts or "__pycache__" in p.parts or "_privada" in p.parts:
             continue
         if p.name == "build_site.py":
             continue

@@ -2,3 +2,9 @@ __pycache__/
 *.pyc
 .DS_Store
 Thumbs.db
+
+# Documentació interna i notes privades (sincronitzades per canal privat rclone/Drive)
+_privada/
+privada/
+_privada/
+
