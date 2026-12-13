@@ -11,5 +11,5 @@
   - `PERS -`: Projectes personals.
 - **Política de sincronització:**
   - Codi i documentació via Git (repos privats per defecte; públics només explícitament).
-  - Secrets i dades sensibles (RGPD) exclusivament via canal privat encriptat/núvol (`rclone`), bloquejats a Git amb `.gitignore_global`.
+  - Secrets i dades sensibles (RGPD) exclusivament via canal privat `rclone` (amb remot xifrat client-side `rclone crypt` recomanat sobre núvol comercial, o servidor propi Nextcloud/WebDAV), bloquejats a Git amb `.gitignore_global`.
 - **Coordinador:** Estat global indexat amb `workspace-config/scripts/scan_projects.py`.

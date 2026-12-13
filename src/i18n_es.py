@@ -294,7 +294,7 @@ DATA = {
         "index": {
             "meta_title": "Arquitectura de Workspace IA — Memoria, Coordinador y Backup 3-2-1",
             "meta_desc": "Guía técnica y kit replicable para gobernar decenas de proyectos con agentes de IA de escritorio: memoria acotada, coordinador determinista y sincronización híbrida RGPD.",
-            "eyebrow": "INGENIERÍA DE WORKSPACE · v1.3.0",
+            "eyebrow": "INGENIERÍA DE WORKSPACE · v1.4.0",
             "h1": "Arquitectura de Workspace para Agentes de IA",
             "lead": "Cómo pasar de conversaciones aisladas a gobernar más de 50 proyectos entre sobremesa, portátil y nodo doméstico 24/7: memoria compartida con techo de palabras, panel coordinador sin dependencias y copia 3-2-1 blindada para datos sensibles (RGPD).",
             "cta_diag": "Haz el test de encaje (7 preguntas)",
@@ -314,7 +314,7 @@ DATA = {
                 "Esta guía documenta una arquitectura modular, probada en producción, contrastada con las comunidades docentes de Telegram <a href=\"https://t.me/ChatGPTedu\" target=\"_blank\" rel=\"noopener noreferrer\">ChatGPT-IA-edu</a> y <a href=\"https://t.me/vceduca\" target=\"_blank\" rel=\"noopener noreferrer\">Vibe Coding Educativo</a>, y <strong>agnóstica de herramienta</strong>: puedes aplicarla con <strong>AGY CLI, Claude Code, Codex o Gemini CLI</strong> y adoptar únicamente el nivel que realmente necesites.",
             ],
             "beginner_title": "Si no tienes perfil técnico, empieza por el Nivel 1 (sin scripts ni servidor)",
-            "beginner_body": "No hace falta montar ningún NAS, ni instalar <code>rclone</code>, ni tocar scripts para sacarle partido. Si solo quieres que tu agente no pierda el hilo de un curso o de unas cuantas aplicaciones de aula, empieza por el <strong>Nivel 1</strong> (solo 3 archivos de texto Markdown). Puedes comprobar qué nivel te conviene en 1 minuto con el <a href=\"diagnostic.html\">test de autodiagnóstico de 7 preguntas</a>.",
+            "beginner_body": "No hace falta montar ningún NAS, ni instalar <code>rclone</code>, ni tocar scripts para sacarle partido. Si solo quieres que tu agente no pierda el hilo de un curso o de unas cuantas aplicaciones de aula, empieza por el <strong>Nivel 1</strong> (solo 4 archivos cortos de texto Markdown en 3 capas). Puedes comprobar qué nivel te conviene en 1 minuto con el <a href=\"diagnostic.html\">test de autodiagnóstico de 7 preguntas</a>.",
             "quick_h2": "Empieza con tu agente en 1 clic",
             "quick_intro": "Copia cualquiera de estas indicaciones en tu agente de escritorio. La primera no modifica nada: solo audita tu equipo y valora si te encaja.",
             "tabs": [
@@ -331,7 +331,7 @@ DATA = {
                 (
                     "tab-install",
                     "2. Implantar el Kit",
-                    "Prompt de implantación modular guiada (v1.2.0)",
+                    "Prompt de implantación modular guiada (v1.4.0)",
                     "Quiero implantar la Arquitectura de Workspace IA adaptada a mi caso.\n"
                     "Descarga https://elcordones.github.io/arquitectura-workspace-ia/kit/arquitectura-workspace-ia-kit.zip, "
                     "descomprímelo en una carpeta temporal, lee completo INSTALACIO_IA.md y revisa los scripts antes de ejecutar nada.\n"
@@ -341,7 +341,7 @@ DATA = {
                     "tab-update",
                     "3. Comprobar versión",
                     "Prompt de verificación y actualización segura",
-                    "Comprueba https://elcordones.github.io/arquitectura-workspace-ia/VERSION.json y compáralo con mi instalación local.\n"
+                    "Comprueba https://elcordones.github.io/arquitectura-workspace-ia/VERSION.json y compáralo con mi instalación local (ejecuta scan_projects.py --version o revisa kit_version en WORKSPACE_INDEX.json).\n"
                     "Si hay una versión nueva, lee novetats.md y ACTUALITZACIO_IA.md, resúmeme los cambios y pídeme confirmación antes de actualizar scripts, conservando intactos mi perfil, notas y proyectos.",
                 ),
             ],
@@ -386,8 +386,8 @@ DATA = {
             "case_callout_body": "Al auditar nuestro propio workspace antes de implantar el techo, la media de los 50 proyectos era saludable (1.042 palabras), pero un proyecto muy activo con 33 sesiones acumuladas había alcanzado las <strong>16.000 palabras (871 líneas)</strong> e incluso contenía tareas duplicadas literalmente. Al aplicar la rotación lossless hacia <code>HISTORIC_SESSIONS.md</code>, el archivo vivo bajó a <strong>1.705 palabras</strong> conservando el 100% del histórico consultable.",
             "compare_h2": "Rotación determinista frente al «Agente del sueño» (dreaming nocturno)",
             "compare_ps": [
-                "El modelo de <em>Memoria expandida</em> propone un repaso diario con IA que relee conversaciones y consolida las capas. Es una idea excelente cuando se combinan muchas conversaciones informales.",
-                "En nuestra arquitectura orientamos el mantenimiento de forma <strong>determinista y a coste cero de tokens</strong>: el agente actualiza <code>PROJECT_STATUS.md</code> al cierre de sesión y <code>scan_projects.py</code> vigila automáticamente si algún proyecto supera las 2.000 palabras, destacándolo en la pestaña <code>Auditoría</code> y añadiendo la instrucción de compactación al botón de prompt CLI. Todo queda bajo supervisión humana directa.",
+                "El modelo de <em>Memoria expandida</em> propone un repaso diario con IA que relee conversaciones, consolida las capas y <a href=\"https://jjdeharo.github.io/memoria-expandida/repaso.html\" target=\"_blank\" rel=\"noopener noreferrer\">mide cada documento con objetivos y límites de palabras</a>. Es una idea excelente cuando se combinan muchas conversaciones informales.",
+                "En nuestra arquitectura separamos detección y redacción: <strong>la vigilancia y la auditoría son deterministas a coste cero de tokens</strong> —<code>scan_projects.py</code> avisa automáticamente en la pestaña <code>Auditoría</code> si algún proyecto supera las 2.000 palabras o acumula commits posteriores a la última sesión documentada—, mientras que <strong>la compactación lossless en sí también la ejecuta el agente</strong> al cierre de sesión o mediante el botón de prompt CLI, siempre bajo supervisión humana directa.",
             ],
             "transcript_h2": "Búsqueda local bajo demanda en transcripciones (transcript.jsonl)",
             "transcript_ps": [
@@ -454,13 +454,15 @@ DATA = {
                 ["Raspberry Pi 4 / 5 con SSD USB o NVMe", "~3–6 W · ~80–130 €", "Consumo mínimo 24/7, suficiente de sobra para Git + rclone + Coordinador cada 15 min.", "Opción más económica y compacta para tener copia desatendida continua."],
                 ["Sin servidor 24/7 (solo PC + Portátil)", "0 € extra", "Cero mantenimiento de servidor: el script en 1 clic sincroniza al cambiar de equipo.", "Ideal en el Nivel 3 si ya tienes suficiente seguridad con PC + Portátil + GitHub + Nube."],
             ],
-            "pitfalls_h2": "5 lecciones reales aprendidas en producción",
+            "pitfalls_h2": "7 lecciones y garantías de seguridad en producción",
             "pitfalls": [
                 ("Nunca clientes de carpeta sobre .git", "Synology Drive, OneDrive o Google Drive Desktop generan conflictos de bloqueo (.git/index.lock) y duplican miles de archivos de node_modules. La ejecución manual en 1 clic en los ordenadores Windows + ciclo cada 15 min en el nodo 24/7 evita bloqueos mientras trabajas."),
                 ("Preservar nombres reales con tildes y espacios (projects-map.json)", "Los slugs de GitHub no admiten tildes ni espacios. Un archivo JSON central mapea cada URL de repositorio hacia el nombre real de carpeta en todos los equipos, conciliando automáticamente los cambios de nombre."),
                 ("Evitar el «efecto bumerán» al borrar proyectos", "Si borras una carpeta local sin quitarla de projects-map.json, la siguiente sincronización volverá a clonarla automáticamente desde GitHub. Hay que desvincularla primero del mapa."),
                 ("Aviso crítico 2026: Client ID OAuth propio en rclone", "El client_id compartido de Google Drive en rclone se retira en 2026. Conviene crear una app OAuth propia (gratuita) en Google Cloud Console en modo Producción, o bien usar Nextcloud/WebDAV/S3 privado como destino de rclone."),
                 ("Repositorios públicos sin exponer notas internas (_privada/PROJECT_STATUS.md)", "Cuando publicas un proyecto en GitHub Pages, quizá no quieras exponer la hoja de ruta interna ni el histórico de sesiones. Guardando el estado dentro de _privada/PROJECT_STATUS.md (ignorado globalmente por Git e incluido en rclone-filter.txt), el repositorio público queda limpio y scan_projects.py sigue indexando el proyecto con normalidad."),
+                ("Cifrado cliente con rclone crypt y excepciones locales (!dades_exemple.csv)", "Un rclone copy simple sobre una nube comercial depende del cifrado del proveedor. Para datos escolares (RGPD) o secretos, envuelve el remoto con rclone crypt (cloud_crypt:) para que contenido y nombres de archivo salgan cifrados de tu equipo (y guarda rclone.conf + claves en un gestor de contraseñas). Si un proyecto necesita subir un CSV de muestra no sensible a Git, añade !dades_exemple.csv en el .gitignore local del proyecto, que tiene prioridad sobre la lista global."),
+                ("Borrado definitivo RGPD y cambios simultáneos (copy --update vs bisync)", "Los scripts usan rclone copy --update por defecto para que una carpeta vacía nunca borre la nube por error. Esto exige dos precauciones: sincronizar antes de editar el mismo archivo sensible en un segundo equipo (se conserva la fecha más reciente) y usar -Mode purge -PurgeRelativePath (o rclone deletefile + borrado en cada equipo) para suprimir definitivamente datos personales sin efecto bumerán. Quien necesite propagación automática de borrados y gestión de conflictos puede optar por rclone bisync."),
             ],
         },
         "diagnostic": {
@@ -569,10 +571,10 @@ DATA = {
             ],
             "refs_h2": "Inspiración y referencias",
             "refs": [
-                ("De Haro, J. J. (2026). Memoria expandida: memoria compartida para los agentes de inteligencia artificial del ordenador.", "https://jjdeharo.github.io/memoria-expandida/es/"),
+                ("De Haro, J. J. (2026). Memoria expandida: memoria compartida para los agentes de inteligencia artificial del ordenador.", "https://jjdeharo.github.io/memoria-expandida/"),
                 ("De Haro, J. J. (2026). Marco para la integración de la IA generativa en las tareas educativas (MIAE 2.1).", "https://jjdeharo.github.io/miae/es/"),
                 ("Agentic AI Foundation. Estándar abierto AGENTS.md para instrucciones de proyecto.", "https://agents.md/"),
-                ("Anthropic (2026). Documentación de memoria e ingeniería de contexto para agentes.", "https://docs.anthropic.com/"),
+                ("Anthropic (2026). Documentación de memoria e ingeniería de contexto para agentes.", "https://code.claude.com/docs/en/memory"),
             ],
             "cite_h2": "Cómo citar esta obra",
             "cite_body": "Cordones, D. (2026). Arquitectura de Workspace IA: memoria acotada, coordinador determinista y backup 3-2-1 RGPD para agentes de escritorio (versión {VERSION}). https://elcordones.github.io/arquitectura-workspace-ia/es/",
@@ -589,13 +591,24 @@ DATA = {
         },
         "novetats": {
             "meta_title": "Novedades y Registro de Versiones · Arquitectura de Workspace IA",
-            "meta_desc": "Historial de versiones (v1.3.0), control automático mediante VERSION.json y procedimiento de actualización segura para agentes.",
+            "meta_desc": "Historial de versiones (v1.4.0), control automático mediante VERSION.json y procedimiento de actualización segura para agentes.",
             "eyebrow": "CONTROL DE VERSIONES · SEMVER",
             "h1": "Registro de Novedades y Versiones",
             "lead": "Esta guía y su kit utilizan versionado semántico (MAJOR.MINOR.PATCH) publicado en VERSION.json para que tu agente pueda comprobar en un segundo si hay mejoras disponibles.",
             "check_prompt_title": "Prompt rápido para comprobar si tienes la última versión",
             "check_prompt_body": "Consulta https://elcordones.github.io/arquitectura-workspace-ia/VERSION.json y https://elcordones.github.io/arquitectura-workspace-ia/es/novetats.md. Dime cuál es la última versión publicada, qué aporta respecto a mi configuración actual y si merece la pena actualizar mi script scan_projects.py o mis plantillas.",
             "releases": [
+                {
+                    "ver": "v1.4.0",
+                    "date": "2026-12-13",
+                    "title": "Endurecimiento de seguridad (revisión técnica), Coordinador multilingüe y cifrado rclone crypt",
+                    "items": [
+                        "Endurecimiento de los scripts de sincronización (sync-windows.ps1 y sync-nas.sh): verificación obligatoria de core.excludesfile antes de cualquier commit, bloqueo de secretos en staging, clonación automática desde projects-map.json y subida de workspace-config en Windows.",
+                        "Canal privado blindado: recomendación y guía de cifrado cliente con rclone crypt (cloud_crypt:), modo -Mode purge para borrados definitivos RGPD sin efecto bumerán, aclaración de copy --update vs bisync y patrones afinados y simétricos entre gitignore_global.txt y rclone-filter.txt.",
+                        "Coordinador scan_projects.py v1.4.0 (--version y kit_version en JSON): parser multilingüe para los 5 idiomas, eliminación de falsos avisos en el Nivel 2 sin projects-map.json, indicador de error/timeout de Git (⚠️ Git?), aviso de commits posteriores a la última sesión documentada, enlaces Markdown codificados (%20) y techo adaptativo garantizado < 2.000 palabras en WORKSPACE_DASHBOARD.md.",
+                        "Coherencia documental y maquetación: corrección CSS del salto de línea en .callout > strong, versiones unificadas en el kit y en el blueprint SVG, precisión de 4 archivos en 3 capas en el Nivel 1, matiz justo sobre Memoria expandida y enlace directo a la documentación de memoria de Anthropic (a partir de la revisión técnica de Juan José de Haro).",
+                    ],
+                },
                 {
                     "ver": "v1.3.0",
                     "date": "2026-12-12",

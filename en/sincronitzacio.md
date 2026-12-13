@@ -19,7 +19,7 @@ In my production environment I use a Synology home NAS with Docker and Btrfs sna
 | Raspberry Pi 4 / 5 with USB or NVMe SSD | ~3–6 W · ~€80–130 | Minimal 24/7 power draw, more than enough for Git + rclone + Coordinator every 15 min. | Most affordable and compact choice for continuous unattended backups. |
 | No 24/7 server (PC + Laptop only) | €0 extra | Zero server maintenance: the 1-click script syncs whenever you switch machines. | Ideal at Level 3 if PC + Laptop + GitHub + Cloud already gives you enough safety. |
 
-## 5 real lessons learned in production
+## 7 production lessons & safety guarantees
 
 ### Never run folder-sync clients over .git
 
@@ -40,4 +40,12 @@ rclone's shared Google Drive client_id is being phased out in 2026. Create your 
 ### Public repositories without exposing internal notes (_privada/PROJECT_STATUS.md)
 
 When publishing a project on GitHub Pages, you may not want to expose internal roadmaps or session history. By storing status inside _privada/PROJECT_STATUS.md (globally ignored by Git and included in rclone-filter.txt), the public repository stays clean while scan_projects.py still indexes it normally.
+
+### Client-side encryption with rclone crypt & local exceptions (!sample_data.csv)
+
+A plain rclone copy to commercial cloud storage relies on provider-side encryption. For student data (GDPR) or secrets, wrap your remote with rclone crypt (cloud_crypt:) so contents and filenames leave your device encrypted (and store rclone.conf + crypt keys in a password manager). If a repo needs to commit a non-sensitive sample CSV, add !sample_data.csv to that project's local .gitignore, which overrides the global excludesfile.
+
+### Permanent GDPR deletion & concurrent edits (copy --update vs bisync)
+
+The kit scripts default to rclone copy --update so an empty folder can never wipe the cloud by mistake. This requires two habits: sync before editing the same sensitive file on another device (newest timestamp wins) and run -Mode purge -PurgeRelativePath (or rclone deletefile + local deletion on every device) to permanently erase personal data without boomerang resurrection. Users needing automatic delete propagation and conflict detection can opt into rclone bisync.
 

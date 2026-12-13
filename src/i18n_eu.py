@@ -294,7 +294,7 @@ DATA = {
         "index": {
             "meta_title": "AA Lan-eremuaren Arkitektura — Memoria, Koordinatzailea eta 3-2-1 Babeskopia",
             "meta_desc": "Gida teknikoa eta kit erreplikagarria mahaigaineko AA agenteekin dozenaka proiektu gobernatzeko: memoria mugatua, koordinatzaile determinista eta DBEO sinkronizazio hibridoa.",
-            "eyebrow": "LAN-EREMUAREN INGENIARITZA · v1.3.0",
+            "eyebrow": "LAN-EREMUAREN INGENIARITZA · v1.4.0",
             "h1": "AA Agenteentzako Lan-eremuaren Arkitektura",
             "lead": "Nola igaro elkarrizketa isolatuetatik 50 proiektu baino gehiago gobernatzera mahaigainekoaren, eramangarriaren eta 24/7 etxeko nodoaren artean: hitz-mugadun memoria partekatua, mendekotasunik gabeko aginte-taula koordinatzailea eta datu sentikorrentzako (DBEO) blindatutako 3-2-1 babeskopia.",
             "cta_diag": "Egin egokitzapen-testa (7 galdera)",
@@ -314,7 +314,7 @@ DATA = {
                 "Gida honek ekoizpenean probatutako, Telegrameko <a href=\"https://t.me/ChatGPTedu\" target=\"_blank\" rel=\"noopener noreferrer\">ChatGPT-IA-edu</a> eta <a href=\"https://t.me/vceduca\" target=\"_blank\" rel=\"noopener noreferrer\">Vibe Coding Educativo</a> irakasle-komunitateekin kontrastatutako eta <strong>tresnarekiko agnostikoa</strong> den arkitektura modular bat dokumentatzen du: <strong>AGY CLI, Claude Code, Codex edo Gemini CLI</strong> tresnekin aplika dezakezu, eta benetan behar duzun maila soilik ezarri.",
             ],
             "beginner_title": "Profil teknikorik ez baduzu, hasi 1. mailatik (scriptik eta zerbitzaririk gabe)",
-            "beginner_body": "Ez duzu NASik muntatu, <code>rclone</code> instalatu edo scriptik ukitu behar etekina ateratzeko. Zure agenteak ikastaro baten edo gelako aplikazio batzuen haria ez galtzea soilik nahi baduzu, hasi <strong>1. mailatik</strong> (3 Markdown testu-fitxategi besterik ez). Minutu 1ean egiazta dezakezu zein maila komeni zaizun <a href=\"diagnostic.html\">7 galderako autodiagnosi-testarekin</a>.",
+            "beginner_body": "Ez duzu NASik muntatu, <code>rclone</code> instalatu edo scriptik ukitu behar etekina ateratzeko. Zure agenteak ikastaro baten edo gelako aplikazio batzuen haria ez galtzea soilik nahi baduzu, hasi <strong>1. mailatik</strong> (3 geruzatako 4 Markdown testu-fitxategi labur besterik ez). Minutu 1ean egiazta dezakezu zein maila komeni zaizun <a href=\"diagnostic.html\">7 galderako autodiagnosi-testarekin</a>.",
             "quick_h2": "Hasi zure agentearekin klik bakarrean",
             "quick_intro": "Kopiatu jarraibide hauetako edozein zure mahaigaineko agentera. Lehenengoak ez du ezer aldatzen: zure ekipoa auditatzen du eta egokitzen zaizun baloratzen du.",
             "tabs": [
@@ -331,7 +331,7 @@ DATA = {
                 (
                     "tab-install",
                     "2. Kita ezarri",
-                    "Ezarpen modular gidaturako prompta (v1.2.0)",
+                    "Ezarpen modular gidaturako prompta (v1.4.0)",
                     "Nire beharretara egokitutako AA Lan-eremuaren Arkitektura ezarri nahi dut.\n"
                     "Deskargatu https://elcordones.github.io/arquitectura-workspace-ia/kit/arquitectura-workspace-ia-kit.zip, "
                     "deskonprimatu aldi baterako karpeta batean, irakurri INSTALACIO_IA.md osorik eta berrikusi scriptak ezer exekutatu aurretik.\n"
@@ -341,7 +341,7 @@ DATA = {
                     "tab-update",
                     "3. Bertsioa egiaztatu",
                     "Egiaztapen eta eguneratze segururako prompta",
-                    "Egiaztatu https://elcordones.github.io/arquitectura-workspace-ia/VERSION.json eta alderatu nire instalazio lokalarekin.\n"
+                    "Egiaztatu https://elcordones.github.io/arquitectura-workspace-ia/VERSION.json eta alderatu nire instalazio lokalarekin (exekutatu scan_projects.py --version edo berrikusi kit_version WORKSPACE_INDEX.json fitxategian).\n"
                     "Bertsio berri bat badago, irakurri novetats.md eta ACTUALITZACIO_IA.md, laburbildu aldaketak eta eskatu nire baieztapena scriptak eguneratu aurretik, nire profila, oharrak eta proiektuak bere horretan mantenduz.",
                 ),
             ],
@@ -386,8 +386,8 @@ DATA = {
             "case_callout_body": "Muga ezarri aurretik gure lan-eremua auditatzean, 50 proiektuen batez bestekoa osasuntsua zen (1.042 hitz), baina pilatutako 33 saio zituen proiektu oso aktibo bat <strong>16.000 hitzetara (871 lerro)</strong> iritsi zen, eta hitzez hitz bikoiztutako atazak ere bazituen. <code>HISTORIC_SESSIONS.md</code> fitxategira galera gabeko errotazioa aplikatzean, fitxategi bizia <strong>1.705 hitzera</strong> jaitsi zen, kontsultatzeko moduko historikoaren % 100 gordez.",
             "compare_h2": "Errotazio determinista vs «Loaren agentea» (gaueko dreaming-a)",
             "compare_ps": [
-                "<em>Memoria hedatua</em> ereduak eguneroko berrikuspen bat proposatzen du AArekin, elkarrizketak berrirakurri eta geruzak finkatzeko. Ideia bikaina da elkarrizketa informal ugari uztartzen direnean.",
-                "Gure arkitekturan mantentze-lanak modu <strong>deterministan eta zero tokeneko kostuan</strong> bideratzen ditugu: agenteak saioaren itxieran eguneratzen du <code>PROJECT_STATUS.md</code>, eta <code>scan_projects.py</code> scriptak automatikoki zaintzen du ea proiekturen batek 2.000 hitz gainditzen dituen, <code>Auditoria</code> fitxan nabarmenduz eta trinkotzeko jarraibidea CLI promptaren botoian gehituz. Dena giza ikuskaritza zuzenaren pean geratzen da.",
+                "<em>Memoria hedatua</em> ereduak eguneroko berrikuspen bat proposatzen du AArekin, elkarrizketak berrirakurri, geruzak finkatu eta <a href=\"https://jjdeharo.github.io/memoria-expandida/eu/repaso.html\" target=\"_blank\" rel=\"noopener noreferrer\">dokumentu bakoitza hitz-helburu eta mugekin neurtzeko</a>. Ideia bikaina da elkarrizketa informal ugari uztartzen direnean.",
+                "Gure arkitekturan detekzioa eta idazketa bereizten ditugu: <strong>zaintza eta auditoria deterministak dira zero tokeneko kostuan</strong> —<code>scan_projects.py</code> scriptak automatikoki abisatzen du <code>Auditoria</code> fitxan proiekturen batek 2.000 hitz gainditzen baditu edo dokumentatutako azken saioa baino berriagoak diren commitak baditu—, eta <strong>galera gabeko trinkotzea bera agenteak exekutatzen du</strong> saioaren itxieran edo CLI promptaren botoiarekin, beti giza ikuskaritza zuzenaren pean.",
             ],
             "transcript_h2": "Eskaripeko bilaketa lokala transkripzioetan (transcript.jsonl)",
             "transcript_ps": [
@@ -454,13 +454,15 @@ DATA = {
                 ["Raspberry Pi 4 / 5 USB edo NVMe SSDarekin", "~3–6 W · ~80–130 €", "24/7 gutxieneko kontsumoa, nahikoa eta sobera Git + rclone + Koordinatzailerako 15 minuturo.", "Aukerarik merkeena eta trinkoena zaintzarik gabeko kopia jarraitua izateko."],
                 ["24/7 zerbitzaririk gabe (PC + Eramangarria soilik)", "0 € gehigarri", "Zero zerbitzari-mantentze: klik bakarreko scriptak ekipoz aldatzean sinkronizatzen du.", "Ezin hobea 3. mailan, PC + Eramangarria + GitHub + Hodeiarekin nahikoa segurtasun baduzu."],
             ],
-            "pitfalls_h2": "Ekoizpenean ikasitako benetako 5 ikasgai",
+            "pitfalls_h2": "Ekoizpenean ikasitako 7 ikasgai eta segurtasun-berme",
             "pitfalls": [
                 ("Inoiz ez karpeta-bezerorik .git gainean", "Synology Drive, OneDrive edo Google Drive Desktop bezeroek blokeo-gatazkak (.git/index.lock) sortzen dituzte eta node_modules karpetako milaka fitxategi bikoizten dituzte. Windows ordenagailuetan klik bakarreko eskuzko exekuzioak + 24/7 nodoan 15 minuturoko zikloak lanean ari zaren bitartean blokeoak saihesten dituzte."),
                 ("Azentudun eta zuriunedun benetako izenak gordetzea (projects-map.json)", "GitHubeko slug-ek ez dute azenturik ez zuriunerik onartzen. JSON fitxategi zentral batek biltegi-URL bakoitza ekipo guztietako benetako karpeta-izenarekin lotzen du, izen-aldaketak automatikoki bateratuz."),
                 ("Proiektuak ezabatzean «bumerang efektua» saihestea", "Karpeta lokal bat projects-map.json fitxategitik kendu gabe ezabatzen baduzu, hurrengo sinkronizazioak automatikoki klonatuko du berriro GitHubetik. Lehenik mapatik deskonektatu behar da."),
                 ("2026ko abisu kritikoa: OAuth Client ID propioa rclone-n", "rclone-ko Google Drive-ren client_id partekatua 2026an kenduko da. Google Cloud Console-n norberaren OAuth aplikazio bat sortu behar da (doakoa) Ekoizpen moduan, edo bestela Nextcloud/WebDAV/S3 pribatu bat erabili rclone-ren helmuga gisa."),
                 ("Biltegi publikoak barne-oharrak agerian utzi gabe (_privada/PROJECT_STATUS.md)", "Proiektu bat GitHub Pages-en argitaratzen duzunean, agian ez duzu barneko ibilbide-orria edo saioen historikoa publiko egin nahi. Egoera _privada/PROJECT_STATUS.md barruan gordez (Gitek globalki baztertua eta rclone-filter.txt fitxategian sartua), biltegi publikoa garbi geratzen da eta scan_projects.py scriptak proiektua normaltasunez indexatzen jarraitzen du."),
+                ("Bezero-aldeko zifratzea rclone crypt-ekin eta salbuespen lokalak (!dades_exemple.csv)", "Hodei komertzial batean rclone copy soil bat egitea hornitzailearen zifratzearen menpe dago. Ikastetxeko datu sentikorretarako (DBEO) edo sekretuetarako, bildu urruneko biltegia rclone crypt-ekin (cloud_crypt:) edukia eta fitxategi-izenak zure ekipotik zifratuta atera daitezen (eta gorde rclone.conf + gakoak pasahitz-kudeatzaile batean). Proiektu batek sentikorra ez den CSV lagin bat Gitera igo behar badu, gehitu !dades_exemple.csv proiektuko .gitignore lokalean, zerrenda globalaren gainetik lehentasuna baitu."),
+                ("DBEO behin betiko ezabatzea eta aldibereko aldaketak (copy --update vs bisync)", "Scriptek rclone copy --update erabiltzen dute lehenespenez, karpeta huts batek hodeia nahigabe ez ezabatzeko. Horrek bi neurri eskatzen ditu: sinkronizatzea bigarren ekipo batean fitxategi sentikor bera editatu aurretik (data berriena gordetzen da) eta -Mode purge -PurgeRelativePath (edo rclone deletefile + ekipo bakoitzean ezabatzea) erabiltzea datu pertsonalak bumerang efekturik gabe behin betiko ezabatzeko. Ezabatzeen hedapen automatikoa eta gatazken kudeaketa nahi duenak rclone bisync balora dezake."),
             ],
         },
         "diagnostic": {
@@ -572,7 +574,7 @@ DATA = {
                 ("De Haro, J. J. (2026). Memoria hedatua: ordenagailuko adimen artifizialeko agenteentzako memoria partekatua.", "https://jjdeharo.github.io/memoria-expandida/eu/"),
                 ("De Haro, J. J. (2026). AA sortzailea hezkuntza-zereginetan integratzeko esparrua (MIAE 2.1).", "https://jjdeharo.github.io/miae/eu/"),
                 ("Agentic AI Foundation. Proiektu-jarraibideetarako AGENTS.md estandar irekia.", "https://agents.md/"),
-                ("Anthropic (2026). Agenteentzako memoriaren eta testuinguru-ingeniaritzaren dokumentazioa.", "https://docs.anthropic.com/"),
+                ("Anthropic (2026). Agenteentzako memoriaren eta testuinguru-ingeniaritzaren dokumentazioa.", "https://code.claude.com/docs/en/memory"),
             ],
             "cite_h2": "Nola aipatu lan hau",
             "cite_body": "Cordones, D. (2026). AA Lan-eremuaren Arkitektura: memoria mugatua, koordinatzaile determinista eta 3-2-1 DBEO babeskopia mahaigaineko agenteentzat ({VERSION} bertsioa). https://elcordones.github.io/arquitectura-workspace-ia/eu/",
@@ -589,13 +591,24 @@ DATA = {
         },
         "novetats": {
             "meta_title": "Berritasunak eta Bertsioen Erregistroa · AA Lan-eremuaren Arkitektura",
-            "meta_desc": "Bertsioen historikoa (v1.3.0), VERSION.json bidezko kontrol automatikoa eta agenteentzako eguneratze seguruaren prozedura.",
+            "meta_desc": "Bertsioen historikoa (v1.4.0), VERSION.json bidezko kontrol automatikoa eta agenteentzako eguneratze seguruaren prozedura.",
             "eyebrow": "BERTSIOEN KONTROLA · SEMVER",
             "h1": "Berritasunen eta Bertsioen Erregistroa",
             "lead": "Gida honek eta bere kitak bertsionatze semantikoa (MAJOR.MINOR.PATCH) erabiltzen dute, VERSION.json fitxategian argitaratua, zure agenteak segundo batean egiazta dezan hobekuntzarik dagoen.",
             "check_prompt_title": "Azken bertsioa duzun egiaztatzeko prompt azkarra",
             "check_prompt_body": "Kontsultatu https://elcordones.github.io/arquitectura-workspace-ia/VERSION.json eta https://elcordones.github.io/arquitectura-workspace-ia/eu/novetats.md. Esan iezadazu zein den argitaratutako azken bertsioa, zer dakarkion nire egungo konfigurazioari eta merezi duen nire scan_projects.py scripta edo nire txantiloiak eguneratzea.",
             "releases": [
+                {
+                    "ver": "v1.4.0",
+                    "date": "2026-12-13",
+                    "title": "Segurtasun-gogortzea (berrikuspen teknikoa), Koordinatzaile eleanitza eta rclone crypt zifratzea",
+                    "items": [
+                        "Sinkronizazio-scripten gogortzea (sync-windows.ps1 eta sync-nas.sh): core.excludesfile derrigorrez egiaztatzea commit bakoitzaren aurretik, staging-ean sekretuak blokeatzea, projects-map.json bidezko klonazio automatikoa eta workspace-config Windows-etik igotzea.",
+                        "Kanal pribatu blindatua: rclone crypt bezero-aldeko zifratzearen gomendioa eta gida (cloud_crypt:), -Mode purge modua DBEO behin betiko ezabatzeetarako bumerang efekturik gabe, copy --update vs bisync argibidea eta gitignore_global.txt / rclone-filter.txt arteko patroi zehatz eta simetrikoak.",
+                        "scan_projects.py v1.4.0 Koordinatzailea (--version eta kit_version JSONean): 5 hizkuntzetako parserra, 2. mailan projects-map.json gabeko abisu faltsuen ezabaketa, Git errore/timeout adierazlea (⚠️ Git?), dokumentatutako azken saioaren ondorengo commiten abisua, Markdown esteka kodetuak (%20) eta 2.000 hitzetik beherako muga bermatua WORKSPACE_DASHBOARD.md fitxategian.",
+                        "Dokumentazio-koherentzia eta maketazioa: .callout > strong CSS lerro-jauziaren zuzenketa, kitaren eta SVG blueprintaren bertsio bateratuak, 1. mailan 3 geruzatako 4 fitxategien zehaztapena, Memoria hedatuari buruzko ñabardura zehatza eta Anthropic-en memoria-dokumentaziorako esteka zuzena (Juan José de Haroren berrikuspen teknikotik abiatuta).",
+                    ],
+                },
                 {
                     "ver": "v1.3.0",
                     "date": "2026-12-12",

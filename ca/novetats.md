@@ -8,6 +8,13 @@
 Consulta https://elcordones.github.io/arquitectura-workspace-ia/VERSION.json i https://elcordones.github.io/arquitectura-workspace-ia/ca/novetats.md. Digues-me quina és l'última versió publicada, què aporta respecte a la meva configuració actual i si val la pena actualitzar el meu script scan_projects.py o les meves plantilles.
 ```
 
+## v1.4.0 (2026-12-13) — Enduriment de seguretat (revisió tècnica), Coordinador multilingüe i xifrat rclone crypt
+
+- Enduriment dels scripts de sincronització (sync-windows.ps1 i sync-nas.sh): comprovació obligatòria de core.excludesfile abans de cap commit, bloqueig de secrets a l'staging, clonació automàtica des de projects-map.json i pujada de workspace-config a Windows.
+- Canal privat blindat: recomanació i guia de xifrat client-side amb rclone crypt (cloud_crypt:), mode -Mode purge per a esborrats definitius RGPD sense efecte bumerang, aclariment de copy --update vs bisync i patrons afinats i simètrics entre gitignore_global.txt i rclone-filter.txt.
+- Coordinador scan_projects.py v1.4.0 (--version i kit_version al JSON): parser multilingüe per als 5 idiomes, eliminació de falsos avisos al Nivell 2 sense projects-map.json, indicador d'error/timeout de Git (⚠️ Git?), avís de commits posteriors a la darrera sessió documentada, enllaços Markdown codificats (%20) i sostre adaptatiu garantit < 2.000 paraules a WORKSPACE_DASHBOARD.md.
+- Coherència documental i maquetació: correcció CSS del salt de línia en .callout > strong, versions unificades al kit i al blueprint SVG, precisió de 4 fitxers en 3 capes al Nivell 1, matís just sobre Memòria expandida i enllaç directe a la documentació de memòria d'Anthropic (a partir de la revisió tècnica de Juan José de Haro).
+
 ## v1.3.0 (2026-12-12) — Patró _privada/PROJECT_STATUS.md, guia VPN mòbil i cercador de transcripcions
 
 - Suport a repositoris públics (GitHub Pages) amb _privada/PROJECT_STATUS.md: actualitzats kit/scan_projects.py, kit/gitignore_global.txt, kit/rclone-filter.txt, kit/NOTES_INDEX_TEMPLATE.md i la 5a lliçó en producció als 5 idiomes.

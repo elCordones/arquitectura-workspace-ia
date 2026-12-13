@@ -19,7 +19,7 @@ En el meu entorn en producció utilitzo un NAS domèstic Synology amb Docker i s
 | Raspberry Pi 4 / 5 amb SSD USB o NVMe | ~3–6 W · ~80–130 € | Consum mínim 24/7, suficient de sobres per a Git + rclone + Coordinador cada 15 min. | Opció més econòmica i compacta per tenir còpia desatesa contínua. |
 | Sense servidor 24/7 (només PC + Portàtil) | 0 € extra | Zero manteniment de servidor: el script 1-clic sincronitza en canviar d'equip. | Ideal al Nivell 3 si ja tens prou seguretat amb PC + Portàtil + GitHub + Núvol. |
 
-## 5 lliçons reals apreses en producció
+## 7 lliçons i garanties de seguretat en producció
 
 ### Mai clients de carpeta sobre .git
 
@@ -40,4 +40,12 @@ El client_id compartit de Google Drive a rclone es retira el 2026. Cal crear una
 ### Repositoris públics sense exposar notes internes (_privada/PROJECT_STATUS.md)
 
 Quan publiques un projecte a GitHub Pages, potser no vols exposar el full de ruta intern ni l'històric de sessions. Desant l'estat dins _privada/PROJECT_STATUS.md (ignorat globalment per Git i inclòs a rclone-filter.txt), el repositori públic queda net i scan_projects.py continua indexant el projecte amb normalitat.
+
+### Xifrat client-side amb rclone crypt i excepcions locals (!dades_exemple.csv)
+
+Un rclone copy simple sobre un núvol comercial depèn del xifrat del proveïdor. Per a dades escolars (RGPD) o secrets, envolta el remot amb rclone crypt (cloud_crypt:) perquè contingut i noms de fitxer surtin xifrats del teu equip (i desa rclone.conf + claus en un gestor de contrasenyes). Si un projecte necessita pujar un CSV de mostra no sensible a Git, afegeix !dades_exemple.csv al .gitignore local del projecte, que té prioritat sobre la llista global.
+
+### Esborrat definitiu RGPD i canvis simultanis (copy --update vs bisync)
+
+Els scripts usen rclone copy --update per defecte perquè una carpeta buida mai no esborri el núvol per error. Això exigeix dues precaucions: sincronitzar abans d'editar el mateix fitxer sensible en un segon equip (es conserva la data més recent) i usar el mode -Mode purge -PurgeRelativePath (o rclone deletefile + esborrat a cada equip) per suprimir definitivament dades personals sense efecte bumerang. Qui vulgui propagació automàtica d'esborrats i detecció de conflictes pot adoptar rclone bisync.
 

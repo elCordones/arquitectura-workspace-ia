@@ -8,6 +8,13 @@
 Kontsultatu https://elcordones.github.io/arquitectura-workspace-ia/VERSION.json eta https://elcordones.github.io/arquitectura-workspace-ia/eu/novetats.md. Esan iezadazu zein den argitaratutako azken bertsioa, zer dakarkion nire egungo konfigurazioari eta merezi duen nire scan_projects.py scripta edo nire txantiloiak eguneratzea.
 ```
 
+## v1.4.0 (2026-12-13) — Segurtasun-gogortzea (berrikuspen teknikoa), Koordinatzaile eleanitza eta rclone crypt zifratzea
+
+- Sinkronizazio-scripten gogortzea (sync-windows.ps1 eta sync-nas.sh): core.excludesfile derrigorrez egiaztatzea commit bakoitzaren aurretik, staging-ean sekretuak blokeatzea, projects-map.json bidezko klonazio automatikoa eta workspace-config Windows-etik igotzea.
+- Kanal pribatu blindatua: rclone crypt bezero-aldeko zifratzearen gomendioa eta gida (cloud_crypt:), -Mode purge modua DBEO behin betiko ezabatzeetarako bumerang efekturik gabe, copy --update vs bisync argibidea eta gitignore_global.txt / rclone-filter.txt arteko patroi zehatz eta simetrikoak.
+- scan_projects.py v1.4.0 Koordinatzailea (--version eta kit_version JSONean): 5 hizkuntzetako parserra, 2. mailan projects-map.json gabeko abisu faltsuen ezabaketa, Git errore/timeout adierazlea (⚠️ Git?), dokumentatutako azken saioaren ondorengo commiten abisua, Markdown esteka kodetuak (%20) eta 2.000 hitzetik beherako muga bermatua WORKSPACE_DASHBOARD.md fitxategian.
+- Dokumentazio-koherentzia eta maketazioa: .callout > strong CSS lerro-jauziaren zuzenketa, kitaren eta SVG blueprintaren bertsio bateratuak, 1. mailan 3 geruzatako 4 fitxategien zehaztapena, Memoria hedatuari buruzko ñabardura zehatza eta Anthropic-en memoria-dokumentaziorako esteka zuzena (Juan José de Haroren berrikuspen teknikotik abiatuta).
+
 ## v1.3.0 (2026-12-12) — _privada/PROJECT_STATUS.md eredua, mugikorreko VPN gida eta transkripzioen bilatzailea
 
 - Biltegi publikoetarako euskarria (GitHub Pages) _privada/PROJECT_STATUS.md ereduarekin: kit/scan_projects.py, kit/gitignore_global.txt, kit/rclone-filter.txt, kit/NOTES_INDEX_TEMPLATE.md eta ekoizpeneko 5. ikasgaia 5 hizkuntzetan eguneratuta.

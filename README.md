@@ -9,7 +9,7 @@
 
   <p>
     <a href="https://elcordones.github.io/arquitectura-workspace-ia/"><img src="https://img.shields.io/badge/Web-5%20Idiomes%20(GitHub%20Pages)-0f5c6e?style=flat-square&logo=githubpages&logoColor=white" alt="Web 5 Idiomes GitHub Pages"></a>
-    <a href="VERSION.json"><img src="https://img.shields.io/badge/Versi%C3%B3-1.3.0-1b6b4a?style=flat-square" alt="Versió 1.3.0"></a>
+    <a href="VERSION.json"><img src="https://img.shields.io/badge/Versi%C3%B3-1.4.0-1b6b4a?style=flat-square" alt="Versió 1.4.0"></a>
     <img src="https://img.shields.io/badge/Kit-Python%203%20(0%20deps)-0ea5e9?style=flat-square&logo=python&logoColor=white" alt="Python 3 (0 dependències)">
     <a href="LICENSE"><img src="https://img.shields.io/badge/Codi-AGPL%20v3-f97316?style=flat-square&logo=gnu&logoColor=white" alt="Llicència codi AGPL v3"></a>
     <a href="https://creativecommons.org/licenses/by-sa/4.0/"><img src="https://img.shields.io/badge/Continguts-CC%20BY--SA%204.0-64748b?style=flat-square&logo=creativecommons&logoColor=white" alt="CC BY-SA 4.0"></a>

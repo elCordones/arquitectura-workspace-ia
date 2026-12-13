@@ -10,7 +10,7 @@ Quan el volum creix fins a desenes de projectes reals —en el meu cas, +50 proj
 
 Aquesta guia documenta una arquitectura modular, provada en producció, contrastada amb les comunitats docents de Telegram ChatGPT-IA-edu i Vibe Coding Educativo, i agnòstica d'eina: pots aplicar-la amb AGY CLI, Claude Code, Codex o Gemini CLI adoptant només el nivell que realment necessitis.
 
-> **Si no tens perfil tècnic, comença pel Nivell 1 (sense scripts ni servidor)** No cal muntar cap NAS, ni instal·lar rclone, ni tocar scripts per treure'n profit. Si només vols que el teu agent no perdi el fil d'un curs o d'unes quantes aplicacions d'aula, comença pel Nivell 1 (només 3 fitxers de text Markdown). Pots comprovar quin nivell et convé en 1 minut amb el test d'autodiagnosi de 7 preguntes.
+> **Si no tens perfil tècnic, comença pel Nivell 1 (sense scripts ni servidor)** No cal muntar cap NAS, ni instal·lar rclone, ni tocar scripts per treure'n profit. Si només vols que el teu agent no perdi el fil d'un curs o d'unes quantes aplicacions d'aula, comença pel Nivell 1 (només 4 fitxers curts de text Markdown en 3 capes). Pots comprovar quin nivell et convé en 1 minut amb el test d'autodiagnosi de 7 preguntes.
 
 ## Comença amb el teu agent en 1 clic
 
@@ -24,7 +24,7 @@ Audita el meu workspace actual EN MODE NOMÉS LECTURA (sense crear ni modificar 
 3) Valora de manera honesta quin dels 4 nivells modulars em convé adoptar (Nivell 1, 2, 3 o 4) i quines parts NO em calen.
 ```
 
-### 2. Implantar el Kit — Prompt d'implantació modular guiada (v1.2.0)
+### 2. Implantar el Kit — Prompt d'implantació modular guiada (v1.4.0)
 
 ```text
 Vull implantar l'Arquitectura de Workspace IA adaptada a mi.
@@ -35,7 +35,7 @@ Pregunta'm quin nivell modular vull implantar i només les dades que no puguis d
 ### 3. Comprovar versió — Prompt de verificació i actualització segura
 
 ```text
-Comprova https://elcordones.github.io/arquitectura-workspace-ia/VERSION.json i compara'l amb la meva instal·lació local.
+Comprova https://elcordones.github.io/arquitectura-workspace-ia/VERSION.json i compara'l amb la meva instal·lació local (executa scan_projects.py --version o revisa kit_version a WORKSPACE_INDEX.json).
 Si hi ha una versió nova, llegeix novetats.md i ACTUALITZACIO_IA.md, resumeix-me els canvis i demana'm confirmació abans d'actualitzar scripts, conservant intactes el meu perfil, notes i projectes.
 ```
 

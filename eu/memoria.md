@@ -21,9 +21,9 @@ Zeharkako ohar bat 5–8 lerrotik gora hazten denean, notes/&lt;gaia&gt;.md barr
 
 ## Errotazio determinista vs «Loaren agentea» (gaueko dreaming-a)
 
-Memoria hedatua ereduak eguneroko berrikuspen bat proposatzen du AArekin, elkarrizketak berrirakurri eta geruzak finkatzeko. Ideia bikaina da elkarrizketa informal ugari uztartzen direnean.
+Memoria hedatua ereduak eguneroko berrikuspen bat proposatzen du AArekin, elkarrizketak berrirakurri, geruzak finkatu eta dokumentu bakoitza hitz-helburu eta mugekin neurtzeko. Ideia bikaina da elkarrizketa informal ugari uztartzen direnean.
 
-Gure arkitekturan mantentze-lanak modu deterministan eta zero tokeneko kostuan bideratzen ditugu: agenteak saioaren itxieran eguneratzen du PROJECT_STATUS.md, eta scan_projects.py scriptak automatikoki zaintzen du ea proiekturen batek 2.000 hitz gainditzen dituen, Auditoria fitxan nabarmenduz eta trinkotzeko jarraibidea CLI promptaren botoian gehituz. Dena giza ikuskaritza zuzenaren pean geratzen da.
+Gure arkitekturan detekzioa eta idazketa bereizten ditugu: zaintza eta auditoria deterministak dira zero tokeneko kostuan —scan_projects.py scriptak automatikoki abisatzen du Auditoria fitxan proiekturen batek 2.000 hitz gainditzen baditu edo dokumentatutako azken saioa baino berriagoak diren commitak baditu—, eta galera gabeko trinkotzea bera agenteak exekutatzen du saioaren itxieran edo CLI promptaren botoiarekin, beti giza ikuskaritza zuzenaren pean.
 
 ## Eskaripeko bilaketa lokala transkripzioetan (transcript.jsonl)
 

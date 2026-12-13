@@ -33,15 +33,15 @@ Esta arquitectura y sus necesidades reales de aula y privacidad se han compartid
 
 ## Inspiración y referencias
 
-- De Haro, J. J. (2026). Memoria expandida: memoria compartida para los agentes de inteligencia artificial del ordenador. https://jjdeharo.github.io/memoria-expandida/es/
+- De Haro, J. J. (2026). Memoria expandida: memoria compartida para los agentes de inteligencia artificial del ordenador. https://jjdeharo.github.io/memoria-expandida/
 - De Haro, J. J. (2026). Marco para la integración de la IA generativa en las tareas educativas (MIAE 2.1). https://jjdeharo.github.io/miae/es/
 - Agentic AI Foundation. Estándar abierto AGENTS.md para instrucciones de proyecto. https://agents.md/
-- Anthropic (2026). Documentación de memoria e ingeniería de contexto para agentes. https://docs.anthropic.com/
+- Anthropic (2026). Documentación de memoria e ingeniería de contexto para agentes. https://code.claude.com/docs/en/memory
 
 ## Cómo citar esta obra
 
 ```text
-Cordones, D. (2026). Arquitectura de Workspace IA: memoria acotada, coordinador determinista y backup 3-2-1 RGPD para agentes de escritorio (versión 1.3.0). https://elcordones.github.io/arquitectura-workspace-ia/es/
+Cordones, D. (2026). Arquitectura de Workspace IA: memoria acotada, coordinador determinista y backup 3-2-1 RGPD para agentes de escritorio (versión 1.4.0). https://elcordones.github.io/arquitectura-workspace-ia/es/
 ```
 
 ## Licencias abiertas y tipografías

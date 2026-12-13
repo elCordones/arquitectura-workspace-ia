@@ -19,7 +19,7 @@ Nire ekoizpen-ingurunean Docker eta Btrfs snapshotak dituen Synology etxeko NAS 
 | Raspberry Pi 4 / 5 USB edo NVMe SSDarekin | ~3–6 W · ~80–130 € | 24/7 gutxieneko kontsumoa, nahikoa eta sobera Git + rclone + Koordinatzailerako 15 minuturo. | Aukerarik merkeena eta trinkoena zaintzarik gabeko kopia jarraitua izateko. |
 | 24/7 zerbitzaririk gabe (PC + Eramangarria soilik) | 0 € gehigarri | Zero zerbitzari-mantentze: klik bakarreko scriptak ekipoz aldatzean sinkronizatzen du. | Ezin hobea 3. mailan, PC + Eramangarria + GitHub + Hodeiarekin nahikoa segurtasun baduzu. |
 
-## Ekoizpenean ikasitako benetako 5 ikasgai
+## Ekoizpenean ikasitako 7 ikasgai eta segurtasun-berme
 
 ### Inoiz ez karpeta-bezerorik .git gainean
 
@@ -40,4 +40,12 @@ rclone-ko Google Drive-ren client_id partekatua 2026an kenduko da. Google Cloud 
 ### Biltegi publikoak barne-oharrak agerian utzi gabe (_privada/PROJECT_STATUS.md)
 
 Proiektu bat GitHub Pages-en argitaratzen duzunean, agian ez duzu barneko ibilbide-orria edo saioen historikoa publiko egin nahi. Egoera _privada/PROJECT_STATUS.md barruan gordez (Gitek globalki baztertua eta rclone-filter.txt fitxategian sartua), biltegi publikoa garbi geratzen da eta scan_projects.py scriptak proiektua normaltasunez indexatzen jarraitzen du.
+
+### Bezero-aldeko zifratzea rclone crypt-ekin eta salbuespen lokalak (!dades_exemple.csv)
+
+Hodei komertzial batean rclone copy soil bat egitea hornitzailearen zifratzearen menpe dago. Ikastetxeko datu sentikorretarako (DBEO) edo sekretuetarako, bildu urruneko biltegia rclone crypt-ekin (cloud_crypt:) edukia eta fitxategi-izenak zure ekipotik zifratuta atera daitezen (eta gorde rclone.conf + gakoak pasahitz-kudeatzaile batean). Proiektu batek sentikorra ez den CSV lagin bat Gitera igo behar badu, gehitu !dades_exemple.csv proiektuko .gitignore lokalean, zerrenda globalaren gainetik lehentasuna baitu.
+
+### DBEO behin betiko ezabatzea eta aldibereko aldaketak (copy --update vs bisync)
+
+Scriptek rclone copy --update erabiltzen dute lehenespenez, karpeta huts batek hodeia nahigabe ez ezabatzeko. Horrek bi neurri eskatzen ditu: sinkronizatzea bigarren ekipo batean fitxategi sentikor bera editatu aurretik (data berriena gordetzen da) eta -Mode purge -PurgeRelativePath (edo rclone deletefile + ekipo bakoitzean ezabatzea) erabiltzea datu pertsonalak bumerang efekturik gabe behin betiko ezabatzeko. Ezabatzeen hedapen automatikoa eta gatazken kudeaketa nahi duenak rclone bisync balora dezake.
 

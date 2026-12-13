@@ -10,7 +10,7 @@ Bolumena dozenaka proiektu errealetara hazten denean —nire kasuan, +50 proiekt
 
 Gida honek ekoizpenean probatutako, Telegrameko ChatGPT-IA-edu eta Vibe Coding Educativo irakasle-komunitateekin kontrastatutako eta tresnarekiko agnostikoa den arkitektura modular bat dokumentatzen du: AGY CLI, Claude Code, Codex edo Gemini CLI tresnekin aplika dezakezu, eta benetan behar duzun maila soilik ezarri.
 
-> **Profil teknikorik ez baduzu, hasi 1. mailatik (scriptik eta zerbitzaririk gabe)** Ez duzu NASik muntatu, rclone instalatu edo scriptik ukitu behar etekina ateratzeko. Zure agenteak ikastaro baten edo gelako aplikazio batzuen haria ez galtzea soilik nahi baduzu, hasi 1. mailatik (3 Markdown testu-fitxategi besterik ez). Minutu 1ean egiazta dezakezu zein maila komeni zaizun 7 galderako autodiagnosi-testarekin.
+> **Profil teknikorik ez baduzu, hasi 1. mailatik (scriptik eta zerbitzaririk gabe)** Ez duzu NASik muntatu, rclone instalatu edo scriptik ukitu behar etekina ateratzeko. Zure agenteak ikastaro baten edo gelako aplikazio batzuen haria ez galtzea soilik nahi baduzu, hasi 1. mailatik (3 geruzatako 4 Markdown testu-fitxategi labur besterik ez). Minutu 1ean egiazta dezakezu zein maila komeni zaizun 7 galderako autodiagnosi-testarekin.
 
 ## Hasi zure agentearekin klik bakarrean
 
@@ -24,7 +24,7 @@ Auditatu nire egungo lan-eremua IRAKURKETA HUTSEKO MODUAN (fitxategirik sortu ed
 3) Baloratu modu zintzoan 4 maila modularretatik zein komeni zaidan ezartzea (1., 2., 3. edo 4. maila) eta zein zati EZ ditudan behar.
 ```
 
-### 2. Kita ezarri — Ezarpen modular gidaturako prompta (v1.2.0)
+### 2. Kita ezarri — Ezarpen modular gidaturako prompta (v1.4.0)
 
 ```text
 Nire beharretara egokitutako AA Lan-eremuaren Arkitektura ezarri nahi dut.
@@ -35,7 +35,7 @@ Galdetu zein maila modular ezarri nahi dudan, eta nire ekipotik ondorioztatu ezi
 ### 3. Bertsioa egiaztatu — Egiaztapen eta eguneratze segururako prompta
 
 ```text
-Egiaztatu https://elcordones.github.io/arquitectura-workspace-ia/VERSION.json eta alderatu nire instalazio lokalarekin.
+Egiaztatu https://elcordones.github.io/arquitectura-workspace-ia/VERSION.json eta alderatu nire instalazio lokalarekin (exekutatu scan_projects.py --version edo berrikusi kit_version WORKSPACE_INDEX.json fitxategian).
 Bertsio berri bat badago, irakurri novetats.md eta ACTUALITZACIO_IA.md, laburbildu aldaketak eta eskatu nire baieztapena scriptak eguneratu aurretik, nire profila, oharrak eta proiektuak bere horretan mantenduz.
 ```
 

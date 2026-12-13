@@ -36,12 +36,12 @@ Arkitektura hau eta gelako zein pribatutasuneko bere benetako beharrak Telegrame
 - De Haro, J. J. (2026). Memoria hedatua: ordenagailuko adimen artifizialeko agenteentzako memoria partekatua. https://jjdeharo.github.io/memoria-expandida/eu/
 - De Haro, J. J. (2026). AA sortzailea hezkuntza-zereginetan integratzeko esparrua (MIAE 2.1). https://jjdeharo.github.io/miae/eu/
 - Agentic AI Foundation. Proiektu-jarraibideetarako AGENTS.md estandar irekia. https://agents.md/
-- Anthropic (2026). Agenteentzako memoriaren eta testuinguru-ingeniaritzaren dokumentazioa. https://docs.anthropic.com/
+- Anthropic (2026). Agenteentzako memoriaren eta testuinguru-ingeniaritzaren dokumentazioa. https://code.claude.com/docs/en/memory
 
 ## Nola aipatu lan hau
 
 ```text
-Cordones, D. (2026). AA Lan-eremuaren Arkitektura: memoria mugatua, koordinatzaile determinista eta 3-2-1 DBEO babeskopia mahaigaineko agenteentzat (1.3.0 bertsioa). https://elcordones.github.io/arquitectura-workspace-ia/eu/
+Cordones, D. (2026). AA Lan-eremuaren Arkitektura: memoria mugatua, koordinatzaile determinista eta 3-2-1 DBEO babeskopia mahaigaineko agenteentzat (1.4.0 bertsioa). https://elcordones.github.io/arquitectura-workspace-ia/eu/
 ```
 
 ## Lizentzia irekiak eta tipografiak

@@ -36,12 +36,12 @@ This architecture and its real classroom and privacy requirements were actively 
 - De Haro, J. J. (2026). Expanded Memory: shared memory for desktop artificial intelligence agents. https://jjdeharo.github.io/memoria-expandida/en/
 - De Haro, J. J. (2026). Generative AI Integration Framework for Educational Tasks (MIAE 2.1). https://jjdeharo.github.io/miae/en/
 - Agentic AI Foundation. Open AGENTS.md standard for project instructions. https://agents.md/
-- Anthropic (2026). Memory and context engineering documentation for agents. https://docs.anthropic.com/
+- Anthropic (2026). Memory and context engineering documentation for agents. https://code.claude.com/docs/en/memory
 
 ## How to cite this work
 
 ```text
-Cordones, D. (2026). AI Workspace Architecture: bounded memory, deterministic coordinator, and GDPR 3-2-1 backup for desktop agents (version 1.3.0). https://elcordones.github.io/arquitectura-workspace-ia/en/
+Cordones, D. (2026). AI Workspace Architecture: bounded memory, deterministic coordinator, and GDPR 3-2-1 backup for desktop agents (version 1.4.0). https://elcordones.github.io/arquitectura-workspace-ia/en/
 ```
 
 ## Open licenses & typography

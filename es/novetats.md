@@ -8,6 +8,13 @@
 Consulta https://elcordones.github.io/arquitectura-workspace-ia/VERSION.json y https://elcordones.github.io/arquitectura-workspace-ia/es/novetats.md. Dime cuál es la última versión publicada, qué aporta respecto a mi configuración actual y si merece la pena actualizar mi script scan_projects.py o mis plantillas.
 ```
 
+## v1.4.0 (2026-12-13) — Endurecimiento de seguridad (revisión técnica), Coordinador multilingüe y cifrado rclone crypt
+
+- Endurecimiento de los scripts de sincronización (sync-windows.ps1 y sync-nas.sh): verificación obligatoria de core.excludesfile antes de cualquier commit, bloqueo de secretos en staging, clonación automática desde projects-map.json y subida de workspace-config en Windows.
+- Canal privado blindado: recomendación y guía de cifrado cliente con rclone crypt (cloud_crypt:), modo -Mode purge para borrados definitivos RGPD sin efecto bumerán, aclaración de copy --update vs bisync y patrones afinados y simétricos entre gitignore_global.txt y rclone-filter.txt.
+- Coordinador scan_projects.py v1.4.0 (--version y kit_version en JSON): parser multilingüe para los 5 idiomas, eliminación de falsos avisos en el Nivel 2 sin projects-map.json, indicador de error/timeout de Git (⚠️ Git?), aviso de commits posteriores a la última sesión documentada, enlaces Markdown codificados (%20) y techo adaptativo garantizado < 2.000 palabras en WORKSPACE_DASHBOARD.md.
+- Coherencia documental y maquetación: corrección CSS del salto de línea en .callout > strong, versiones unificadas en el kit y en el blueprint SVG, precisión de 4 archivos en 3 capas en el Nivel 1, matiz justo sobre Memoria expandida y enlace directo a la documentación de memoria de Anthropic (a partir de la revisión técnica de Juan José de Haro).
+
 ## v1.3.0 (2026-12-12) — Patrón _privada/PROJECT_STATUS.md, guía VPN móvil y buscador de transcripciones
 
 - Soporte para repositorios públicos (GitHub Pages) con _privada/PROJECT_STATUS.md: actualizados kit/scan_projects.py, kit/gitignore_global.txt, kit/rclone-filter.txt, kit/NOTES_INDEX_TEMPLATE.md y la 5.ª lección en producción en los 5 idiomas.

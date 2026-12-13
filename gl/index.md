@@ -10,7 +10,7 @@ Cando o volume medra ata decenas de proxectos reais —no meu caso, +50 proxecto
 
 Esta guía documenta unha arquitectura modular, probada en produción, contrastada coas comunidades docentes de Telegram ChatGPT-IA-edu e Vibe Coding Educativo, e agnóstica de ferramenta: podes aplicala con AGY CLI, Claude Code, Codex ou Gemini CLI adoptando só o nivel que realmente precises.
 
-> **Se non tes perfil técnico, comeza polo Nivel 1 (sen scripts nin servidor)** Non fai falta montar ningún NAS, nin instalar rclone, nin tocar scripts para tirarlle proveito. Se só queres que o teu axente non perda o fío dun curso ou dunhas cantas aplicacións de aula, comeza polo Nivel 1 (só 3 ficheiros de texto Markdown). Podes comprobar que nivel che convén nun minuto co test de autodiagnose de 7 preguntas.
+> **Se non tes perfil técnico, comeza polo Nivel 1 (sen scripts nin servidor)** Non fai falta montar ningún NAS, nin instalar rclone, nin tocar scripts para tirarlle proveito. Se só queres que o teu axente non perda o fío dun curso ou dunhas cantas aplicacións de aula, comeza polo Nivel 1 (só 4 ficheiros curtos de texto Markdown en 3 capas). Podes comprobar que nivel che convén nun minuto co test de autodiagnose de 7 preguntas.
 
 ## Comeza co teu axente en 1 clic
 
@@ -24,7 +24,7 @@ Audita o meu workspace actual EN MODO SÓ LECTURA (sen crear nin modificar ning�
 3) Valora de xeito honesto cal dos 4 niveis modulares me convén adoptar (Nivel 1, 2, 3 ou 4) e que partes NON preciso.
 ```
 
-### 2. Implantar o Kit — Prompt de implantación modular guiada (v1.2.0)
+### 2. Implantar o Kit — Prompt de implantación modular guiada (v1.4.0)
 
 ```text
 Quero implantar a Arquitectura de Workspace IA adaptada a min.
@@ -35,7 +35,7 @@ Pregúntame que nivel modular quero implantar e só os datos que non poidas dedu
 ### 3. Comprobar versión — Prompt de verificación e actualización segura
 
 ```text
-Comproba https://elcordones.github.io/arquitectura-workspace-ia/VERSION.json e compárao coa miña instalación local.
+Comproba https://elcordones.github.io/arquitectura-workspace-ia/VERSION.json e compárao coa miña instalación local (executa scan_projects.py --version ou revisa kit_version en WORKSPACE_INDEX.json).
 Se hai unha versión nova, le novetats.md e ACTUALITZACIO_IA.md, resúmeme os cambios e pídeme confirmación antes de actualizar scripts, conservando intactos o meu perfil, notas e proxectos.
 ```
 

@@ -21,9 +21,9 @@ Quan un apunt transversal creix més enllà de 5–8 línies, s'extreu a un fitx
 
 ## Rotació determinista vs «Agent del son» (dreaming nocturn)
 
-El model de Memòria expandida proposa un repàs diari amb IA que rellegeix converses i consolida les capes. És una idea excel·lent quan es combinen moltes converses informals.
+El model de Memòria expandida proposa un repàs diari amb IA que rellegeix converses, consolida les capes i mesura cada document amb objectius i límits de paraules. És una idea excel·lent quan es combinen moltes converses informals.
 
-En la nostra arquitectura orientem el manteniment de manera determinista i a cost zero de tokens: l'agent actualitza PROJECT_STATUS.md al tancament de sessió i scan_projects.py vigila automàticament si cap projecte supera les 2.000 paraules, destacant-lo a la pestanya Auditoria i afegint la instrucció de compactació al botó de prompt CLI. Tot queda sota supervisió humana directa.
+En la nostra arquitectura separem detecció i redacció: la vigilància i l'auditoria són deterministes a cost zero de tokens —scan_projects.py avisa automàticament a la pestanya Auditoria si cap projecte supera les 2.000 paraules o acumula commits posteriors a la darrera sessió documentada—, mentre que la compactació lossless en si també l'executa l'agent al tancament de sessió o amb el botó de prompt CLI, sempre sota supervisió humana directa.
 
 ## Cerca local sota demanda en transcripcions (transcript.jsonl)
 

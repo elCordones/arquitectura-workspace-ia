@@ -10,7 +10,7 @@ When volume grows to dozens of real-world projects—in my case, +50 active proj
 
 This guide documents a modular, production-tested architecture, refined with the Telegram teaching communities ChatGPT-IA-edu and Vibe Coding Educativo, and tool-agnostic: you can apply it with AGY CLI, Claude Code, Codex, or Gemini CLI and adopt only the level you actually need.
 
-> **Not from a technical background? Start with Level 1 (no scripts or server)** You don't need to set up a NAS, install rclone, or touch scripts to benefit from this. If you only want your agent to stop losing the thread of a course or a handful of classroom apps, start with Level 1 (just 3 Markdown text files). You can check which level suits you in 1 minute with the 7-question self-assessment quiz.
+> **Not from a technical background? Start with Level 1 (no scripts or server)** You don't need to set up a NAS, install rclone, or touch scripts to benefit from this. If you only want your agent to stop losing the thread of a course or a handful of classroom apps, start with Level 1 (just 4 short Markdown text files across 3 layers). You can check which level suits you in 1 minute with the 7-question self-assessment quiz.
 
 ## Get started with your agent in 1 click
 
@@ -24,7 +24,7 @@ Audit my current workspace IN READ-ONLY MODE (do not create or modify any files)
 3) Honestly assess which of the 4 modular levels makes sense for me (Level 1, 2, 3, or 4) and which parts I do NOT need.
 ```
 
-### 2. Deploy the Kit — Guided modular deployment prompt (v1.2.0)
+### 2. Deploy the Kit — Guided modular deployment prompt (v1.4.0)
 
 ```text
 I want to deploy the AI Workspace Architecture tailored to my setup.
@@ -35,7 +35,7 @@ Ask me which modular level I want to deploy and only ask for details you cannot 
 ### 3. Check version — Safe version check and update prompt
 
 ```text
-Check https://elcordones.github.io/arquitectura-workspace-ia/VERSION.json and compare it against my local installation.
+Check https://elcordones.github.io/arquitectura-workspace-ia/VERSION.json and compare it against my local installation (run scan_projects.py --version or inspect kit_version in WORKSPACE_INDEX.json).
 If a newer version exists, read novetats.md and ACTUALITZACIO_IA.md, summarize the changes for me, and ask for confirmation before updating scripts—keeping my profile, notes, and projects intact.
 ```
 

@@ -678,7 +678,7 @@
   .callout.terra { border-inline-start-color: var(--terra); background: var(--terra-soft); }
   .callout.green { border-inline-start-color: var(--green); background: var(--green-soft); }
   .callout.amber { border-inline-start-color: var(--amber); background: var(--amber-soft); }
-  .callout strong { display: block; margin-block-end: 0.25rem; }
+  .callout > strong { display: block; margin-block-end: 0.25rem; }
   .callout p:last-child { margin-block-end: 0; }
 
   .prompt-box {

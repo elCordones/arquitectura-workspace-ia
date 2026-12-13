@@ -8,6 +8,13 @@
 Consulta https://elcordones.github.io/arquitectura-workspace-ia/VERSION.json e https://elcordones.github.io/arquitectura-workspace-ia/gl/novetats.md. Dime cal é a última versión publicada, que achega respecto da miña configuración actual e se paga a pena actualizar o meu script scan_projects.py ou os meus modelos.
 ```
 
+## v1.4.0 (2026-12-13) — Endurecemento de seguridade (revisión técnica), Coordinador multilingüe e cifrado rclone crypt
+
+- Endurecemento dos scripts de sincronización (sync-windows.ps1 e sync-nas.sh): verificación obrigatoria de core.excludesfile antes de calquera commit, bloqueo de segredos en staging, clonación automática desde projects-map.json e subida de workspace-config en Windows.
+- Canle privada blindada: recomendación e guía de cifrado cliente con rclone crypt (cloud_crypt:), modo -Mode purge para borrados definitivos RGPD sen efecto búmerang, aclaración de copy --update vs bisync e patróns afinados e simétricos entre gitignore_global.txt e rclone-filter.txt.
+- Coordinador scan_projects.py v1.4.0 (--version e kit_version no JSON): parser multilingüe para os 5 idiomas, eliminación de falsos avisos no Nivel 2 sen projects-map.json, indicador de erro/timeout de Git (⚠️ Git?), aviso de commits posteriores á última sesión documentada, ligazóns Markdown codificadas (%20) e teito adaptativo garantido < 2.000 palabras en WORKSPACE_DASHBOARD.md.
+- Coherencia documental e maquetación: corrección CSS do salto de liña en .callout > strong, versións unificadas no kit e no blueprint SVG, precisión de 4 ficheiros en 3 capas no Nivel 1, matiz xusto sobre Memoria expandida e ligazón directa á documentación de memoria de Anthropic (a partir da revisión técnica de Juan José de Haro).
+
 ## v1.3.0 (2026-12-12) — Patrón _privada/PROJECT_STATUS.md, guía VPN móbil e buscador de transcricións
 
 - Soporte para repositorios públicos (GitHub Pages) con _privada/PROJECT_STATUS.md: actualizados kit/scan_projects.py, kit/gitignore_global.txt, kit/rclone-filter.txt, kit/NOTES_INDEX_TEMPLATE.md e a 5.ª lección en produción nos 5 idiomas.

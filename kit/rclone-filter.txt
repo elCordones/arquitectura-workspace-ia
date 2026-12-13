@@ -1,6 +1,8 @@
 # =====================================================================
 # rclone-filter.txt — Filtre ràpid per al Canal Privat (RGPD + Secrets)
-# Sincronitza només fitxers sensibles/privats, excloent codi i .git
+# Sincronitza només fitxers sensibles/privats, excloent codi i .git.
+# Recomanat sobre un remot xifrat client-side (rclone crypt: cloud_crypt:).
+# Nota: rclone.conf i les claus de crypt es desen en un gestor de contrasenyes.
 # =====================================================================
 
 - /.git/**
@@ -10,9 +12,21 @@
 - **/.venv/**
 - **/dist/**
 - **/build/**
+- **/.env.example
 
 + **/.env
 + **/.env.*
++ **/*.env
++ **/*.pem
++ **/*.key
++ **/*.pfx
++ **/secrets.*
++ **/*.secret
++ **/*secrets.json
++ **/*credentials.json
++ **/client_secret*.json
++ **/service-account*.json
++ **/oauth_creds.json
 + **/mcp_config.json
 + **/*.xlsx
 + **/*.xls

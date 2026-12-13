@@ -8,6 +8,13 @@
 Check https://elcordones.github.io/arquitectura-workspace-ia/VERSION.json and https://elcordones.github.io/arquitectura-workspace-ia/en/novetats.md. Tell me what the latest published version is, what it adds compared to my current setup, and whether it is worth updating my scan_projects.py script or my templates.
 ```
 
+## v1.4.0 (2026-12-13) — Security hardening (technical audit), multilingual Coordinator, and rclone crypt encryption
+
+- Hardened sync scripts (sync-windows.ps1 and sync-nas.sh): mandatory core.excludesfile verification before any commit, staged-secret blocker, automatic cloning from projects-map.json, and workspace-config push on Windows.
+- Hardened private channel: client-side encryption guidance with rclone crypt (cloud_crypt:), -Mode purge for permanent GDPR deletion without boomerang resurrection, copy --update vs bisync trade-offs, and refined symmetric patterns across gitignore_global.txt and rclone-filter.txt.
+- Coordinator scan_projects.py v1.4.0 (--version and kit_version in JSON): 5-language parser, noise-free Level 2 audit without projects-map.json, Git error/timeout indicator (⚠️ Git?), post-session commit alert, percent-encoded Markdown links (%20), and guaranteed adaptive < 2,000-word cap for WORKSPACE_DASHBOARD.md.
+- Documentation & layout polish: CSS fix for inline .callout > strong line breaks, unified versions across the kit and SVG blueprint, accurate 4-file / 3-layer Level 1 wording, fair nuance on Expanded Memory, and direct Anthropic memory documentation link (incorporating Juan José de Haro's technical review).
+
 ## v1.3.0 (2026-12-12) — _privada/PROJECT_STATUS.md pattern, mobile VPN guide, and transcript search script
 
 - Support for public repositories (GitHub Pages) with _privada/PROJECT_STATUS.md: updated kit/scan_projects.py, kit/gitignore_global.txt, kit/rclone-filter.txt, kit/NOTES_INDEX_TEMPLATE.md, and the 5th production lesson across all 5 languages.

@@ -42,7 +42,7 @@
   <circle cx="32" cy="32" r="3.6" fill="var(--terra)"/>
 </svg>
         <span>AI Workspace Architecture</span>
-        <span class="brand-ver">v1.3.0</span>
+        <span class="brand-ver">v1.4.0</span>
       </a>
       <div class="header-tools">
         <details class="nav-dropdown lang-dropdown" name="top-nav">
@@ -111,7 +111,7 @@
   <main id="main-content" class="page-main">
     
     <section class="hero">
-      <span class="eyebrow">WORKSPACE ENGINEERING · v1.3.0</span>
+      <span class="eyebrow">WORKSPACE ENGINEERING · v1.4.0</span>
       <h1>Workspace Architecture for AI Agents</h1>
       <p class="lead">How to move from isolated chats to governing 50+ projects across desktop, laptop, and a <a class="gloss-term" href="glossari.html#node-24-7" data-gloss="node-24-7">24/7 home node</a>: word-capped shared memory, a zero-dependency coordinator dashboard, and a GDPR-shielded <a class="gloss-term" href="glossari.html#rule-321" data-gloss="rule-321">3-2-1</a> backup setup.</p>
       <div class="cta-row">
@@ -142,7 +142,7 @@
   <rect x="0" y="0" width="920" height="390" rx="10" fill="url(#bp-grid)"/>
 
   <!-- Top architectural header bar -->
-  <text x="28" y="34" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--accent)" letter-spacing="1.2">BLUEPRINT · WORKSPACE ARCHITECTURE v1.0</text>
+  <text x="28" y="34" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--accent)" letter-spacing="1.2">BLUEPRINT · WORKSPACE ARCHITECTURE v1.4.0</text>
   <text x="892" y="34" text-anchor="end" font-family="var(--font-mono)" font-size="11" fill="var(--svg-muted)">AGY CLI · CLAUDE CODE · CODEX · GEMINI CLI</text>
   <line x1="28" y1="46" x2="892" y2="46" stroke="var(--border-default)" stroke-width="1"/>
 
@@ -233,7 +233,7 @@
       <p>Juan José de Haro's <strong>Expanded Memory</strong> ecosystem solved a fundamental problem: preventing agent amnesia on a computer by sharing profile, notes, and wiki across tools like Antigravity, Claude Code, or Codex.</p><p>When volume grows to dozens of real-world projects—in my case, <strong>+50 active projects</strong> spanning educational web apps, classroom games, home automation, and personal utilities built with <strong>Antigravity (<a class="gloss-term" href="glossari.html#cli-agent" data-gloss="cli-agent">AGY CLI</a>)</strong>—three new challenges emerge: status files ballooning to thousands of words, loss of global visibility across hundreds of pending tasks, and the critical risk of syncing machines without ever exposing school data (<a class="gloss-term" href="glossari.html#rgpd-firewall" data-gloss="rgpd-firewall">GDPR</a>) or private keys on GitHub.</p><p>This guide documents a modular, production-tested architecture, refined with the Telegram teaching communities <a href="https://t.me/ChatGPTedu" target="_blank" rel="noopener noreferrer">ChatGPT-IA-edu</a> and <a href="https://t.me/vceduca" target="_blank" rel="noopener noreferrer">Vibe Coding Educativo</a>, and <strong><a class="gloss-term" href="glossari.html#tool-agnostic" data-gloss="tool-agnostic">tool-agnostic</a></strong>: you can apply it with <strong>AGY CLI, Claude Code, Codex, or Gemini CLI</strong> and adopt only the level you actually need.</p>
       <div class="callout green">
         <strong>Not from a technical background? Start with Level 1 (no scripts or server)</strong>
-        <p>You don't need to set up a NAS, install <a class="gloss-term" href="glossari.html#rclone" data-gloss="rclone"><code>rclone</code></a>, or touch scripts to benefit from this. If you only want your agent to stop losing the thread of a course or a handful of classroom apps, start with <strong>Level 1</strong> (just 3 <a class="gloss-term" href="glossari.html#markdown" data-gloss="markdown">Markdown</a> text files). You can check which level suits you in 1 minute with the <a href="diagnostic.html">7-question self-assessment quiz</a>.</p>
+        <p>You don't need to set up a NAS, install <a class="gloss-term" href="glossari.html#rclone" data-gloss="rclone"><code>rclone</code></a>, or touch scripts to benefit from this. If you only want your agent to stop losing the thread of a course or a handful of classroom apps, start with <strong>Level 1</strong> (just 4 short <a class="gloss-term" href="glossari.html#markdown" data-gloss="markdown">Markdown</a> text files across 3 layers). You can check which level suits you in 1 minute with the <a href="diagnostic.html">7-question self-assessment quiz</a>.</p>
       </div>
     </section>
 
@@ -253,7 +253,7 @@ Audit my current workspace IN READ-ONLY MODE (do not create or modify any files)
 3) Honestly assess which of the 4 modular levels makes sense for me (Level 1, 2, 3, or 4) and which parts I do NOT need.</pre>
 </div></div><div class="tab-panel" role="tabpanel" id="panel-tab-install" aria-labelledby="btn-tab-install" hidden><div class="prompt-box">
   <div class="prompt-head">
-    <span class="prompt-title">Guided modular deployment prompt (v1.2.0)</span>
+    <span class="prompt-title">Guided modular deployment prompt (v1.4.0)</span>
     <button type="button" class="copy-btn" data-copy-target="pr-tab-install" data-copied="Copied!">Copy</button>
   </div>
   <pre class="prompt-body" id="pr-tab-install" tabindex="0">I want to deploy the AI Workspace Architecture tailored to my setup.
@@ -264,7 +264,7 @@ Ask me which modular level I want to deploy and only ask for details you cannot 
     <span class="prompt-title">Safe version check and update prompt</span>
     <button type="button" class="copy-btn" data-copy-target="pr-tab-update" data-copied="Copied!">Copy</button>
   </div>
-  <pre class="prompt-body" id="pr-tab-update" tabindex="0">Check https://elcordones.github.io/arquitectura-workspace-ia/VERSION.json and compare it against my local installation.
+  <pre class="prompt-body" id="pr-tab-update" tabindex="0">Check https://elcordones.github.io/arquitectura-workspace-ia/VERSION.json and compare it against my local installation (run scan_projects.py --version or inspect kit_version in WORKSPACE_INDEX.json).
 If a newer version exists, read novetats.md and ACTUALITZACIO_IA.md, summarize the changes for me, and ask for confirmation before updating scripts—keeping my profile, notes, and projects intact.</pre>
 </div></div>
     </section>
@@ -305,7 +305,7 @@ If a newer version exists, read novetats.md and ACTUALITZACIO_IA.md, summarize t
         <a href="credits.html#privacitat">Privacy</a>
         <a href="index.md">This page in Markdown</a>
         <a href="../LLMS.md">Agent index (LLMS.md)</a>
-        <a href="../VERSION.json">VERSION.json (v1.3.0)</a>
+        <a href="../VERSION.json">VERSION.json (v1.4.0)</a>
       </nav>
     </div>
   </footer>

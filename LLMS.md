@@ -1,6 +1,6 @@
 # Arquitectura de Workspace IA — Índex per a Agents d'IA (LLMS.md)
 
-> **Versió:** `1.3.0` (2026-12-12) · **Autor:** David Cordones · **Codi:** GNU AGPL v3 · **Contingut:** CC BY-SA 4.0 · **MIAE 2.1:** Nivell 4 (arquitectura i codi) / Nivell 5 (traduccions ES/GL/EU/EN)
+> **Versió:** `1.4.0` (2026-12-13) · **Autor:** David Cordones · **Codi:** GNU AGPL v3 · **Contingut:** CC BY-SA 4.0 · **MIAE 2.1:** Nivell 4 (arquitectura i codi) / Nivell 5 (traduccions ES/GL/EU/EN)
 > **Web:** https://elcordones.github.io/arquitectura-workspace-ia/
 > **Control de versió JSON:** https://elcordones.github.io/arquitectura-workspace-ia/VERSION.json
 > **Kit replicable (.zip):** https://elcordones.github.io/arquitectura-workspace-ia/kit/arquitectura-workspace-ia-kit.zip
@@ -18,7 +18,7 @@ Aquesta arquitectura resol la gestió sostenible de desenes de projectes multi-e
    - Genera `WORKSPACE_INDEX.json`, `WORKSPACE_DASHBOARD.md` (< 2.000 paraules, mapa global per a consultes de l'agent) i `WORKSPACE_DASHBOARD.html` (4 pestanyes, semàfor Git, auditoria del sostre de 2.000 paraules i botó de prompt CLI).
 3. **Nivell 3 — Sincronització Híbrida i Blindatge RGPD (Doble Canal)**:
    - Canal A (Codi, perfil, notes i skills): Git + GitHub Privat (o GitLab/Gitea) amb `projects-map.json`.
-   - Canal B (Secrets `.env`, `mcp_config.json` i dades sensibles/RGPD `.xlsx`/`.csv`/`.db`): bloquejats a Git amb `.gitignore_global` i replicats via `rclone` (`rclone-filter.txt`) cap a núvol privat (recomanat Client ID OAuth propi o Nextcloud/S3).
+   - Canal B (Secrets `.env`, `mcp_config.json`, `*.pem`/`*.key` i dades sensibles/RGPD `.xlsx`/`.csv`/`.db`): bloquejats a Git amb `.gitignore_global` (verificat obligatòriament pels scripts abans de fer commit) i replicats via `rclone` (`rclone-filter.txt`) cap a un remot xifrat client-side (`rclone crypt`, recomanat) o servidor privat Nextcloud/WebDAV/S3.
 4. **Nivell 4 — Ecosistema 3-2-1 amb Node 24/7**:
    - Execució automàtica cada 15 minuts (`kit/sync-nas.sh`) en un NAS domèstic (Synology/QNAP/TrueNAS amb snapshots Btrfs/ZFS), Mini-PC Linux/Proxmox o Raspberry Pi 4/5 amb SSD.
 
@@ -31,7 +31,7 @@ Cada idioma (`ca`, `es`, `gl`, `eu`, `en`) disposa de:
 - `/{lang}/diagnostic.md` — Qüestionari d'autodiagnosi (7 preguntes) i 4 prompts estàndard
 - `/{lang}/glossari.md` — Glossari multinivell de 33 termes del corpus (definició planera + aplicació a l'arquitectura)
 - `/{lang}/maduresa.md` — Procés evolutiu i matriu honesta de maduresa per component
-- `/{lang}/novetats.md` — Registre de versions (`v1.3.0`) i actualització segura
+- `/{lang}/novetats.md` — Registre de versions (`v1.4.0`) i actualització segura
 - `/{lang}/credits.md` — Autoria, declaració MIAE 2.1 per components, comunitats docents, citació, llicències i privacitat zero-rastreig
 
 ## Fitxers del Kit (`kit/`)

@@ -19,7 +19,7 @@ En mi entorno en producción utilizo un NAS doméstico Synology con Docker y sna
 | Raspberry Pi 4 / 5 con SSD USB o NVMe | ~3–6 W · ~80–130 € | Consumo mínimo 24/7, suficiente de sobra para Git + rclone + Coordinador cada 15 min. | Opción más económica y compacta para tener copia desatendida continua. |
 | Sin servidor 24/7 (solo PC + Portátil) | 0 € extra | Cero mantenimiento de servidor: el script en 1 clic sincroniza al cambiar de equipo. | Ideal en el Nivel 3 si ya tienes suficiente seguridad con PC + Portátil + GitHub + Nube. |
 
-## 5 lecciones reales aprendidas en producción
+## 7 lecciones y garantías de seguridad en producción
 
 ### Nunca clientes de carpeta sobre .git
 
@@ -40,4 +40,12 @@ El client_id compartido de Google Drive en rclone se retira en 2026. Conviene cr
 ### Repositorios públicos sin exponer notas internas (_privada/PROJECT_STATUS.md)
 
 Cuando publicas un proyecto en GitHub Pages, quizá no quieras exponer la hoja de ruta interna ni el histórico de sesiones. Guardando el estado dentro de _privada/PROJECT_STATUS.md (ignorado globalmente por Git e incluido en rclone-filter.txt), el repositorio público queda limpio y scan_projects.py sigue indexando el proyecto con normalidad.
+
+### Cifrado cliente con rclone crypt y excepciones locales (!dades_exemple.csv)
+
+Un rclone copy simple sobre una nube comercial depende del cifrado del proveedor. Para datos escolares (RGPD) o secretos, envuelve el remoto con rclone crypt (cloud_crypt:) para que contenido y nombres de archivo salgan cifrados de tu equipo (y guarda rclone.conf + claves en un gestor de contraseñas). Si un proyecto necesita subir un CSV de muestra no sensible a Git, añade !dades_exemple.csv en el .gitignore local del proyecto, que tiene prioridad sobre la lista global.
+
+### Borrado definitivo RGPD y cambios simultáneos (copy --update vs bisync)
+
+Los scripts usan rclone copy --update por defecto para que una carpeta vacía nunca borre la nube por error. Esto exige dos precauciones: sincronizar antes de editar el mismo archivo sensible en un segundo equipo (se conserva la fecha más reciente) y usar -Mode purge -PurgeRelativePath (o rclone deletefile + borrado en cada equipo) para suprimir definitivamente datos personales sin efecto bumerán. Quien necesite propagación automática de borrados y gestión de conflictos puede optar por rclone bisync.
 

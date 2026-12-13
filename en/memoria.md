@@ -21,9 +21,9 @@ Whenever a cross-project note grows past 5–8 lines, it is moved into its own f
 
 ## Deterministic rotation vs "Sleep Agent" (overnight dreaming)
 
-The Expanded Memory model proposes a daily AI review that re-reads conversations and consolidates layers. It is an excellent approach when combining many informal chats.
+The Expanded Memory model proposes a daily AI review that re-reads conversations, consolidates layers, and tracks word targets and ceilings per document. It is an excellent approach when combining many informal chats.
 
-In our architecture, we keep maintenance deterministic with zero token cost: the agent updates PROJECT_STATUS.md at session wrap-up, and scan_projects.py automatically watches for any project exceeding 2,000 words, flagging it in the Audit tab and appending the compaction instruction to the CLI prompt button. Everything stays under direct human oversight.
+In our architecture, we split detection from editing: monitoring and auditing are deterministic at zero token cost—scan_projects.py automatically flags projects in the Audit tab when they exceed 2,000 words or have commits newer than the latest documented session—while the lossless compaction itself is still carried out by the agent at session wrap-up or via the CLI prompt button, always under direct human oversight.
 
 ## On-demand local search across transcripts (transcript.jsonl)
 

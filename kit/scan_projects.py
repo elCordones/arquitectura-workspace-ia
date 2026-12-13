@@ -12,14 +12,17 @@ import json
 import os
 import re
 import subprocess
+import urllib.parse
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 
+KIT_VERSION = "1.4.0"
 EXCLUDED_DIRS = {"workspace-config", ".git", ".vscode", ".idea", "node_modules"}
 CATEGORIES = ("EDU", "JOC", "NAS", "PERS")
 MAX_STATUS_WORDS = 2000
+MAX_DASHBOARD_WORDS = 1900
 
 
 def detect_workspace_root(cli_root: Optional[str] = None) -> Path:
@@ -36,8 +39,8 @@ def detect_workspace_root(cli_root: Optional[str] = None) -> Path:
     return Path.cwd()
 
 
-def load_projects_map(root: Path) -> Dict[str, str]:
-    """Retorna un diccionari {nom_carpeta: github_url} des de projects-map.json."""
+def load_projects_map(root: Path) -> Tuple[Dict[str, str], bool]:
+    """Retorna ({nom_carpeta: github_url}, existeix_fitxer) des de projects-map.json."""
     map_candidates = [
         root / "workspace-config" / "config" / "projects-map.json",
         root.parent / "workspace-config" / "config" / "projects-map.json",
@@ -47,10 +50,10 @@ def load_projects_map(root: Path) -> Dict[str, str]:
             try:
                 raw = map_path.read_text(encoding="utf-8-sig")
                 data = json.loads(raw)
-                return {folder: url for url, folder in data.items()}
+                return {folder: url for url, folder in data.items()}, True
             except Exception:
-                return {}
-    return {}
+                return {}, True
+    return {}, False
 
 
 def load_extra_projects(root: Path) -> List[Dict[str, Any]]:
@@ -96,7 +99,14 @@ def find_status_file(project_dir: Path) -> Tuple[Optional[Path], bool]:
 
 
 def get_git_info(project_dir: Path) -> Dict[str, Any]:
-    info: Dict[str, Any] = {"last_date": None, "dirty_count": 0, "ahead": 0, "behind": 0, "recent_commits": []}
+    info: Dict[str, Any] = {
+        "last_date": None,
+        "dirty_count": 0,
+        "ahead": 0,
+        "behind": 0,
+        "recent_commits": [],
+        "git_error": None,
+    }
     if not (project_dir / ".git").exists():
         return info
     try:
@@ -108,6 +118,8 @@ def get_git_info(project_dir: Path) -> Dict[str, Any]:
         )
         if res.returncode == 0 and res.stdout.strip():
             info["last_date"] = res.stdout.strip()
+    except subprocess.TimeoutExpired:
+        info["git_error"] = "timeout"
     except Exception:
         pass
     try:
@@ -124,6 +136,8 @@ def get_git_info(project_dir: Path) -> Dict[str, Any]:
                 if "|" in ln:
                     dt, msg = ln.split("|", 1)
                     info["recent_commits"].append({"date": dt.strip(), "msg": msg.strip()})
+    except subprocess.TimeoutExpired:
+        info["git_error"] = info["git_error"] or "timeout"
     except Exception:
         pass
     try:
@@ -133,10 +147,15 @@ def get_git_info(project_dir: Path) -> Dict[str, Any]:
             text=True,
             timeout=3,
         )
-        if st.returncode == 0 and st.stdout.strip():
-            info["dirty_count"] = len([ln for ln in st.stdout.splitlines() if ln.strip()])
+        if st.returncode == 0:
+            if st.stdout.strip():
+                info["dirty_count"] = len([ln for ln in st.stdout.splitlines() if ln.strip()])
+        else:
+            info["git_error"] = "error"
+    except subprocess.TimeoutExpired:
+        info["git_error"] = "timeout"
     except Exception:
-        pass
+        info["git_error"] = "error"
     try:
         ab = subprocess.run(
             ["git", "-C", str(project_dir), "rev-list", "--left-right", "--count", "@{u}...HEAD"],
@@ -160,6 +179,10 @@ def compute_health_issues(
     parsed: Dict[str, Any],
     github_url: str,
     local_only: bool = False,
+    has_projects_map: bool = True,
+    git_error: Optional[str] = None,
+    git_date: Optional[str] = None,
+    last_session: Optional[str] = None,
 ) -> List[str]:
     """Comprova el compliment de les directrius GEMINI.md i de sincronització."""
     issues: List[str] = []
@@ -175,9 +198,15 @@ def compute_health_issues(
             issues.append(
                 f"PROJECT_STATUS massa llarg ({word_count} paraules > {MAX_STATUS_WORDS}; arxivar històric a HISTORIC_SESSIONS.md)"
             )
+        if last_session and git_date and git_date > last_session:
+            issues.append(
+                f"Commits posteriors ({git_date}) a la darrera sessió anotada ({last_session})"
+            )
     if not (project_dir / "README.md").is_file():
         issues.append("Sense README.md")
-    if not local_only:
+    if git_error:
+        issues.append(f"No s'ha pogut consultar Git ({git_error})")
+    if has_projects_map and not local_only:
         if not (project_dir / ".git").exists():
             issues.append("Sense repositori Git")
         if not github_url:
@@ -206,7 +235,12 @@ def parse_status_markdown(md_path: Path, is_project_status: bool) -> Dict[str, A
 
     last_session = None
     date_match = re.search(
-        r"(?:Darrera sessió|Data del checkpoint|Última actualització)\s*\*?\*?\s*:\s*\*?\*?\s*(\d{4}-\d{2}-\d{2})",
+        r"(?:Darrera sessió|Data del checkpoint|Última actualització|"
+        r"Última sesión|Fecha del checkpoint|Última actualización|"
+        r"Data do checkpoint|"
+        r"Azken saioa|Kontrol-puntuaren data|Azken eguneratzea|"
+        r"Latest session|Last session|Checkpoint date|Last updated)"
+        r"\s*\*?\*?\s*:\s*\*?\*?\s*(\d{4}-\d{2}-\d{2})",
         content,
         re.IGNORECASE,
     )
@@ -215,13 +249,14 @@ def parse_status_markdown(md_path: Path, is_project_status: bool) -> Dict[str, A
 
     estat_general = ""
     estat_match = re.search(
-        r"-\s*\*\*Estat\s+general\s*:?\*\*\s*:?\s*(.+)",
+        r"-\s*\*\*(?:Estat\s+general|Estado\s+general|Estado\s+xeral|"
+        r"Egoera\s+orokorra|Overall\s+status|General\s+status)\s*:?\*\*\s*:?\s*(.+)",
         content,
         re.IGNORECASE,
     )
     if not estat_match:
         estat_match = re.search(
-            r"-\s*\*\*Objectiu\s*:?\*\*\s*:?\s*(.+)",
+            r"-\s*\*\*(?:Objectiu|Objetivo|Obxectivo|Helburua|Objective|Goal)\s*:?\*\*\s*:?\s*(.+)",
             content,
             re.IGNORECASE,
         )
@@ -237,7 +272,12 @@ def parse_status_markdown(md_path: Path, is_project_status: bool) -> Dict[str, A
 
     checkpoint_lines: List[str] = []
     cp_match = re.search(
-        r"-\s*\*\*(?:Punt exacte on ens hem quedat|Següent objectiu immediat|Pròxim pas immediat|Checkpoint)(?:\s*\([^)]*\))?\s*:?\*\*\s*:?\s*(.*?)(?=\n-\s*\*\*|\n##|\Z)",
+        r"-\s*\*\*(?:Punt exacte on ens hem quedat|Següent objectiu immediat|Pròxim pas immediat|Checkpoint|"
+        r"Punto exacto donde nos quedamos|Punto exacto en el que nos quedamos|Siguiente objetivo inmediato|"
+        r"Punto exacto onde quedamos|Seguinte obxectivo inmediato|"
+        r"Gelditu garen puntu zehatza|Hurrengo helburu berehalakoa|Kontrol-puntua|"
+        r"Exact checkpoint where we stopped|Exact point where we left off|Where we left off|Next immediate step)"
+        r"(?:\s*\([^)]*\))?\s*:?\*\*\s*:?\s*(.*?)(?=\n-\s*\*\*|\n##|\Z)",
         content,
         re.IGNORECASE | re.DOTALL,
     )
@@ -282,7 +322,7 @@ def classify_activity(date_str: Optional[str], today: datetime) -> str:
 
 def scan_workspace(root: Path) -> Dict[str, Any]:
     today = datetime.now()
-    projects_map = load_projects_map(root)
+    projects_map, has_projects_map = load_projects_map(root)
     projects: List[Dict[str, Any]] = []
 
     dirs = sorted(
@@ -327,7 +367,17 @@ def scan_workspace(root: Path) -> Dict[str, Any]:
 
         rel_status = os.path.relpath(status_path, root).replace("\\", "/") if status_path else None
         github_url = projects_map.get(proj_name, "") or projects_map.get(d.name, "")
-        health_issues = compute_health_issues(d, has_ps, parsed, github_url, local_only=local_only)
+        health_issues = compute_health_issues(
+            d,
+            has_ps,
+            parsed,
+            github_url,
+            local_only=local_only,
+            has_projects_map=has_projects_map,
+            git_error=git_info["git_error"],
+            git_date=git_date,
+            last_session=parsed.get("last_session"),
+        )
         status_words = parsed.get("word_count", 0) if has_ps else 0
 
         projects.append(
@@ -346,6 +396,7 @@ def scan_workspace(root: Path) -> Dict[str, Any]:
                 "git_dirty": git_info["dirty_count"],
                 "git_ahead": git_info["ahead"],
                 "git_behind": git_info["behind"],
+                "git_error": git_info["git_error"],
                 "recent_commits": git_info["recent_commits"],
                 "health_issues": health_issues,
                 "estat_general": parsed.get("estat_general", ""),
@@ -374,6 +425,7 @@ def scan_workspace(root: Path) -> Dict[str, Any]:
         "total_pending_tasks": sum(p["pending_count"] for p in projects),
         "recent_projects": sum(1 for p in projects if p["activity_level"] == "recent"),
         "dirty_projects": sum(1 for p in projects if p["git_dirty"] > 0 or p["git_ahead"] > 0 or p["git_behind"] > 0),
+        "git_error_projects": sum(1 for p in projects if p.get("git_error")),
         "health_issues_projects": sum(1 for p in projects if p["health_issues"]),
         "over_word_limit_projects": sum(1 for p in projects if p["status_words"] > MAX_STATUS_WORDS),
         "transverse_memory_words": transverse_words,
@@ -385,6 +437,7 @@ def scan_workspace(root: Path) -> Dict[str, Any]:
     }
 
     return {
+        "kit_version": KIT_VERSION,
         "generated_at": today.strftime("%Y-%m-%d %H:%M"),
         "workspace_root": str(root),
         "summary": summary,
@@ -392,11 +445,16 @@ def scan_workspace(root: Path) -> Dict[str, Any]:
     }
 
 
-def render_markdown(index_data: Dict[str, Any]) -> str:
+def _build_markdown_doc(
+    index_data: Dict[str, Any],
+    max_chars: int = 130,
+    compact_paused: bool = False,
+) -> str:
     s = index_data["summary"]
     projects = index_data["projects"]
+    ver = index_data.get("kit_version", KIT_VERSION)
     lines = [
-        "# 🧭 Coordinador del Workspace IA",
+        f"# 🧭 Coordinador del Workspace IA (v{ver})",
         "",
         f"> **Actualitzat:** `{index_data['generated_at']}` · **Projectes:** `{s['total_projects']}` · "
         f"**Amb `PROJECT_STATUS.md`:** `{s['with_project_status']}` · **Tasques pendents `[ ]`:** `{s['total_pending_tasks']}` · "
@@ -413,19 +471,52 @@ def render_markdown(index_data: Dict[str, Any]) -> str:
         cat_projects.sort(key=lambda x: (x["last_activity"] or "", x["pending_count"]), reverse=True)
         lines.append(f"## {cat} ({len(cat_projects)})")
         lines.append("")
-        lines.append("| Estat | Projecte | Última activitat | Pendents | Resum / Checkpoint |")
-        lines.append("| :---: | :--- | :---: | :---: | :--- |")
-        for p in cat_projects:
-            b = badges.get(p["activity_level"], "⚪")
-            name_cell = f"[{p['name']}]({p['status_file']})" if p["status_file"] else p["name"]
-            if not p["has_project_status"]:
-                name_cell += " *(sense `PROJECT_STATUS.md`)*"
-            resum = p["checkpoint"] or p["estat_general"] or "—"
-            if len(resum) > 130:
-                resum = resum[:127] + "..."
-            resum = resum.replace("|", "\\|")
+        shown = cat_projects
+        collapsed_count = 0
+        if compact_paused:
+            shown = [
+                p for p in cat_projects
+                if p["activity_level"] != "paused"
+                or p["pending_count"] > 0
+                or p["git_dirty"] > 0
+                or p.get("git_error")
+            ]
+            collapsed_count = len(cat_projects) - len(shown)
+
+        if shown:
+            if max_chars > 0:
+                lines.append("| Estat | Projecte | Última activitat | Pendents | Resum / Checkpoint |")
+                lines.append("| :---: | :--- | :---: | :---: | :--- |")
+            else:
+                lines.append("| Estat | Projecte | Última activitat | Pendents |")
+                lines.append("| :---: | :--- | :---: | :---: |")
+            for p in shown:
+                b = badges.get(p["activity_level"], "⚪")
+                if p["status_file"]:
+                    encoded = urllib.parse.quote(p["status_file"], safe="/")
+                    name_cell = f"[{p['name']}]({encoded})"
+                else:
+                    name_cell = p["name"]
+                if not p["has_project_status"]:
+                    name_cell += " *(sense `PROJECT_STATUS.md`)*"
+                if p.get("git_error"):
+                    name_cell += " *(⚠️ Git?)*"
+                if max_chars > 0:
+                    resum = p["checkpoint"] or p["estat_general"] or "—"
+                    if len(resum) > max_chars:
+                        resum = resum[: max(1, max_chars - 3)].rstrip() + "..."
+                    resum = resum.replace("|", "\\|")
+                    lines.append(
+                        f"| {b} | {name_cell} | `{p['last_activity'] or '-'}` | `{p['pending_count']}` | {resum} |"
+                    )
+                else:
+                    lines.append(
+                        f"| {b} | {name_cell} | `{p['last_activity'] or '-'}` | `{p['pending_count']}` |"
+                    )
+        if collapsed_count > 0:
+            lines.append("")
             lines.append(
-                f"| {b} | {name_cell} | `{p['last_activity'] or '-'}` | `{p['pending_count']}` | {resum} |"
+                f"- *+ {collapsed_count} projectes pausats sense tasques pendents (vegeu `WORKSPACE_INDEX.json`)*"
             )
         lines.append("")
 
@@ -438,6 +529,19 @@ def render_markdown(index_data: Dict[str, Any]) -> str:
         lines.append("")
 
     return "\n".join(lines)
+
+
+def render_markdown(index_data: Dict[str, Any]) -> str:
+    """Genera WORKSPACE_DASHBOARD.md mantenint-lo sempre per sota de MAX_DASHBOARD_WORDS (< 2.000)."""
+    for max_chars in (130, 95, 65, 40, 20, 0):
+        doc = _build_markdown_doc(index_data, max_chars=max_chars, compact_paused=False)
+        if len(doc.split()) <= MAX_DASHBOARD_WORDS:
+            return doc
+    for max_chars in (40, 20, 0):
+        doc = _build_markdown_doc(index_data, max_chars=max_chars, compact_paused=True)
+        if len(doc.split()) <= MAX_DASHBOARD_WORDS:
+            return doc
+    return _build_markdown_doc(index_data, max_chars=0, compact_paused=True)
 
 
 def render_html(index_data: Dict[str, Any]) -> str:
@@ -722,7 +826,7 @@ def render_html(index_data: Dict[str, Any]) -> str:
 <body>
   <header>
     <div class="top-row">
-      <h1>🧭 Coordinador del Workspace IA</h1>
+      <h1>🧭 Coordinador del Workspace IA <span class="meta" style="font-weight:500;">v{KIT_VERSION}</span></h1>
       <div class="meta">Actualitzat: {generated_at}<span id="stale-wrap"></span></div>
     </div>
   </header>
@@ -788,11 +892,16 @@ def render_html(index_data: Dict[str, Any]) -> str:
     const isPrio = (t) => /\b(PRIORITARI|URGENT|CRÍTIC|CRITIC|IMPORTANT)\b|⚠️/i.test(t || "");
 
     function gitBadgeHtml(p) {{
+      const out = [];
+      if (p.git_error) {{
+        out.push(`<span class="missing-tag" title="No s'ha pogut consultar l'estat de Git (${{esc(p.git_error)}})">⚠️ Git?</span>`);
+      }}
       const parts = [];
       if (p.git_dirty > 0) parts.push(`🔀 ${{p.git_dirty}}`);
       if (p.git_ahead > 0) parts.push(`⬆️ ${{p.git_ahead}}`);
       if (p.git_behind > 0) parts.push(`⬇️ ${{p.git_behind}}`);
-      return parts.length ? `<span class="git-tag" title="Estat Git">${{parts.join(" ")}}</span>` : "";
+      if (parts.length) out.push(`<span class="git-tag" title="Estat Git">${{parts.join(" ")}}</span>`);
+      return out.join(" ");
     }}
 
     function progressHtml(p) {{
@@ -1052,6 +1161,7 @@ def render_html(index_data: Dict[str, Any]) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Indexador i coordinador de projectes AGY.")
+    parser.add_argument("--version", action="version", version=f"scan_projects.py {KIT_VERSION}")
     parser.add_argument("--root", help="Ruta arrel del workspace (per defecte autodetectada).")
     parser.add_argument("--out-dir", help="Directori de sortida (per defecte <root>).")
     args = parser.parse_args()

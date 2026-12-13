@@ -7,6 +7,8 @@ per adaptar-se automaticament a mode clar i fosc, amb etiquetes localitzades en 
 from html import escape
 from typing import Dict
 
+from shell import VERSION
+
 
 def _e(s: str) -> str:
     return escape(s or "")
@@ -42,7 +44,7 @@ def svg_hero_blueprint(lbl: Dict[str, str]) -> str:
   <rect x="0" y="0" width="920" height="390" rx="10" fill="url(#bp-grid)"/>
 
   <!-- Top architectural header bar -->
-  <text x="28" y="34" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--accent)" letter-spacing="1.2">BLUEPRINT · WORKSPACE ARCHITECTURE v1.0</text>
+  <text x="28" y="34" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--accent)" letter-spacing="1.2">BLUEPRINT · WORKSPACE ARCHITECTURE v{VERSION}</text>
   <text x="892" y="34" text-anchor="end" font-family="var(--font-mono)" font-size="11" fill="var(--svg-muted)">AGY CLI · CLAUDE CODE · CODEX · GEMINI CLI</text>
   <line x1="28" y1="46" x2="892" y2="46" stroke="var(--border-default)" stroke-width="1"/>
 

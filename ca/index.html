@@ -42,7 +42,7 @@
   <circle cx="32" cy="32" r="3.6" fill="var(--terra)"/>
 </svg>
         <span>Arquitectura de Workspace IA</span>
-        <span class="brand-ver">v1.3.0</span>
+        <span class="brand-ver">v1.4.0</span>
       </a>
       <div class="header-tools">
         <details class="nav-dropdown lang-dropdown" name="top-nav">
@@ -111,7 +111,7 @@
   <main id="main-content" class="page-main">
     
     <section class="hero">
-      <span class="eyebrow">ENGINYERIA DE WORKSPACE · v1.3.0</span>
+      <span class="eyebrow">ENGINYERIA DE WORKSPACE · v1.4.0</span>
       <h1>Arquitectura de Workspace per a Agents d&#x27;IA</h1>
       <p class="lead">Com passar de converses aïllades a governar més de 50 projectes entre sobretaula, portàtil i <a class="gloss-term" href="glossari.html#node-24-7" data-gloss="node-24-7">node domèstic 24/7</a>: memòria compartida amb <a class="gloss-term" href="glossari.html#bounded-memory" data-gloss="bounded-memory">sostre de paraules</a>, tauler coordinador sense dependències i còpia <a class="gloss-term" href="glossari.html#rule-321" data-gloss="rule-321">3-2-1</a> blindada per a dades sensibles (<a class="gloss-term" href="glossari.html#rgpd-firewall" data-gloss="rgpd-firewall">RGPD</a>).</p>
       <div class="cta-row">
@@ -142,7 +142,7 @@
   <rect x="0" y="0" width="920" height="390" rx="10" fill="url(#bp-grid)"/>
 
   <!-- Top architectural header bar -->
-  <text x="28" y="34" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--accent)" letter-spacing="1.2">BLUEPRINT · WORKSPACE ARCHITECTURE v1.0</text>
+  <text x="28" y="34" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--accent)" letter-spacing="1.2">BLUEPRINT · WORKSPACE ARCHITECTURE v1.4.0</text>
   <text x="892" y="34" text-anchor="end" font-family="var(--font-mono)" font-size="11" fill="var(--svg-muted)">AGY CLI · CLAUDE CODE · CODEX · GEMINI CLI</text>
   <line x1="28" y1="46" x2="892" y2="46" stroke="var(--border-default)" stroke-width="1"/>
 
@@ -233,7 +233,7 @@
       <p>L'ecosistema de <strong>Memòria expandida</strong> de Juan José de Haro va resoldre un problema fonamental: evitar l'amnèsia dels agents dins d'un ordinador compartint perfil, notes i wiki entre eines com Antigravity, Claude Code o Codex.</p><p>Quan el volum creix fins a desenes de projectes reals —en el meu cas, <strong>+50 projectes actius</strong> entre aplicacions educatives, jocs d'aula, automatització domèstica i utilitats personals treballant amb <strong>Antigravity (<a class="gloss-term" href="glossari.html#cli-agent" data-gloss="cli-agent">AGY CLI</a>)</strong>—, apareixen tres reptes nous: fitxers d'estat que s'inflen fins a milers de paraules, pèrdua de visibilitat global sobre centenars de tasques pendents i el risc crític de sincronitzar equips sense exposar mai dades escolars (RGPD) ni claus privades a GitHub.</p><p>Aquesta guia documenta una arquitectura modular, provada en producció, contrastada amb les comunitats docents de Telegram <a href="https://t.me/ChatGPTedu" target="_blank" rel="noopener noreferrer">ChatGPT-IA-edu</a> i <a href="https://t.me/vceduca" target="_blank" rel="noopener noreferrer">Vibe Coding Educativo</a>, i <strong><a class="gloss-term" href="glossari.html#tool-agnostic" data-gloss="tool-agnostic">agnòstica d'eina</a></strong>: pots aplicar-la amb <strong>AGY CLI, Claude Code, Codex o Gemini CLI</strong> adoptant només el nivell que realment necessitis.</p>
       <div class="callout green">
         <strong>Si no tens perfil tècnic, comença pel Nivell 1 (sense scripts ni servidor)</strong>
-        <p>No cal muntar cap NAS, ni instal·lar <a class="gloss-term" href="glossari.html#rclone" data-gloss="rclone"><code>rclone</code></a>, ni tocar scripts per treure'n profit. Si només vols que el teu agent no perdi el fil d'un curs o d'unes quantes aplicacions d'aula, comença pel <strong>Nivell 1</strong> (només 3 fitxers de text <a class="gloss-term" href="glossari.html#markdown" data-gloss="markdown">Markdown</a>). Pots comprovar quin nivell et convé en 1 minut amb el <a href="diagnostic.html">test d'autodiagnosi de 7 preguntes</a>.</p>
+        <p>No cal muntar cap NAS, ni instal·lar <a class="gloss-term" href="glossari.html#rclone" data-gloss="rclone"><code>rclone</code></a>, ni tocar scripts per treure'n profit. Si només vols que el teu agent no perdi el fil d'un curs o d'unes quantes aplicacions d'aula, comença pel <strong>Nivell 1</strong> (només 4 fitxers curts de text <a class="gloss-term" href="glossari.html#markdown" data-gloss="markdown">Markdown</a> en 3 capes). Pots comprovar quin nivell et convé en 1 minut amb el <a href="diagnostic.html">test d'autodiagnosi de 7 preguntes</a>.</p>
       </div>
     </section>
 
@@ -253,7 +253,7 @@ Audita el meu workspace actual EN MODE NOMÉS LECTURA (sense crear ni modificar 
 3) Valora de manera honesta quin dels 4 nivells modulars em convé adoptar (Nivell 1, 2, 3 o 4) i quines parts NO em calen.</pre>
 </div></div><div class="tab-panel" role="tabpanel" id="panel-tab-install" aria-labelledby="btn-tab-install" hidden><div class="prompt-box">
   <div class="prompt-head">
-    <span class="prompt-title">Prompt d&#x27;implantació modular guiada (v1.2.0)</span>
+    <span class="prompt-title">Prompt d&#x27;implantació modular guiada (v1.4.0)</span>
     <button type="button" class="copy-btn" data-copy-target="pr-tab-install" data-copied="Copiat!">Copia</button>
   </div>
   <pre class="prompt-body" id="pr-tab-install" tabindex="0">Vull implantar l&#x27;Arquitectura de Workspace IA adaptada a mi.
@@ -264,7 +264,7 @@ Pregunta&#x27;m quin nivell modular vull implantar i només les dades que no pug
     <span class="prompt-title">Prompt de verificació i actualització segura</span>
     <button type="button" class="copy-btn" data-copy-target="pr-tab-update" data-copied="Copiat!">Copia</button>
   </div>
-  <pre class="prompt-body" id="pr-tab-update" tabindex="0">Comprova https://elcordones.github.io/arquitectura-workspace-ia/VERSION.json i compara&#x27;l amb la meva instal·lació local.
+  <pre class="prompt-body" id="pr-tab-update" tabindex="0">Comprova https://elcordones.github.io/arquitectura-workspace-ia/VERSION.json i compara&#x27;l amb la meva instal·lació local (executa scan_projects.py --version o revisa kit_version a WORKSPACE_INDEX.json).
 Si hi ha una versió nova, llegeix novetats.md i ACTUALITZACIO_IA.md, resumeix-me els canvis i demana&#x27;m confirmació abans d&#x27;actualitzar scripts, conservant intactes el meu perfil, notes i projectes.</pre>
 </div></div>
     </section>
@@ -305,7 +305,7 @@ Si hi ha una versió nova, llegeix novetats.md i ACTUALITZACIO_IA.md, resumeix-m
         <a href="credits.html#privacitat">Privacitat</a>
         <a href="index.md">Aquesta pàgina en Markdown</a>
         <a href="../LLMS.md">Índex per a agents (LLMS.md)</a>
-        <a href="../VERSION.json">VERSION.json (v1.3.0)</a>
+        <a href="../VERSION.json">VERSION.json (v1.4.0)</a>
       </nav>
     </div>
   </footer>

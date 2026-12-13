@@ -42,7 +42,7 @@
   <circle cx="32" cy="32" r="3.6" fill="var(--terra)"/>
 </svg>
         <span>AA Lan-eremuaren Arkitektura</span>
-        <span class="brand-ver">v1.3.0</span>
+        <span class="brand-ver">v1.4.0</span>
       </a>
       <div class="header-tools">
         <details class="nav-dropdown lang-dropdown" name="top-nav">
@@ -194,7 +194,7 @@
 
     <section>
       <h2>Errotazio determinista vs «Loaren agentea» (gaueko dreaming-a)</h2>
-      <p><em>Memoria hedatua</em> ereduak eguneroko berrikuspen bat proposatzen du AArekin, elkarrizketak berrirakurri eta geruzak finkatzeko. Ideia bikaina da elkarrizketa informal ugari uztartzen direnean.</p><p>Gure arkitekturan mantentze-lanak modu <strong>deterministan eta zero tokeneko kostuan</strong> bideratzen ditugu: agenteak saioaren itxieran eguneratzen du <code>PROJECT_STATUS.md</code>, eta <code>scan_projects.py</code> scriptak automatikoki zaintzen du ea proiekturen batek 2.000 hitz gainditzen dituen, <code>Auditoria</code> fitxan nabarmenduz eta trinkotzeko jarraibidea CLI promptaren botoian gehituz. Dena giza ikuskaritza zuzenaren pean geratzen da.</p>
+      <p><em>Memoria hedatua</em> ereduak eguneroko berrikuspen bat proposatzen du AArekin, elkarrizketak berrirakurri, geruzak finkatu eta <a href="https://jjdeharo.github.io/memoria-expandida/eu/repaso.html" target="_blank" rel="noopener noreferrer">dokumentu bakoitza hitz-helburu eta mugekin neurtzeko</a>. Ideia bikaina da elkarrizketa informal ugari uztartzen direnean.</p><p>Gure arkitekturan detekzioa eta idazketa bereizten ditugu: <strong>zaintza eta auditoria deterministak dira zero tokeneko kostuan</strong> —<code>scan_projects.py</code> scriptak automatikoki abisatzen du <code>Auditoria</code> fitxan proiekturen batek 2.000 hitz gainditzen baditu edo dokumentatutako azken saioa baino berriagoak diren <a class="gloss-term" href="glossari.html#commit" data-gloss="commit">commitak</a> baditu—, eta <strong>galera gabeko trinkotzea bera agenteak exekutatzen du</strong> saioaren itxieran edo CLI promptaren botoiarekin, beti giza ikuskaritza zuzenaren pean.</p>
     </section>
 
     <section>
@@ -211,7 +211,7 @@ python kit/search_transcripts.py &quot;oauth|tailscale&quot; --regex --role user
     </section>
     
 <div id="gloss-popover" class="gloss-popover" popover="manual" role="region" aria-label="Glosarioa" hidden></div>
-<script type="application/json" id="gloss-page-data">{"popoverLink": "Ikusi xehetasuna glosarioan →", "popoverClose": "Itxi definizioa", "terms": {"cold-archive": {"term": "Artxibo hotza (HISTORIC_SESSIONS.md)", "level": "inter", "levelLabel": "🔵 Ertaina", "short": "Saio zaharren aktak gordetzen diren fitxategi historikoa, ezer ez galtzeko baina agenteak eskatzen diozunean bakarrik kontsultatzeko."}, "context-window": {"term": "Testuinguru-leihoa eta tokenak", "level": "basic", "levelLabel": "🟢 Oinarrizkoa", "short": "IA eredu batek elkarrizketa bakoitzean duen «lan-memoria» mugatua, token izeneko testu-zatietan neurtua."}, "lossless-rotation": {"term": "Lossless errotazioa (galerarik gabekoa)", "level": "inter", "levelLabel": "🔵 Ertaina", "short": "Fitxategi aktibo bateko informazio zaharra artxibo historikora eramatea, datu garrantzitsurik ezabatu edo laburtu gabe."}, "oauth-client-id": {"term": "OAuth Client ID propioa", "level": "adv", "levelLabel": "🟠 Aurreratua", "short": "Zure Google Cloud kontuan sortutako doako kredentziala, rclone zure Google Drivera zuzenean konekta dadin gako partekatu baten mende egon gabe."}, "rgpd-firewall": {"term": "RGPD eta datu-suhesia", "level": "basic", "levelLabel": "🟢 Oinarrizkoa", "short": "Europako Datuak Babesteko Erregelamendu Orokorra eta ikasleen edo pertsonen datuak baimendutako inguruneetatik ateratzea eragozten duten hesi teknikoak."}, "workspace": {"term": "Workspace (lan-eremua)", "level": "basic", "levelLabel": "🟢 Oinarrizkoa", "short": "Zure ordenagailuko karpeta nagusia, non proiektu, ohar eta script guztiak modu ordenatuan bizi diren."}}}</script>
+<script type="application/json" id="gloss-page-data">{"popoverLink": "Ikusi xehetasuna glosarioan →", "popoverClose": "Itxi definizioa", "terms": {"cold-archive": {"term": "Artxibo hotza (HISTORIC_SESSIONS.md)", "level": "inter", "levelLabel": "🔵 Ertaina", "short": "Saio zaharren aktak gordetzen diren fitxategi historikoa, ezer ez galtzeko baina agenteak eskatzen diozunean bakarrik kontsultatzeko."}, "commit": {"term": "Commit", "level": "basic", "levelLabel": "🟢 Oinarrizkoa", "short": "Git barruan gordetako «argazki» bat, aldaketa-multzo zehatz bat datarekin eta azalpen-mezu batekin erregistratzen duena."}, "context-window": {"term": "Testuinguru-leihoa eta tokenak", "level": "basic", "levelLabel": "🟢 Oinarrizkoa", "short": "IA eredu batek elkarrizketa bakoitzean duen «lan-memoria» mugatua, token izeneko testu-zatietan neurtua."}, "lossless-rotation": {"term": "Lossless errotazioa (galerarik gabekoa)", "level": "inter", "levelLabel": "🔵 Ertaina", "short": "Fitxategi aktibo bateko informazio zaharra artxibo historikora eramatea, datu garrantzitsurik ezabatu edo laburtu gabe."}, "oauth-client-id": {"term": "OAuth Client ID propioa", "level": "adv", "levelLabel": "🟠 Aurreratua", "short": "Zure Google Cloud kontuan sortutako doako kredentziala, rclone zure Google Drivera zuzenean konekta dadin gako partekatu baten mende egon gabe."}, "rgpd-firewall": {"term": "RGPD eta datu-suhesia", "level": "basic", "levelLabel": "🟢 Oinarrizkoa", "short": "Europako Datuak Babesteko Erregelamendu Orokorra eta ikasleen edo pertsonen datuak baimendutako inguruneetatik ateratzea eragozten duten hesi teknikoak."}, "workspace": {"term": "Workspace (lan-eremua)", "level": "basic", "levelLabel": "🟢 Oinarrizkoa", "short": "Zure ordenagailuko karpeta nagusia, non proiektu, ohar eta script guztiak modu ordenatuan bizi diren."}}}</script>
 
     <nav class="chapter-pager" aria-label="Kapituluen arteko nabigazioa"><a class="pager-card pager-prev" href="index.html"><span class="pager-dir">← Aurrekoa</span><strong class="pager-title">Ikuspegi orokorra</strong></a><a class="pager-card pager-next" href="coordinador.html"><span class="pager-dir">Hurrengoa →</span><strong class="pager-title">Koordinatzailea</strong></a></nav>
   </main>
@@ -230,7 +230,7 @@ python kit/search_transcripts.py &quot;oauth|tailscale&quot; --regex --role user
         <a href="credits.html#privacitat">Pribatutasuna</a>
         <a href="memoria.md">Orri hau Markdown formatuan</a>
         <a href="../LLMS.md">Agenteentzako aurkibidea (LLMS.md)</a>
-        <a href="../VERSION.json">VERSION.json (v1.3.0)</a>
+        <a href="../VERSION.json">VERSION.json (v1.4.0)</a>
       </nav>
     </div>
   </footer>

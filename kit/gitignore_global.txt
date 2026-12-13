@@ -1,16 +1,29 @@
 # =====================================================================
 # .gitignore_global — Blindatge de Secrets i Dades Sensibles (RGPD)
 # Activar amb: git config --global core.excludesfile ~/.gitignore_global
+#
+# Excepció per a dades d'exemple no sensibles en un projecte concret:
+#   Afegeix al .gitignore LOCAL del projecte:  !dades_exemple.csv
+#   (El .gitignore del projecte té prioritat sobre la llista global.)
+# Nota de seguretat: desa rclone.conf i les claus de rclone crypt
+#   en un gestor de contrasenyes (Bitwarden / KeePass), mai a Git.
 # =====================================================================
 
 # Secrets, credencials i configuracions privades d'agents
 .env
 .env.*
+*.env
 !.env.example
 *.pem
 *.key
-*secret*
-*credential*
+*.pfx
+secrets.*
+*.secret
+*secrets.json
+*credentials.json
+client_secret*.json
+service-account*.json
+oauth_creds.json
 mcp_config.json
 rclone.conf
 

@@ -21,9 +21,9 @@ Cuando un apunte transversal crece más allá de 5–8 líneas, se extrae a un a
 
 ## Rotación determinista frente al «Agente del sueño» (dreaming nocturno)
 
-El modelo de Memoria expandida propone un repaso diario con IA que relee conversaciones y consolida las capas. Es una idea excelente cuando se combinan muchas conversaciones informales.
+El modelo de Memoria expandida propone un repaso diario con IA que relee conversaciones, consolida las capas y mide cada documento con objetivos y límites de palabras. Es una idea excelente cuando se combinan muchas conversaciones informales.
 
-En nuestra arquitectura orientamos el mantenimiento de forma determinista y a coste cero de tokens: el agente actualiza PROJECT_STATUS.md al cierre de sesión y scan_projects.py vigila automáticamente si algún proyecto supera las 2.000 palabras, destacándolo en la pestaña Auditoría y añadiendo la instrucción de compactación al botón de prompt CLI. Todo queda bajo supervisión humana directa.
+En nuestra arquitectura separamos detección y redacción: la vigilancia y la auditoría son deterministas a coste cero de tokens —scan_projects.py avisa automáticamente en la pestaña Auditoría si algún proyecto supera las 2.000 palabras o acumula commits posteriores a la última sesión documentada—, mientras que la compactación lossless en sí también la ejecuta el agente al cierre de sesión o mediante el botón de prompt CLI, siempre bajo supervisión humana directa.
 
 ## Búsqueda local bajo demanda en transcripciones (transcript.jsonl)
 
