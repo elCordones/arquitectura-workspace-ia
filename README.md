@@ -42,22 +42,22 @@
   <tr>
     <td width="50%" align="center">
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/coordinator-demo-dark.png">
-        <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/coordinator-demo-light.png">
-        <img src="docs/screenshots/coordinator-demo-light.png" alt="Demo interactiva del Coordinador del Workspace amb semàfor Git i tasques" width="100%">
+        <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/demo-dark.png">
+        <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/demo-light.png">
+        <img src="docs/screenshots/demo-light.png" alt="Demo interactiva del Coordinador del Workspace amb semàfor Git i tasques" width="100%">
       </picture>
       <br>
       <sub><b>Demo interactiva del Coordinador del Workspace (semàfor Git i prompts CLI)</b></sub>
     </td>
     <td width="50%" align="center">
-      <img src="docs/screenshots/diagnostic-quiz-light.png" alt="Qüestionari interactiu d'autodiagnosi de maduresa del workspace" width="100%">
+      <img src="docs/screenshots/diagnostic-light.png" alt="Qüestionari interactiu d'autodiagnosi de maduresa del workspace" width="100%">
       <br>
       <sub><b>Test interactiu d'autodiagnosi i full de ruta de maduresa</b></sub>
     </td>
   </tr>
   <tr>
     <td colspan="2" align="center">
-      <img src="docs/screenshots/glossary-popover-light.png" alt="Glossari multinivell amb 33 termes i filtres per nivell i àrea" width="85%">
+      <img src="docs/screenshots/glossari-light.png" alt="Glossari multinivell amb 33 termes i filtres per nivell i àrea" width="85%">
       <br>
       <sub><b>Glossari docent multinivell (33 termes) amb definicions contextuals in-situ</b></sub>
     </td>
